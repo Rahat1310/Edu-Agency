@@ -176,6 +176,13 @@
       "when": 1795933830096,
       "tag": "0024_lead_contact_status",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795934980818,
+      "tag": "0025_manual_file_open",
+      "breakpoints": true
     }
   ]
 }

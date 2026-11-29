@@ -28,7 +28,7 @@ export function studentApplicationSaveQuery(input: {
           AND (l.status IN ('new','contacted','documents') OR l.destination_interest=${data.country}))
       RETURNING a.id, a.lead_id, a.revision
     ), lead_updated AS (
-      UPDATE leads l SET name=${data.fullName}, phone=${data.phone}, destination_interest=${data.country}, contact_status='file_open', updated_at=now()
+      UPDATE leads l SET name=${data.fullName}, phone=${data.phone}, destination_interest=${data.country}, updated_at=now()
       FROM changed c WHERE l.id=c.lead_id AND ${submit} RETURNING l.id
     ), submission AS (
       INSERT INTO application_submissions (application_id, revision, data, document_ids)

@@ -181,6 +181,22 @@ test("submission keeps ownership and revision guards without requiring uploaded 
   assert.doesNotMatch(query.sql, /needed\.type|jsonb_array_elements_text/);
   assert.match(query.sql, /coalesce\(jsonb_agg\(d.id\), '\[\]'::jsonb\)/);
 });
+test("saving and submitting applications leave staff-selected lead status unchanged", () => {
+  for (const mode of ["draft", "submit"] as const) {
+    const query = new PgDialect().sqlToQuery(
+      studentApplicationSaveQuery({
+        applicationId: "11111111-1111-4111-8111-111111111111",
+        userId: "22222222-2222-4222-8222-222222222222",
+        revision: 0,
+        mode,
+        data: complete(),
+        requestedDocuments: [],
+      }),
+    );
+    assert.doesNotMatch(query.sql, /contact_status|file_open/);
+  }
+});
+
 test("new document categories pass the upload gate and unknown categories remain blocked", () => {
   const upload = {
     applicationId: "11111111-1111-4111-8111-111111111111",

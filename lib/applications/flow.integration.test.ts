@@ -92,7 +92,7 @@ test(
     // No R2 objects, notifications or existing student records are touched.
     const result = await client.transaction([
       client`INSERT INTO users (id, clerk_id, email, full_name) VALUES (${userId}::uuid, ${`application-test-${userId}`}, 'fixture@example.invalid', 'Integration fixture') RETURNING id`,
-      client`INSERT INTO leads (id, name, phone, destination_interest, source) VALUES (${leadId}::uuid, 'Original enquiry name', '+8801700000000', 'china', 'integration-test') RETURNING id`,
+      client`INSERT INTO leads (id, name, phone, destination_interest, source, contact_status) VALUES (${leadId}::uuid, 'Original enquiry name', '+8801700000000', 'china', 'integration-test', 'contacted') RETURNING id`,
       client`INSERT INTO applications (id, lead_id, user_id) VALUES (${applicationId}::uuid, ${leadId}::uuid, ${userId}::uuid) RETURNING id`,
       save(0, "draft"),
       save(1, "draft", { userId: randomUUID() }),
@@ -158,8 +158,8 @@ test(
     assert.equal(result[16]?.[0]?.name, "Corrected fixture name");
     assert.equal(
       result[16]?.[0]?.contact_status,
-      "file_open",
-      "student submission opens the lead file",
+      "contacted",
+      "submission and resubmission preserve the staff-selected lead status",
     );
     assert.equal(
       result[16]?.[0]?.source,
