@@ -21,6 +21,21 @@ export type PortalStageGuide = {
 };
 
 export const portalStageGuides: Record<LeadStatus, PortalStageGuide> = {
+  not_connected: {
+    headline: "We haven’t been able to reach you yet",
+    summary: "Contact your counsellor when you’re available to discuss your plans.",
+    tasks: [
+      {
+        id: "not-connected-reply",
+        title: "Let your counsellor know a good time to contact you",
+      },
+    ],
+  },
+  not_interested: {
+    headline: "Your enquiry is on hold",
+    summary: "If your plans change, contact your counsellor to continue.",
+    tasks: [],
+  },
   new: {
     headline: "We’ve received your details",
     summary: "Your counsellor will contact you to discuss your plans.",

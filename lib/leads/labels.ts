@@ -17,6 +17,8 @@ export const leadStatusLabels: Record<LeadStatus, string> = {
   offer: "Offer",
   visa: "Visa",
   departed: "Departed",
+  not_connected: "Not connected",
+  not_interested: "Not interested",
 };
 
 export const leadDestinationOptions = leadDestinationInterests;

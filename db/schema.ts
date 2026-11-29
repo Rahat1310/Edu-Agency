@@ -96,6 +96,8 @@ export const leadStatuses = [
   "offer",
   "visa",
   "departed",
+  "not_connected",
+  "not_interested",
 ] as const;
 
 export const leads = pgTable(
