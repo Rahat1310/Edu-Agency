@@ -1,9 +1,9 @@
 import "server-only";
 
-import { desc, eq, ne, sql } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 
 import { db } from "@/db";
-import { leadActivity, leads, type LeadStatus } from "@/db/schema";
+import { leadActivity, leads, type LeadContactStatus } from "@/db/schema";
 import { daysSince } from "@/lib/leads/labels";
 import {
   PIPELINE_COLUMN_CAP,
@@ -15,7 +15,7 @@ const cardColumns = {
   id: leads.id,
   name: leads.name,
   destinationInterest: leads.destinationInterest,
-  status: leads.status,
+  status: leads.contactStatus,
   createdAt: leads.createdAt,
 } as const;
 
@@ -28,16 +28,14 @@ function toIso(value: Date | string | null | undefined): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
-function toCard(
-  row: {
-    id: string;
-    name: string;
-    destinationInterest: PipelineCard["destinationInterest"];
-    status: LeadStatus;
-    createdAt: Date | null;
-    stageEnteredAt: Date | string | null;
-  },
-): PipelineCard {
+function toCard(row: {
+  id: string;
+  name: string;
+  destinationInterest: PipelineCard["destinationInterest"];
+  status: LeadContactStatus;
+  createdAt: Date | null;
+  stageEnteredAt: Date | string | null;
+}): PipelineCard {
   const stageEnteredAt = toIso(row.stageEnteredAt) ?? toIso(row.createdAt);
 
   return {
@@ -57,7 +55,7 @@ function latestStageSubquery() {
       enteredAt: sql<Date>`max(${leadActivity.createdAt})`.as("entered_at"),
     })
     .from(leadActivity)
-    .where(eq(leadActivity.type, "stage_change"))
+    .where(eq(leadActivity.type, "lead_status_change"))
     .groupBy(leadActivity.leadId)
     .as("latest_stage");
 }
@@ -65,36 +63,18 @@ function latestStageSubquery() {
 export async function listPipelineBoard(): Promise<PipelineBoardData> {
   const latestStage = latestStageSubquery();
 
-  const [activeRows, departedRows, departedCountRows] = await Promise.all([
-    db
-      .select({
-        ...cardColumns,
-        stageEnteredAt: latestStage.enteredAt,
-      })
-      .from(leads)
-      .leftJoin(latestStage, eq(latestStage.leadId, leads.id))
-      .where(ne(leads.status, "departed"))
-      .orderBy(desc(leads.createdAt)),
-    db
-      .select({
-        ...cardColumns,
-        stageEnteredAt: latestStage.enteredAt,
-      })
-      .from(leads)
-      .leftJoin(latestStage, eq(latestStage.leadId, leads.id))
-      .where(eq(leads.status, "departed"))
-      .orderBy(desc(leads.createdAt))
-      .limit(PIPELINE_COLUMN_CAP),
-    db
-      .select({ total: sql<number>`cast(count(*) as int)` })
-      .from(leads)
-      .where(eq(leads.status, "departed"))
-      .limit(1),
-  ]);
+  const activeRows = await db
+    .select({
+      ...cardColumns,
+      stageEnteredAt: latestStage.enteredAt,
+    })
+    .from(leads)
+    .leftJoin(latestStage, eq(latestStage.leadId, leads.id))
+    .orderBy(desc(leads.createdAt));
 
   const hiddenByStatus: PipelineBoardData["hiddenByStatus"] = {};
   const cards: PipelineCard[] = [];
-  const activeByStatus = new Map<LeadStatus, PipelineCard[]>();
+  const activeByStatus = new Map<LeadContactStatus, PipelineCard[]>();
 
   for (const row of activeRows) {
     const card = toCard(row);
@@ -110,13 +90,6 @@ export async function listPipelineBoard(): Promise<PipelineBoardData> {
     } else {
       cards.push(...bucket);
     }
-  }
-
-  cards.push(...departedRows.map(toCard));
-
-  const departedTotal = departedCountRows[0]?.total ?? 0;
-  if (departedTotal > departedRows.length) {
-    hiddenByStatus.departed = departedTotal - departedRows.length;
   }
 
   return { cards, hiddenByStatus };

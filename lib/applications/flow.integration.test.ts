@@ -113,7 +113,7 @@ test(
       }),
       client`SELECT count(*)::int AS total, count(*) FILTER (WHERE is_visible_to_student AND content LIKE '%PRIVATE_CONTACT_RECORD%')::int AS leaked FROM lead_activity WHERE lead_id=${leadId}::uuid`,
       client`SELECT count(*)::int AS total, (array_agg(data->>'fullName' ORDER BY revision))[1] AS original_name, jsonb_array_length((array_agg(document_ids ORDER BY revision))[1]) AS original_document_count, jsonb_array_length((array_agg(document_ids ORDER BY revision))[2]) AS resubmitted_document_count FROM application_submissions WHERE application_id=${applicationId}::uuid`,
-      client`SELECT name, source, status FROM leads WHERE id=${leadId}::uuid`,
+      client`SELECT name, source, status, contact_status FROM leads WHERE id=${leadId}::uuid`,
       client`UPDATE leads SET status='applied' WHERE id=${leadId}::uuid RETURNING id`,
       review(4, ["medical"]),
       save(5, "draft", { data: { ...data, country: "india" } }),
@@ -156,6 +156,11 @@ test(
       "first submission is immutable",
     );
     assert.equal(result[16]?.[0]?.name, "Corrected fixture name");
+    assert.equal(
+      result[16]?.[0]?.contact_status,
+      "file_open",
+      "student submission opens the lead file",
+    );
     assert.equal(
       result[16]?.[0]?.source,
       "integration-test",

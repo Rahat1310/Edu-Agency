@@ -1,4 +1,4 @@
-import type { LeadStatus } from "@/db/schema";
+import type { LeadContactStatus, LeadStatus } from "@/db/schema";
 import { calendarDateInTimeZone } from "@/lib/intakes/countdown";
 import type { NurtureStep } from "@/lib/nurture/sequence";
 import { NURTURE_ELIGIBLE_STATUSES } from "@/lib/nurture/sequence";
@@ -10,7 +10,7 @@ export type NurtureCandidate = {
   phone: string;
   whatsapp: string | null;
   destinationInterest: string;
-  status: LeadStatus;
+  status: LeadStatus | LeadContactStatus;
   lastContactAt: Date;
   lastInboundAt: Date | null;
   sentStepIds: readonly string[];
@@ -23,7 +23,7 @@ export type DueNurture = {
   phone: string;
   whatsapp: string | null;
   destinationInterest: string;
-  status: LeadStatus;
+  status: LeadStatus | LeadContactStatus;
   step: NurtureStep;
   daysSinceContact: number;
   lastInboundAt: string | null;

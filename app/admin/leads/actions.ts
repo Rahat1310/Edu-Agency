@@ -80,6 +80,7 @@ export async function addLeadNote(input: unknown): Promise<AddLeadNoteResult> {
   }
 
   revalidatePath("/admin/leads");
+  revalidatePath(`/admin/leads/${parsed.data.leadId}`);
   revalidatePath("/admin/pipeline");
   revalidatePath("/portal");
 

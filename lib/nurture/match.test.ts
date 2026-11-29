@@ -35,6 +35,9 @@ test("eligible statuses are only new and contacted", () => {
   assert.equal(isNurtureEligibleStatus("contacted"), true);
   assert.equal(isNurtureEligibleStatus("documents"), false);
   assert.equal(isNurtureEligibleStatus("applied"), false);
+  assert.equal(isNurtureEligibleStatus("file_open"), false);
+  assert.equal(isNurtureEligibleStatus("not_connected"), false);
+  assert.equal(isNurtureEligibleStatus("not_interested"), false);
 });
 
 test("days since contact uses Dhaka calendar dates", () => {

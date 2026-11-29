@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { moveLeadStage } from "@/app/admin/pipeline/actions";
-import type { LeadStatus } from "@/db/schema";
+import { moveLeadContactStatus } from "@/app/admin/pipeline/actions";
+import type { LeadContactStatus } from "@/db/schema";
 import { LeadDeleteButton } from "@/components/admin/lead-delete-button";
 import type { DeskTableColumn } from "@/components/desk/data-table";
 import { DeskDataTable } from "@/components/desk/data-table";
@@ -13,8 +13,8 @@ import {
   formatLeadDate,
   leadDestinationLabels,
   leadDestinationOptions,
-  leadStatusLabels,
-  leadStatusOptions,
+  leadContactStatusLabels,
+  leadContactStatusOptions,
   leadSourceLabels,
 } from "@/lib/leads/labels";
 import type { LeadListResult, LeadListRow } from "@/lib/leads/list-types";
@@ -121,9 +121,9 @@ export function LeadsDesk({
             className="desk-focus mt-1 h-8 w-full rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-bg)] px-2 text-sm font-normal text-[var(--desk-ink)] normal-case"
           >
             <option value="">All statuses</option>
-            {leadStatusOptions.map((status) => (
+            {leadContactStatusOptions.map((status) => (
               <option key={status} value={status}>
-                {leadStatusLabels[status]}
+                {leadContactStatusLabels[status]}
               </option>
             ))}
           </select>
@@ -216,7 +216,7 @@ export function LeadsDesk({
                     label="Status"
                   />
                 ),
-                cell: (row) => <LeadStatusSelect row={row} />,
+                cell: (row) => <LeadContactStatusSelect row={row} />,
               },
               {
                 id: "created",
@@ -295,7 +295,7 @@ export function LeadsDesk({
     </div>
   );
 }
-function LeadStatusSelect({ row }: { row: LeadListRow }) {
+function LeadContactStatusSelect({ row }: { row: LeadListRow }) {
   const router = useRouter();
   const [status, setStatus] = useState(row.status);
   const [pending, startTransition] = useTransition();
@@ -303,14 +303,14 @@ function LeadStatusSelect({ row }: { row: LeadListRow }) {
 
   useEffect(() => setStatus(row.status), [row.status]);
 
-  function updateStatus(nextStatus: LeadStatus) {
+  function updateStatus(nextStatus: LeadContactStatus) {
     if (pending || nextStatus === status) return;
     const previousStatus = status;
     setStatus(nextStatus);
     setError(null);
     startTransition(async () => {
       try {
-        const result = await moveLeadStage({
+        const result = await moveLeadContactStatus({
           leadId: row.id,
           fromStatus: previousStatus,
           toStatus: nextStatus,
@@ -337,12 +337,14 @@ function LeadStatusSelect({ row }: { row: LeadListRow }) {
         aria-busy={pending}
         disabled={pending}
         value={status}
-        onChange={(event) => updateStatus(event.target.value as LeadStatus)}
+        onChange={(event) =>
+          updateStatus(event.target.value as LeadContactStatus)
+        }
         className="desk-focus h-8 w-full min-w-28 rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-bg)] px-2 text-sm text-[var(--desk-ink)] disabled:opacity-50"
       >
-        {leadStatusOptions.map((option) => (
+        {leadContactStatusOptions.map((option) => (
           <option key={option} value={option}>
-            {leadStatusLabels[option]}
+            {leadContactStatusLabels[option]}
           </option>
         ))}
       </select>

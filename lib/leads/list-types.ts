@@ -1,4 +1,8 @@
-import type { LeadDestinationInterest, LeadStatus } from "@/db/schema";
+import type {
+  LeadContactStatus,
+  LeadDestinationInterest,
+  LeadStatus,
+} from "@/db/schema";
 import type { AssessmentSection } from "@/lib/consultation/presentation";
 
 export type LeadListRow = {
@@ -8,11 +12,12 @@ export type LeadListRow = {
   phone: string;
   whatsapp: string | null;
   destinationInterest: LeadDestinationInterest;
-  status: LeadStatus;
+  status: LeadContactStatus;
   createdAt: string | null;
 };
 
 export type LeadDetail = LeadListRow & {
+  processingStage: LeadStatus;
   email: string | null;
   message: string | null;
   source: string;

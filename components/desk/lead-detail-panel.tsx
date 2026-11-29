@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
-import { addLeadNote, assignLeadCounselor } from "@/app/admin/leads/actions";
+import { assignLeadCounselor } from "@/app/admin/leads/actions";
 import { AssessmentSections } from "@/components/consultation/assessment-sections";
 import { AutomationHistory } from "@/components/desk/automation-history";
 import { DeskDrawer } from "@/components/desk/drawer";
 import { DeskErrorState } from "@/components/desk/error-state";
+import { LeadActivityEntry } from "@/components/desk/lead-activity-entry";
+import { LeadNoteForm } from "@/components/desk/lead-note-form";
 import { LeadDocuments } from "@/components/desk/lead-documents";
 import { LeadVisaSection } from "@/components/desk/lead-visa-section";
 import { MessageThread } from "@/components/desk/message-thread";
@@ -20,7 +22,7 @@ import type { AssignableCounselor } from "@/lib/leads/counselors";
 import {
   formatLeadDate,
   leadDestinationLabels,
-  leadStatusLabels,
+  leadContactStatusLabels,
 } from "@/lib/leads/labels";
 import type { LeadDetail } from "@/lib/leads/list-types";
 import type {
@@ -46,7 +48,6 @@ type LeadDetailPanelProps = {
   hasLinkedApplication?: boolean;
   visaLoadError?: boolean;
   counselors?: AssignableCounselor[];
-  actorLabel: string;
   loading?: boolean;
   missing?: boolean;
   loadError?: boolean;
@@ -78,12 +79,10 @@ export function LeadDetailPanel({
   hasLinkedApplication = false,
   visaLoadError = false,
   counselors = EMPTY_COUNSELORS,
-  actorLabel,
   loading = false,
   missing = false,
   loadError = false,
 }: LeadDetailPanelProps) {
-  const { toast } = useDeskToast();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -93,9 +92,6 @@ export function LeadDetailPanel({
   const [assignedCounselorId, setAssignedCounselorId] = useState(
     lead?.assignedCounselorId ?? null,
   );
-  const [note, setNote] = useState("");
-  const [shareWithStudent, setShareWithStudent] = useState(false);
-  const [saving, setSaving] = useState(false);
   const feedEndRef = useRef<HTMLLIElement>(null);
   const lastLeadIdRef = useRef<string | null>(null);
 
@@ -117,7 +113,6 @@ export function LeadDetailPanel({
 
     if (lastLeadIdRef.current !== leadId) {
       lastLeadIdRef.current = leadId;
-      setItems(activity);
       setFiles(documents);
       setVisa(visaApplication);
       setAssignedCounselorId(lead?.assignedCounselorId ?? null);
@@ -125,67 +120,12 @@ export function LeadDetailPanel({
   }, [leadId, activity, documents, visaApplication, lead?.assignedCounselorId]);
 
   useEffect(() => {
-    setNote("");
-    setShareWithStudent(false);
-  }, [leadId]);
+    setItems(activity);
+  }, [leadId, activity]);
 
   useEffect(() => {
     feedEndRef.current?.scrollIntoView({ block: "nearest" });
   }, [items.length]);
-
-  async function onAddNote(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!lead || saving) {
-      return;
-    }
-
-    const content = note.trim();
-    if (!content) {
-      return;
-    }
-
-    const share = shareWithStudent;
-    const tempId = `temp-${crypto.randomUUID()}`;
-    const optimistic: LeadActivityItem = {
-      id: tempId,
-      type: "note",
-      content,
-      fromStatus: null,
-      toStatus: null,
-      createdAt: new Date().toISOString(),
-      actorLabel,
-      isVisibleToStudent: share,
-    };
-
-    setSaving(true);
-    setNote("");
-    setShareWithStudent(false);
-    setItems((current) => [...current, optimistic]);
-
-    const result = await addLeadNote({
-      leadId: lead.id,
-      content,
-      isVisibleToStudent: share,
-    });
-
-    if (!result.ok) {
-      setItems((current) => current.filter((item) => item.id !== tempId));
-      setNote(content);
-      setShareWithStudent(share);
-      toast({
-        title: "Note not saved",
-        description: result.message,
-        tone: "warn",
-      });
-      setSaving(false);
-      return;
-    }
-
-    setItems((current) =>
-      current.map((item) => (item.id === tempId ? result.activity : item)),
-    );
-    setSaving(false);
-  }
 
   return (
     <DeskDrawer
@@ -202,43 +142,18 @@ export function LeadDetailPanel({
       className="max-w-lg"
       footer={
         lead ? (
-          <form onSubmit={onAddNote} className="space-y-2">
-            <label className="block text-[0.68rem] font-semibold tracking-[0.06em] text-[var(--desk-ink-muted)] uppercase">
-              Add note
-              <textarea
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-                rows={3}
-                maxLength={4000}
-                required
-                disabled={saving}
-                placeholder="Append-only. Notes cannot be edited later."
-                className="desk-focus mt-1 w-full resize-y rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-bg)] px-2 py-1.5 text-sm font-normal text-[var(--desk-ink)] normal-case"
-              />
-            </label>
-            <label className="flex items-start gap-2 text-xs leading-5 text-[var(--desk-ink)]">
-              <input
-                type="checkbox"
-                className="desk-focus mt-0.5 size-3.5 rounded-[0.2rem] border-[var(--desk-line)]"
-                checked={shareWithStudent}
-                disabled={saving}
-                onChange={(event) => setShareWithStudent(event.target.checked)}
-              />
-              <span>
-                Share on the student&apos;s dashboard
-                <span className="mt-0.5 block text-[var(--desk-ink-muted)]">
-                  Stays internal unless you tick this.
-                </span>
-              </span>
-            </label>
-            <button
-              type="submit"
-              disabled={saving || note.trim().length === 0}
-              className="desk-focus desk-press inline-flex h-8 items-center rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-bg)] px-2.5 text-xs font-semibold disabled:opacity-50"
-            >
-              {saving ? "Saving…" : "Save note"}
-            </button>
-          </form>
+          <LeadNoteForm
+            key={lead.id}
+            leadId={lead.id}
+            onSaved={(item) => {
+              if (lastLeadIdRef.current !== lead.id) return;
+              setItems((current) =>
+                current.some((entry) => entry.id === item.id)
+                  ? current
+                  : [...current, item],
+              );
+            }}
+          />
         ) : null
       }
     >
@@ -259,7 +174,10 @@ export function LeadDetailPanel({
       {lead ? (
         <div className="space-y-6">
           <dl className="space-y-3 text-sm">
-            <Field label="Status" value={leadStatusLabels[lead.status]} />
+            <Field
+              label="Status"
+              value={leadContactStatusLabels[lead.status]}
+            />
             <LeadCounselorField
               leadId={lead.id}
               assignedCounselorId={assignedCounselorId}
@@ -391,14 +309,14 @@ export function LeadDetailPanel({
             }}
           />
 
-          {isVisaPipelineStage(lead.status) ||
+          {isVisaPipelineStage(lead.processingStage) ||
           process.env.NODE_ENV !== "production" ? (
             <LeadVisaSection
               leadId={lead.id}
               visa={visa}
               hasLinkedApplication={hasLinkedApplication}
               loadError={visaLoadError}
-              inVisaStage={isVisaPipelineStage(lead.status)}
+              inVisaStage={isVisaPipelineStage(lead.processingStage)}
               onUpdated={(nextVisa, activityItem) => {
                 setVisa(nextVisa);
                 if (activityItem) {
@@ -412,7 +330,7 @@ export function LeadDetailPanel({
 
           <section>
             <h3 className="text-[0.68rem] font-semibold tracking-[0.06em] text-[var(--desk-ink-muted)] uppercase">
-              History
+              Notes & history
             </h3>
             {items.length === 0 ? (
               <p className="mt-2 text-sm text-[var(--desk-ink-muted)]">
@@ -425,7 +343,7 @@ export function LeadDetailPanel({
                     key={item.id}
                     ref={index === items.length - 1 ? feedEndRef : undefined}
                   >
-                    <ActivityItem item={item} />
+                    <LeadActivityEntry item={item} />
                   </li>
                 ))}
               </ol>
@@ -434,75 +352,6 @@ export function LeadDetailPanel({
         </div>
       ) : null}
     </DeskDrawer>
-  );
-}
-
-function ActivityItem({ item }: { item: LeadActivityItem }) {
-  if (item.type === "stage_change") {
-    const from = item.fromStatus
-      ? leadStatusLabels[item.fromStatus]
-      : "Unknown";
-    const to = item.toStatus ? leadStatusLabels[item.toStatus] : "Unknown";
-
-    return (
-      <article className="rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-bg)] px-2.5 py-2">
-        <p className="text-[0.65rem] font-semibold tracking-[0.06em] text-[var(--desk-accent)] uppercase">
-          Stage change
-        </p>
-        <p className="mt-1 text-sm">
-          {from}
-          <span
-            className="mx-1 text-[var(--desk-ink-muted)]"
-            aria-hidden="true"
-          >
-            →
-          </span>
-          {to}
-        </p>
-        <ActivityMeta item={item} />
-      </article>
-    );
-  }
-
-  if (item.type === "system") {
-    return (
-      <article className="rounded-[var(--desk-radius)] border border-dashed border-[var(--desk-line)] px-2.5 py-2">
-        <p className="text-[0.65rem] font-semibold tracking-[0.06em] text-[var(--desk-ink-muted)] uppercase">
-          System
-        </p>
-        <p className="mt-1 text-sm whitespace-pre-wrap">
-          {item.content || "System event"}
-        </p>
-        <ActivityMeta item={item} />
-      </article>
-    );
-  }
-
-  return (
-    <article className="rounded-[var(--desk-radius)] border border-[var(--desk-line)] px-2.5 py-2">
-      <p className="text-[0.65rem] font-semibold tracking-[0.06em] text-[var(--desk-ink)] uppercase">
-        Note
-        {item.isVisibleToStudent ? (
-          <span className="ml-1.5 font-medium tracking-normal text-[var(--desk-accent-2)] normal-case">
-            Shared with student
-          </span>
-        ) : null}
-      </p>
-      <p className="mt-1 text-sm whitespace-pre-wrap">{item.content}</p>
-      <ActivityMeta item={item} />
-    </article>
-  );
-}
-
-function ActivityMeta({ item }: { item: LeadActivityItem }) {
-  return (
-    <p className="mt-1 text-[0.7rem] text-[var(--desk-ink-muted)]">
-      {item.actorLabel}
-      <span className="mx-1" aria-hidden="true">
-        ·
-      </span>
-      {formatLeadDate(item.createdAt)}
-    </p>
   );
 }
 

@@ -91,13 +91,22 @@ export const leadDestinationInterests = [
 export const leadStatuses = [
   "new",
   "contacted",
+  "not_connected",
+  "not_interested",
   "documents",
   "applied",
   "offer",
   "visa",
   "departed",
+] as const;
+
+// Contact management is independent of the application processing stage above.
+export const leadContactStatuses = [
+  "new",
+  "contacted",
   "not_connected",
   "not_interested",
+  "file_open",
 ] as const;
 
 export const leads = pgTable(
@@ -129,6 +138,9 @@ export const leads = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow(),
     source: text("source").notNull().default("website"),
     status: text("status", { enum: leadStatuses }).notNull().default("new"),
+    contactStatus: text("contact_status", { enum: leadContactStatuses })
+      .notNull()
+      .default("new"),
     // Manual desk assignment (Section 5.3 / 5.8). Unassigned leads are
     // excluded from counselor performance stats.
     assignedCounselorId: uuid("assigned_counselor_id").references(
@@ -141,6 +153,10 @@ export const leads = pgTable(
     index("leads_created_at_idx").on(table.createdAt),
     // Status filter + newest-first (also covers equality on status).
     index("leads_status_created_at_idx").on(table.status, table.createdAt),
+    index("leads_contact_status_created_at_idx").on(
+      table.contactStatus,
+      table.createdAt,
+    ),
     // Destination filter + newest-first (also covers equality on destination).
     index("leads_destination_interest_created_at_idx").on(
       table.destinationInterest,
@@ -156,7 +172,12 @@ export const leads = pgTable(
 );
 
 // CRM audit trail (Section 5.3). Stage moves write `stage_change`; 3.5 also reads notes.
-export const leadActivityTypes = ["note", "stage_change", "system"] as const;
+export const leadActivityTypes = [
+  "note",
+  "stage_change",
+  "lead_status_change",
+  "system",
+] as const;
 
 export const leadActivity = pgTable(
   "lead_activity",
@@ -635,6 +656,7 @@ export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
 export type LeadDestinationInterest = (typeof leadDestinationInterests)[number];
 export type LeadStatus = (typeof leadStatuses)[number];
+export type LeadContactStatus = (typeof leadContactStatuses)[number];
 export type LeadActivity = typeof leadActivity.$inferSelect;
 export type NewLeadActivity = typeof leadActivity.$inferInsert;
 export type LeadActivityType = (typeof leadActivityTypes)[number];

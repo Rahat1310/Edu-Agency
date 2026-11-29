@@ -13,10 +13,9 @@ type PageProps = {
 };
 
 export default async function AdminPipelinePage({ searchParams }: PageProps) {
-  const user = await requireDashboardAccess();
+  await requireDashboardAccess();
   const query = parseLeadListQuery(await searchParams);
   const board = await listPipelineBoard();
-  const actorLabel = user.fullName?.trim() || user.email;
 
   return (
     <div>
@@ -26,8 +25,7 @@ export default async function AdminPipelinePage({ searchParams }: PageProps) {
             Pipeline Board
           </h1>
           <p className="mt-1 text-[0.75rem] text-[var(--desk-ink-muted)]">
-            Drag a card or use the stage menu. Open a name for the detail
-            panel.
+            Drag a card or use the stage menu. Open a name for the detail panel.
           </p>
         </div>
         <Link
@@ -42,16 +40,9 @@ export default async function AdminPipelinePage({ searchParams }: PageProps) {
       </div>
       {query.lead ? (
         <Suspense
-          fallback={
-            <LeadDetailPanel
-              lead={null}
-              activity={[]}
-              actorLabel={actorLabel}
-              loading
-            />
-          }
+          fallback={<LeadDetailPanel lead={null} activity={[]} loading />}
         >
-          <LeadPanelLoader leadId={query.lead} actorLabel={actorLabel} />
+          <LeadPanelLoader leadId={query.lead} />
         </Suspense>
       ) : null}
     </div>

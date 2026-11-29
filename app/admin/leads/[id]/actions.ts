@@ -13,7 +13,6 @@ export async function updateAssessment(form: FormData) {
       id: z.uuid(),
       status: z.enum(statuses),
       counselor: z.union([z.literal(""), z.uuid()]),
-      note: z.string().trim().max(5000),
       followUp: z.string().max(30),
     })
     .parse(Object.fromEntries(form));
@@ -40,6 +39,9 @@ export async function updateAssessment(form: FormData) {
     .update(leads)
     .set({
       assessmentStatus: data.status,
+      ...(data.status === "FILE_OPENED"
+        ? { contactStatus: "file_open" as const }
+        : {}),
       assignedCounselorId: data.counselor || null,
       followUpAt: data.followUp
         ? new Date(`${data.followUp}T00:00:00+06:00`)
@@ -50,13 +52,14 @@ export async function updateAssessment(form: FormData) {
   const activity = db.insert(leadActivity).values({
     leadId: data.id,
     actorUserId: actor.id,
-    type: "note",
-    content: `Assessment status: ${data.status}. Assignment: ${data.counselor || "unassigned"}.${data.note ? `\n${data.note}` : ""}`,
+    type: "system",
+    content: `Assessment status: ${data.status}. Assignment: ${data.counselor || "unassigned"}. Follow-up: ${data.followUp || "not scheduled"}.`,
     isVisibleToStudent: false,
   });
   await db.batch([updated, activity]);
   revalidatePath(`/admin/leads/${data.id}`);
   revalidatePath("/admin/leads");
+  revalidatePath("/admin/pipeline");
 }
 export async function retryAssessmentNotification(form: FormData) {
   await requireDashboardAccess();

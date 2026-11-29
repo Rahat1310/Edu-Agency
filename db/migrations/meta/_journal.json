@@ -169,6 +169,13 @@
       "when": 1794479902054,
       "tag": "0023_application_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795933830096,
+      "tag": "0024_lead_contact_status",
+      "breakpoints": true
     }
   ]
 }

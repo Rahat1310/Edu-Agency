@@ -54,7 +54,7 @@ Built with Next.js App Router, React, TypeScript, PostgreSQL, and Clerk. Feature
 ### Counselor and admin desk
 
 - Searchable/filterable lead lists, lead details, and counselor assignment.
-- Drag-and-drop pipeline: **New → Contacted → Documents → Applied → Offer → Visa → Departed**.
+- Lead contact statuses: **New, Contacted, Not connected, Not interested, File open**, available in the list and drag-and-drop board. Application processing is managed separately in Applications.
 - Activity history and notes, including notes that can be shown to students.
 - Document approval/rejection with review feedback.
 - Visa application tracking and destination-specific document requirement management.

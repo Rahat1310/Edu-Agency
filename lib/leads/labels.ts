@@ -1,5 +1,13 @@
-import type { LeadDestinationInterest, LeadStatus } from "@/db/schema";
-import { leadDestinationInterests, leadStatuses } from "@/db/schema";
+import type {
+  LeadContactStatus,
+  LeadDestinationInterest,
+  LeadStatus,
+} from "@/db/schema";
+import {
+  leadContactStatuses,
+  leadDestinationInterests,
+  leadStatuses,
+} from "@/db/schema";
 
 export const leadDestinationLabels: Record<LeadDestinationInterest, string> = {
   china: "China",
@@ -12,17 +20,25 @@ export const leadDestinationLabels: Record<LeadDestinationInterest, string> = {
 export const leadStatusLabels: Record<LeadStatus, string> = {
   new: "New",
   contacted: "Contacted",
+  not_connected: "Not connected",
+  not_interested: "Not interested",
   documents: "Documents",
   applied: "Applied",
   offer: "Offer",
   visa: "Visa",
   departed: "Departed",
-  not_connected: "Not connected",
-  not_interested: "Not interested",
 };
 
 export const leadDestinationOptions = leadDestinationInterests;
 export const leadStatusOptions = leadStatuses;
+export const leadContactStatusOptions = leadContactStatuses;
+export const leadContactStatusLabels: Record<LeadContactStatus, string> = {
+  new: "New",
+  contacted: "Contacted",
+  not_connected: "Not connected",
+  not_interested: "Not interested",
+  file_open: "File open",
+};
 export const leadSourceLabels: Record<string, string> = {
   website: "Website",
   contact: "Contact form",

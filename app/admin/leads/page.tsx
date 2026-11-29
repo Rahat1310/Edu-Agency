@@ -23,7 +23,6 @@ export default async function AdminLeadsPage({ searchParams }: PageProps) {
     );
   const query = parseLeadListQuery(params);
   const list = await listLeads(query);
-  const actorLabel = user.fullName?.trim() || user.email;
 
   return (
     <div>
@@ -39,8 +38,8 @@ export default async function AdminLeadsPage({ searchParams }: PageProps) {
         </Link>
       </div>
       <p className="mt-1 text-[0.75rem] text-[var(--desk-ink-muted)]">
-        Every enquiry, assessment and student account in one place. The pipeline
-        tracks these same leads.
+        Manage enquiries, contact attempts and open files here. Track documents,
+        submissions, offers and visa progress in Applications.
       </p>
       <div className="mt-4">
         <LeadsDesk
@@ -52,16 +51,9 @@ export default async function AdminLeadsPage({ searchParams }: PageProps) {
       </div>
       {query.lead ? (
         <Suspense
-          fallback={
-            <LeadDetailPanel
-              lead={null}
-              activity={[]}
-              actorLabel={actorLabel}
-              loading
-            />
-          }
+          fallback={<LeadDetailPanel lead={null} activity={[]} loading />}
         >
-          <LeadPanelLoader leadId={query.lead} actorLabel={actorLabel} />
+          <LeadPanelLoader leadId={query.lead} />
         </Suspense>
       ) : null}
     </div>

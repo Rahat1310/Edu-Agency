@@ -17,25 +17,23 @@ import { CSS } from "@dnd-kit/utilities";
 import { motion } from "framer-motion";
 import { GripVertical } from "lucide-react";
 import Link from "next/link";
-import {
-  useEffect,
-  useMemo,
-  useState,
-  type ButtonHTMLAttributes,
-} from "react";
+import { useEffect, useMemo, useState, type ButtonHTMLAttributes } from "react";
 
-import { moveLeadStage } from "@/app/admin/pipeline/actions";
+import { moveLeadContactStatus } from "@/app/admin/pipeline/actions";
 import { useDeskToast } from "@/components/desk/toast";
-import type { LeadStatus } from "@/db/schema";
+import type { LeadContactStatus } from "@/db/schema";
 import { useDeskMotion } from "@/lib/desk/motion";
 import { pipelineKeyboardCoordinates } from "@/lib/desk/pipeline-keyboard";
 import {
   formatDaysInStage,
   leadDestinationLabels,
-  leadStatusLabels,
-  leadStatusOptions,
+  leadContactStatusLabels,
+  leadContactStatusOptions,
 } from "@/lib/leads/labels";
-import type { PipelineBoardData, PipelineCard } from "@/lib/leads/pipeline-types";
+import type {
+  PipelineBoardData,
+  PipelineCard,
+} from "@/lib/leads/pipeline-types";
 import { cn } from "@/lib/utils";
 
 type PipelineBoardProps = {
@@ -67,7 +65,7 @@ export function PipelineBoard({ board, selectedLeadId }: PipelineBoardProps) {
     [activeId, cards],
   );
 
-  async function commitMove(card: PipelineCard, toStatus: LeadStatus) {
+  async function commitMove(card: PipelineCard, toStatus: LeadContactStatus) {
     if (card.status === toStatus || pendingIds.includes(card.id)) {
       return;
     }
@@ -85,7 +83,7 @@ export function PipelineBoard({ board, selectedLeadId }: PipelineBoardProps) {
       current.map((item) => (item.id === card.id ? next : item)),
     );
 
-    const result = await moveLeadStage({
+    const result = await moveLeadContactStatus({
       leadId: card.id,
       fromStatus: card.status,
       toStatus,
@@ -120,7 +118,7 @@ export function PipelineBoard({ board, selectedLeadId }: PipelineBoardProps) {
     }
 
     const toStatus = String(overId);
-    if (!isLeadStatus(toStatus)) {
+    if (!isLeadContactStatus(toStatus)) {
       return;
     }
 
@@ -166,16 +164,16 @@ export function PipelineBoard({ board, selectedLeadId }: PipelineBoardProps) {
               return `Picked up ${card?.name ?? "lead"}. Use left and right arrows to choose a stage, then space to drop.`;
             },
             onDragOver({ over }) {
-              if (!over || !isLeadStatus(String(over.id))) {
+              if (!over || !isLeadContactStatus(String(over.id))) {
                 return;
               }
-              return `Over ${leadStatusLabels[String(over.id) as LeadStatus]}`;
+              return `Over ${leadContactStatusLabels[String(over.id) as LeadContactStatus]}`;
             },
             onDragEnd({ over }) {
-              if (!over || !isLeadStatus(String(over.id))) {
+              if (!over || !isLeadContactStatus(String(over.id))) {
                 return "Move cancelled.";
               }
-              return `Moved to ${leadStatusLabels[String(over.id) as LeadStatus]}.`;
+              return `Moved to ${leadContactStatusLabels[String(over.id) as LeadContactStatus]}.`;
             },
             onDragCancel() {
               return "Move cancelled.";
@@ -184,7 +182,7 @@ export function PipelineBoard({ board, selectedLeadId }: PipelineBoardProps) {
         }}
       >
         <div className="flex min-h-[calc(100svh-11rem)] gap-2 overflow-x-auto pb-1">
-          {leadStatusOptions.map((status) => (
+          {leadContactStatusOptions.map((status) => (
             <PipelineColumn
               key={status}
               status={status}
@@ -222,7 +220,7 @@ function PipelineColumn({
   transition,
   onStatusChange,
 }: {
-  status: LeadStatus;
+  status: LeadContactStatus;
   cards: PipelineCard[];
   hiddenCount: number;
   activeId: string | null;
@@ -230,7 +228,7 @@ function PipelineColumn({
   selectedLeadId?: string;
   reduce: boolean;
   transition: ReturnType<typeof useDeskMotion>["panel"];
-  onStatusChange: (card: PipelineCard, status: LeadStatus) => void;
+  onStatusChange: (card: PipelineCard, status: LeadContactStatus) => void;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: status });
 
@@ -244,9 +242,9 @@ function PipelineColumn({
     >
       <header className="flex items-baseline justify-between gap-2 border-b border-[var(--desk-line)] px-2.5 py-2">
         <h2 className="text-[0.68rem] font-semibold tracking-[0.06em] text-[var(--desk-ink-muted)] uppercase">
-          {leadStatusLabels[status]}
+          {leadContactStatusLabels[status]}
         </h2>
-        <p className="tabular-nums text-[0.68rem] text-[var(--desk-ink-muted)]">
+        <p className="text-[0.68rem] text-[var(--desk-ink-muted)] tabular-nums">
           {cards.length + hiddenCount}
         </p>
       </header>
@@ -293,7 +291,7 @@ function PipelineCardItem({
   card: PipelineCard;
   pending: boolean;
   selected: boolean;
-  onStatusChange: (card: PipelineCard, status: LeadStatus) => void;
+  onStatusChange: (card: PipelineCard, status: LeadContactStatus) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
@@ -330,7 +328,7 @@ function PipelineCardFace({
   overlay?: boolean;
   pending?: boolean;
   selected?: boolean;
-  onStatusChange?: (card: PipelineCard, status: LeadStatus) => void;
+  onStatusChange?: (card: PipelineCard, status: LeadContactStatus) => void;
   dragHandleProps?: ButtonHTMLAttributes<HTMLButtonElement>;
 }) {
   return (
@@ -398,15 +396,15 @@ function PipelineCardFace({
             onKeyDown={(event) => event.stopPropagation()}
             onChange={(event) => {
               const value = event.target.value;
-              if (isLeadStatus(value)) {
+              if (isLeadContactStatus(value)) {
                 onStatusChange(card, value);
               }
             }}
             className="desk-focus mt-1 h-7 w-full rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-surface)] px-1.5 text-xs font-normal text-[var(--desk-ink)] normal-case"
           >
-            {leadStatusOptions.map((status) => (
+            {leadContactStatusOptions.map((status) => (
               <option key={status} value={status}>
-                {leadStatusLabels[status]}
+                {leadContactStatusLabels[status]}
               </option>
             ))}
           </select>
@@ -416,6 +414,6 @@ function PipelineCardFace({
   );
 }
 
-function isLeadStatus(value: string): value is LeadStatus {
-  return leadStatusOptions.some((status) => status === value);
+function isLeadContactStatus(value: string): value is LeadContactStatus {
+  return leadContactStatusOptions.some((status) => status === value);
 }
