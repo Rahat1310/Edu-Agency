@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { PageShell } from "@/components/layout/page-shell";
+import { BrandLoader } from "@/components/ui/brand-loader";
 import { cn } from "@/lib/utils";
 
 type MarketingSkeletonProps = {
@@ -33,6 +34,12 @@ function StatusFrame({
       className={className}
     >
       <span className="sr-only">{label}</span>
+      <BrandLoader
+        label={label}
+        compact
+        decorative
+        className="col-span-full mb-4"
+      />
       {children}
     </div>
   );

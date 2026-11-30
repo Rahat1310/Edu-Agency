@@ -1,3 +1,4 @@
+import { BrandLoader } from "@/components/ui/brand-loader";
 import { cn } from "@/lib/utils";
 
 type DeskSkeletonProps = {
@@ -30,6 +31,12 @@ export function DeskTableSkeleton({
   return (
     <div role="status" aria-live="polite" aria-label="Loading">
       <span className="sr-only">Loading</span>
+      <BrandLoader
+        label="Loading your workspace"
+        compact
+        decorative
+        className="mb-4"
+      />
       <div className="overflow-hidden rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-surface)]">
         <div
           className="grid gap-3 border-b border-[var(--desk-line)] bg-[var(--desk-surface-muted)] px-3 py-2"
@@ -62,6 +69,12 @@ export function DeskDetailSkeleton() {
   return (
     <div role="status" aria-live="polite" aria-label="Loading lead">
       <span className="sr-only">Loading lead</span>
+      <BrandLoader
+        label="Opening lead details"
+        compact
+        decorative
+        className="mb-5"
+      />
       <div className="space-y-4">
         {Array.from({ length: 6 }, (_, index) => (
           <div key={index} className="space-y-1.5">
