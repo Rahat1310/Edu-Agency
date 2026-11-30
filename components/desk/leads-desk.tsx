@@ -2,12 +2,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { moveLeadContactStatus } from "@/app/admin/pipeline/actions";
-import type { LeadContactStatus } from "@/db/schema";
 import { LeadDeleteButton } from "@/components/admin/lead-delete-button";
 import type { DeskTableColumn } from "@/components/desk/data-table";
 import { DeskDataTable } from "@/components/desk/data-table";
 import { DeskEmptyState } from "@/components/desk/empty-state";
+import { LeadContactStatusSelect } from "@/components/desk/lead-contact-status-select";
 import { DeskTableSkeleton } from "@/components/desk/skeleton";
 import {
   formatLeadDate,
@@ -216,7 +215,14 @@ export function LeadsDesk({
                     label="Status"
                   />
                 ),
-                cell: (row) => <LeadContactStatusSelect row={row} />,
+                cell: (row) => (
+                  <div
+                    onClick={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
+                  >
+                    <LeadContactStatusSelect lead={row} />
+                  </div>
+                ),
               },
               {
                 id: "created",
@@ -295,71 +301,6 @@ export function LeadsDesk({
     </div>
   );
 }
-function LeadContactStatusSelect({ row }: { row: LeadListRow }) {
-  const router = useRouter();
-  const [status, setStatus] = useState(row.status);
-  const [pending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => setStatus(row.status), [row.status]);
-
-  function updateStatus(nextStatus: LeadContactStatus) {
-    if (pending || nextStatus === status) return;
-    const previousStatus = status;
-    setStatus(nextStatus);
-    setError(null);
-    startTransition(async () => {
-      try {
-        const result = await moveLeadContactStatus({
-          leadId: row.id,
-          fromStatus: previousStatus,
-          toStatus: nextStatus,
-        });
-        if (!result.ok) {
-          setStatus(previousStatus);
-          setError(result.message);
-        }
-        router.refresh();
-      } catch {
-        setStatus(previousStatus);
-        setError("The status could not be saved. Please try again.");
-      }
-    });
-  }
-
-  return (
-    <div
-      onClick={(event) => event.stopPropagation()}
-      onKeyDown={(event) => event.stopPropagation()}
-    >
-      <select
-        aria-label={`Status for ${row.name}`}
-        aria-busy={pending}
-        disabled={pending}
-        value={status}
-        onChange={(event) =>
-          updateStatus(event.target.value as LeadContactStatus)
-        }
-        className="desk-focus h-8 w-full min-w-28 rounded-[var(--desk-radius)] border border-[var(--desk-line)] bg-[var(--desk-bg)] px-2 text-sm text-[var(--desk-ink)] disabled:opacity-50"
-      >
-        {leadContactStatusOptions.map((option) => (
-          <option key={option} value={option}>
-            {leadContactStatusLabels[option]}
-          </option>
-        ))}
-      </select>
-      <span role="status" className="sr-only">
-        {pending ? "Saving status…" : ""}
-      </span>
-      {error ? (
-        <p role="alert" className="mt-1 text-xs text-[var(--destructive)]">
-          {error}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
 function PhoneCell({ row }: { row: LeadListRow }) {
   if (!row.whatsapp || row.whatsapp === row.phone) {
     return row.phone;

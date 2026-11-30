@@ -10,6 +10,7 @@ import { AutomationHistory } from "@/components/desk/automation-history";
 import { DeskDrawer } from "@/components/desk/drawer";
 import { DeskErrorState } from "@/components/desk/error-state";
 import { LeadActivityEntry } from "@/components/desk/lead-activity-entry";
+import { LeadContactStatusSelect } from "@/components/desk/lead-contact-status-select";
 import { LeadNoteForm } from "@/components/desk/lead-note-form";
 import { LeadDocuments } from "@/components/desk/lead-documents";
 import { LeadVisaSection } from "@/components/desk/lead-visa-section";
@@ -22,7 +23,6 @@ import type { AssignableCounselor } from "@/lib/leads/counselors";
 import {
   formatLeadDate,
   leadDestinationLabels,
-  leadContactStatusLabels,
 } from "@/lib/leads/labels";
 import type { LeadDetail } from "@/lib/leads/list-types";
 import type {
@@ -174,10 +174,14 @@ export function LeadDetailPanel({
       {lead ? (
         <div className="space-y-6">
           <dl className="space-y-3 text-sm">
-            <Field
-              label="Status"
-              value={leadContactStatusLabels[lead.status]}
-            />
+            <div>
+              <dt className="text-[0.68rem] font-semibold tracking-[0.06em] text-[var(--desk-ink-muted)] uppercase">
+                Status
+              </dt>
+              <dd className="mt-1">
+                <LeadContactStatusSelect key={lead.id} lead={lead} />
+              </dd>
+            </div>
             <LeadCounselorField
               leadId={lead.id}
               assignedCounselorId={assignedCounselorId}
