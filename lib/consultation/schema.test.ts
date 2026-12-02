@@ -94,6 +94,64 @@ test("HSC pending allows missing grade/year without requiring bachelor", () => {
     true,
   );
 });
+test("MBBS accepts undergraduate history without postgraduate requirements", () => {
+  assert.equal(
+    assessmentSchema.safeParse({
+      ...valid,
+      degree: "MBBS",
+      subject: "Medicine",
+    }).success,
+    true,
+  );
+  for (const data of [{ sscGrade: "" }, { hscGrade: "" }, { hscYear: "" }])
+    assert.equal(
+      assessmentSchema.safeParse({ ...valid, degree: "MBBS", ...data }).success,
+      false,
+    );
+});
+test("Diploma accepts SSC-only applicants and validates supplied HSC results", () => {
+  const diploma = {
+    ...valid,
+    degree: "Diploma",
+    hscStatus: "Not Applicable",
+    hscGrade: "",
+    hscYear: "",
+    lastDegree: "SSC",
+  };
+  assert.equal(assessmentSchema.safeParse(diploma).success, true);
+  assert.equal(
+    assessmentSchema.safeParse({ ...valid, degree: "Diploma" }).success,
+    true,
+  );
+  for (const data of [
+    { sscGrade: "" },
+    { sscYear: "" },
+    { hscStatus: "Completed" },
+  ])
+    assert.equal(
+      assessmentSchema.safeParse({ ...diploma, ...data }).success,
+      false,
+    );
+});
+test("HSC Not Applicable is restricted to Diploma", () => {
+  for (const degree of ["Bachelor's", "MBBS", "Master's", "PhD"])
+    assert.equal(
+      assessmentSchema.safeParse({
+        ...valid,
+        degree,
+        hscStatus: "Not Applicable",
+        hscGrade: "",
+        hscYear: "",
+        bachelorGrade: "3.7/4",
+        bachelorYear: "2026",
+        recommendations: "Available",
+        previousDegreeResult: "A",
+        previousDegreeYear: "2026",
+        publications: "No",
+      }).success,
+      false,
+    );
+});
 test("master requires bachelor and recommendations; PhD also postgraduate history", () => {
   assert.equal(
     assessmentSchema.safeParse({ ...valid, degree: "Master's" }).success,

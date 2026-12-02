@@ -9,6 +9,16 @@ export const countries = [
   "Other",
   "Not Sure Yet",
 ] as const;
+export const degreeLevels = [
+  "Diploma",
+  "Bachelor's",
+  "MBBS",
+  "Master's",
+  "PhD",
+] as const;
+export function isPostgraduateDegree(degree: string) {
+  return degree === "Master's" || degree === "PhD";
+}
 export const statuses = [
   "NEW",
   "CONTACTED",
@@ -78,7 +88,11 @@ export const assessmentSchema = z
     passport: z.enum(["Yes", "No", "Applied / Processing"]),
     sscGrade: required,
     sscYear: year,
-    hscStatus: z.enum(["Completed", "Result Pending / Appearing"]),
+    hscStatus: z.enum([
+      "Completed",
+      "Result Pending / Appearing",
+      "Not Applicable",
+    ]),
     hscGrade: short,
     hscYear: year,
     bachelorGrade: short,
@@ -92,7 +106,7 @@ export const assessmentSchema = z
     gapDuration: short,
     gapExplanation: z.string().trim().max(1500),
     country: z.enum(countries),
-    degree: z.enum(["Bachelor's", "Master's", "PhD"]),
+    degree: z.enum(degreeLevels),
     subject: required,
     intake: z.string().max(20),
     intakeUnsure: z.boolean(),
@@ -163,7 +177,12 @@ export const assessmentSchema = z
       if (!v.hscGrade) error("hscGrade", "Enter your HSC/equivalent result.");
       if (!v.hscYear) error("hscYear", "Passing year is required.");
     }
-    if (v.degree !== "Bachelor's") {
+    if (v.hscStatus === "Not Applicable" && v.degree !== "Diploma")
+      error(
+        "hscStatus",
+        "Provide your HSC / equivalent status for this degree.",
+      );
+    if (isPostgraduateDegree(v.degree)) {
       if (!v.bachelorGrade)
         error("bachelorGrade", "Enter your Bachelor's result.");
       if (!v.bachelorYear) error("bachelorYear", "Passing year is required.");

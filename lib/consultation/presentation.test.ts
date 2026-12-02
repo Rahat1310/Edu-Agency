@@ -117,6 +117,36 @@ test("dates use Dhaka time and intakes use month names", () => {
   ]);
 });
 
+test("new degree levels appear in staff emails with the relevant academic history", () => {
+  for (const degree of ["MBBS", "Diploma"] as const) {
+    const email = buildStaffAssessmentEmail({
+      ...details,
+      assessment: {
+        ...assessment,
+        degree,
+        hscStatus: degree === "Diploma" ? "Not Applicable" : "Completed",
+        hscGrade: degree === "Diploma" ? "" : "4",
+        hscYear: degree === "Diploma" ? "" : "2019",
+        bachelorGrade: "",
+        bachelorYear: "",
+        recommendations: "",
+        publications: "",
+        publicationCount: "",
+      },
+      reference: "SAC-TEST",
+      submittedAt: details.consentAt,
+      privateUrl: "https://studyabroadconsultantbd.com/admin/leads/test",
+    });
+    assert.ok(email.text.includes(`Intended degree: ${degree}`));
+    assert.ok(!email.text.includes("Bachelor’s CGPA / grade"));
+    assert.ok(!email.text.includes("Recommendation letters"));
+    if (degree === "Diploma") {
+      assert.ok(email.text.includes("HSC / equivalent status: Not Applicable"));
+      assert.ok(!email.text.includes("Expected HSC passing year"));
+    }
+  }
+});
+
 test("staff email escapes submitted content and includes the private production link", () => {
   const privateUrl =
     "https://studyabroadconsultantbd.com/admin/leads/4716fa50-814c-48f5-b721-d6d499e80b2e";

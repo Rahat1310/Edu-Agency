@@ -7,6 +7,7 @@ Next.js 15.5.23 App Router / React 19, Tailwind 4 and shared marketing layout; E
 ## Routes and changed CTAs
 
 - `/consultation`, `/bn/consultation`: four steps and explicit review; confirmation only in component memory (no public lookup or personal URL).
+- Intended degree options are Diploma, Bachelor's, MBBS, Master's and PhD in both Academic Background and Study Plan. MBBS uses undergraduate academic fields. Diploma applicants may select HSC / equivalent “Not Applicable” when applying after SSC; completed HSC results are validated when supplied. Bachelor's results and recommendation status are required only for Master's and PhD, with postgraduate history and publications status additionally required for PhD.
 - `POST /api/consultation`: bounded 24KB JSON, same-origin, server validation, honeypot, existing rate limiter and configured Turnstile verification. Opaque UUID retry key plus SHA-256 payload binding. The client cannot set assignment/reference/status.
 - `/admin/leads`: unified lead list for all sources, with processing-stage and source/application filters. `/admin/leads?view=assessments` retains the assessment follow-up dashboard with date/destination/status/counsellor filters, counts and pagination.
 - `/admin/leads/[id]`: full assessment, private notes, status, reassignment, follow-up and outbox inspection/retry.
@@ -103,7 +104,7 @@ Run `npm run typecheck`, `npm run lint`, `npm run build`. Run actual tests using
 
 Before production, on an isolated Neon branch with sandbox providers:
 
-- Apply migration and configure a real/test staff profile. Complete Bachelor, Master and PhD submissions, including pending HSC, MOI/Not Taken, study gaps, China HSK, multiple tests and unknown intake.
+- Apply migration and configure a real/test staff profile. Complete Diploma, Bachelor, MBBS, Master and PhD submissions, including SSC-only Diploma, pending HSC, MOI/Not Taken, study gaps, China HSK, multiple tests and unknown intake.
 - Submit the same key/payload twice and concurrently: one lead, same reference, two outbox jobs. Different keys concurrently: different references. Changed payload with reused key: 409. Invalid payload: no saved lead/jobs.
 - Disable/omit staff counsellor profile: save the agency-designated contact snapshot without a staff-account link. Re-enable: new leads link to the staff profile; old contact snapshots remain unchanged.
 - Check anonymous and student accounts cannot read detail/list or invoke staff mutations; check active staff search/reference, destination/date/counsellor filters, pagination, status/notes/reassignment.

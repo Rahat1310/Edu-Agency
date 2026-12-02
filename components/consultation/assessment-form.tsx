@@ -4,6 +4,8 @@ import { useRef, useState, type ReactNode } from "react";
 import {
   assessmentSchema,
   countries,
+  degreeLevels,
+  isPostgraduateDegree,
   tests,
   supportingDocumentOptions,
   CONSENT_TEXT,
@@ -128,7 +130,36 @@ export function AssessmentForm({
   const title = useRef<HTMLHeadingElement>(null);
   const tracked = useRef(false);
   const update = (name: keyof Assessment, value: unknown) =>
-    setA((prev) => ({ ...prev, [name]: value }));
+    setA((prev) => {
+      const next = { ...prev, [name]: value };
+      if (name === "degree") {
+        if (next.degree === "Diploma" && !prev.hscGrade && !prev.hscYear)
+          next.hscStatus = "Not Applicable";
+        else if (
+          next.degree !== "Diploma" &&
+          next.hscStatus === "Not Applicable"
+        )
+          next.hscStatus = "Completed";
+        if (!isPostgraduateDegree(next.degree)) {
+          next.bachelorGrade = "";
+          next.bachelorYear = "";
+          next.institution = "";
+          next.recommendations = "";
+        }
+        if (next.degree !== "PhD") {
+          next.previousDegreeResult = "";
+          next.previousDegreeYear = "";
+          next.publications = "";
+          next.publicationCount = "";
+          next.publicationDetails = "";
+        }
+      }
+      if (name === "hscStatus" && value === "Not Applicable") {
+        next.hscGrade = "";
+        next.hscYear = "";
+      }
+      return next;
+    });
   const field = (
     name: keyof Assessment,
     label: string,
@@ -453,11 +484,7 @@ export function AssessmentForm({
             )}
             {step === 1 && (
               <>
-                {field("degree", "Intended degree level *", [
-                  "Bachelor's",
-                  "Master's",
-                  "PhD",
-                ])}
+                {field("degree", "Intended degree level *", degreeLevels)}
                 {field(
                   "sscGrade",
                   "SSC / equivalent grade *",
@@ -471,21 +498,33 @@ export function AssessmentForm({
                   undefined,
                   "number",
                 )}
-                {field("hscStatus", "HSC / equivalent status *", [
-                  "Completed",
-                  "Result Pending / Appearing",
-                ])}
+                {field(
+                  "hscStatus",
+                  "HSC / equivalent status *",
+                  a.degree === "Diploma"
+                    ? [
+                        "Completed",
+                        "Result Pending / Appearing",
+                        "Not Applicable",
+                      ]
+                    : ["Completed", "Result Pending / Appearing"],
+                  "text",
+                  a.degree === "Diploma"
+                    ? "Select Not Applicable if you are applying after SSC / equivalent."
+                    : undefined,
+                )}
                 {a.hscStatus === "Completed" &&
                   field("hscGrade", "HSC / equivalent grade *")}
-                {field(
-                  "hscYear",
-                  a.hscStatus === "Completed"
-                    ? "HSC passing year *"
-                    : "Expected HSC passing year (optional)",
-                  undefined,
-                  "number",
-                )}
-                {a.degree !== "Bachelor's" && (
+                {a.hscStatus !== "Not Applicable" &&
+                  field(
+                    "hscYear",
+                    a.hscStatus === "Completed"
+                      ? "HSC passing year *"
+                      : "Expected HSC passing year (optional)",
+                    undefined,
+                    "number",
+                  )}
+                {isPostgraduateDegree(a.degree) && (
                   <>
                     {field("bachelorGrade", "Bachelor's CGPA / grade *")}
                     {field(
@@ -537,17 +576,17 @@ export function AssessmentForm({
             {step === 2 && (
               <>
                 {field("country", "Preferred country *", countries)}
-                {field("degree", "Intended degree level *", [
-                  "Bachelor's",
-                  "Master's",
-                  "PhD",
-                ])}
+                {field("degree", "Intended degree level *", degreeLevels)}
                 {field(
                   "subject",
                   "Preferred subject *",
                   undefined,
                   "text",
-                  "For example: Computer Science, Business, or Not Sure Yet.",
+                  a.degree === "MBBS"
+                    ? "For example: Medicine / MBBS."
+                    : a.degree === "Diploma"
+                      ? "For example: Engineering, Nursing, Business, or Not Sure Yet."
+                      : "For example: Computer Science, Business, or Not Sure Yet.",
                 )}
                 <div>
                   <label className="flex items-center gap-3">
@@ -710,7 +749,7 @@ export function AssessmentForm({
                     )}
                   </>
                 )}
-                {a.degree !== "Bachelor's" &&
+                {isPostgraduateDegree(a.degree) &&
                   field("recommendations", "Recommendation letters *", [
                     "",
                     "Available",
