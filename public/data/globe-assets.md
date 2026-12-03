@@ -18,3 +18,7 @@ Solar System Scope, based on NASA imagery.
 The globe's remaining Earth textures were already present in the project.
 Cloud movement and sunlight are illustrative animations, not live weather or
 real-time astronomical data.
+
+The `.webp` globe textures are optimized derivatives of the original textures
+kept alongside them. They are resized to at most 2048 pixels wide and encoded
+as WebP at quality 82; the clouds retain the attribution and license above.

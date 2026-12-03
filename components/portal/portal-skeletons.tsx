@@ -1,5 +1,4 @@
 import { DeskSkeleton } from "@/components/desk/skeleton";
-import { BrandLoader } from "@/components/ui/brand-loader";
 import { documentTypeValues } from "@/lib/documents/constants";
 
 export function PortalDashboardSkeleton() {
@@ -11,7 +10,6 @@ export function PortalDashboardSkeleton() {
       aria-label="Loading your file"
     >
       <span className="sr-only">Loading your file</span>
-      <BrandLoader label="Loading your file" compact decorative />
       <DeskSkeleton className="h-3 w-24" />
       <DeskSkeleton className="h-9 w-48" />
       <DeskSkeleton className="h-16 w-full" />
@@ -80,7 +78,6 @@ export function PortalDocumentsSkeleton() {
       aria-label="Loading your papers"
     >
       <span className="sr-only">Loading your papers</span>
-      <BrandLoader label="Loading your papers" compact decorative />
       <DeskSkeleton className="h-3 w-24" />
       <DeskSkeleton className="h-9 w-64" />
       <DeskSkeleton className="h-16 w-full" />
@@ -109,7 +106,6 @@ export function PortalMatchesSkeleton() {
       aria-label="Loading your matches"
     >
       <span className="sr-only">Loading your matches</span>
-      <BrandLoader label="Finding your matches" compact decorative />
       <DeskSkeleton className="h-3 w-24" />
       <DeskSkeleton className="h-9 w-72" />
       <DeskSkeleton className="h-16 w-full" />

@@ -1,4 +1,8 @@
-import type { CounsellorContact, StoredAssessment } from "./schema";
+import {
+  academicLabels,
+  type CounsellorContact,
+  type StoredAssessment,
+} from "./schema";
 
 export type AssessmentRow = { label: string; value: string | string[] };
 export type AssessmentSection = { title: string; rows: AssessmentRow[] };
@@ -66,6 +70,7 @@ export function buildAssessmentSections({
     if (rows.length) sections.push({ title, rows });
   };
   const c = counselor === undefined ? a.assignedCounselor : counselor;
+  const academic = academicLabels(a.academicSystem);
   section("Personal & contact details", [
     ["Full name", a.name],
     [
@@ -87,15 +92,22 @@ export function buildAssessmentSections({
     ["Email address", a.email || "Not provided"],
   ]);
   section("Academic background", [
-    ["SSC / equivalent result", a.sscGrade],
-    ["SSC / equivalent passing year", a.sscYear],
-    ["HSC / equivalent status", a.hscStatus],
-    ["HSC / equivalent result", a.hscGrade],
+    ["School qualification system", a.academicSystem],
+    ["Exam board", academic.international ? a.examBoard : ""],
+    [academic.secondaryResult, a.sscGrade],
+    [`${academic.secondary} passing year`, a.sscYear],
+    [`${academic.higherSecondary} status`, a.hscStatus],
+    [
+      academic.higherSecondaryResult,
+      a.hscStatus === "Completed" ? a.hscGrade : "",
+    ],
     [
       a.hscStatus === "Completed"
-        ? "HSC / equivalent passing year"
-        : "Expected HSC passing year",
-      a.hscYear,
+        ? `${academic.higherSecondary} passing year`
+        : academic.international
+          ? "Expected A Level passing year"
+          : "Expected HSC passing year",
+      a.hscStatus !== "Not Applicable" ? a.hscYear : "",
     ],
     ["Bachelor’s CGPA / grade", a.bachelorGrade],
     ["Bachelor’s passing year", a.bachelorYear],

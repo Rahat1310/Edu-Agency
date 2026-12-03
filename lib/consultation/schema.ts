@@ -16,6 +16,21 @@ export const degreeLevels = [
   "Master's",
   "PhD",
 ] as const;
+export const academicSystems = ["SSC / HSC", "O / A Levels"] as const;
+export function academicLabels(system?: (typeof academicSystems)[number]) {
+  const international = system === "O / A Levels";
+  return {
+    international,
+    secondary: international ? "O Level" : "SSC / equivalent",
+    higherSecondary: international ? "A Level" : "HSC / equivalent",
+    secondaryResult: international
+      ? "O Level subjects and grades"
+      : "SSC / equivalent result",
+    higherSecondaryResult: international
+      ? "A Level subjects and grades"
+      : "HSC / equivalent result",
+  };
+}
 export function isPostgraduateDegree(degree: string) {
   return degree === "Master's" || degree === "PhD";
 }
@@ -86,14 +101,18 @@ export const assessmentSchema = z
     email: z.union([z.literal(""), z.email().max(254)]),
     location: required,
     passport: z.enum(["Yes", "No", "Applied / Processing"]),
-    sscGrade: required,
+    // Optional for assessments saved before academic systems were recorded.
+    academicSystem: z.enum(academicSystems).optional(),
+    examBoard: short.optional(),
+    // These fields store subject-grade summaries for O/A Level students.
+    sscGrade: z.string().trim().min(1, "This field is required.").max(1000),
     sscYear: year,
     hscStatus: z.enum([
       "Completed",
       "Result Pending / Appearing",
       "Not Applicable",
     ]),
-    hscGrade: short,
+    hscGrade: z.string().trim().max(1000),
     hscYear: year,
     bachelorGrade: short,
     bachelorYear: year,
@@ -139,6 +158,7 @@ export const assessmentSchema = z
       .optional(),
   })
   .superRefine((v, ctx) => {
+    const labels = academicLabels(v.academicSystem);
     const error = (path: string, message: string) =>
       ctx.addIssue({ code: "custom", path: path.split("."), message });
     if (!v.dob && !v.age) error("dob", "Provide date of birth or age.");
@@ -174,13 +194,14 @@ export const assessmentSchema = z
           "hscYear",
           "Completed qualifications cannot have a future passing year.",
         );
-      if (!v.hscGrade) error("hscGrade", "Enter your HSC/equivalent result.");
+      if (!v.hscGrade)
+        error("hscGrade", `Enter your ${labels.higherSecondaryResult}.`);
       if (!v.hscYear) error("hscYear", "Passing year is required.");
     }
     if (v.hscStatus === "Not Applicable" && v.degree !== "Diploma")
       error(
         "hscStatus",
-        "Provide your HSC / equivalent status for this degree.",
+        `Provide your ${labels.higherSecondary} status for this degree.`,
       );
     if (isPostgraduateDegree(v.degree)) {
       if (!v.bachelorGrade)
@@ -239,9 +260,15 @@ export const assessmentSchema = z
     if (v.publicationCount && !/^\d{1,4}$/.test(v.publicationCount))
       error("publicationCount", "Enter a whole number.");
     if (v.sscYear && v.hscYear && +v.hscYear < +v.sscYear)
-      error("hscYear", "HSC year cannot precede SSC.");
+      error(
+        "hscYear",
+        `${labels.higherSecondary} year cannot precede ${labels.secondary}.`,
+      );
     if (v.bachelorYear && v.hscYear && +v.bachelorYear < +v.hscYear)
-      error("bachelorYear", "Bachelor's year cannot precede HSC.");
+      error(
+        "bachelorYear",
+        `Bachelor's year cannot precede ${labels.higherSecondary}.`,
+      );
   });
 export type Assessment = z.infer<typeof assessmentSchema>;
 export type CounsellorContact = {

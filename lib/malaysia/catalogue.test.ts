@@ -149,6 +149,9 @@ test("original layout boundaries preserve foundation rows, professional levels a
     "MY-142",
     /^MASTER OF SOCIAL SCIENCE IN PSYCHOLOGY$/,
   )[0];
+  assert.ok(psychology);
+  assert.ok(psychology.tables[0]);
+  assert.ok(psychology.tables[1]);
   assert.ok(psychology.refs.some((r) => r.page === "6"));
   assert.deepEqual(
     psychology.tables[0].rows.find((r) => r[0] === "Grand total fees"),
@@ -204,6 +207,8 @@ test("Taylor merged graphic cells retain currencies, complete titles and exact i
     "MY-145",
     /^Bachelor of Business \(Hons\)$/,
   )[0];
+  assert.ok(business);
+  assert.ok(business.tables[0]);
   assert.deepEqual(business.tables[0].rows, [
     ["February", "2 years 11 months", "159,859", "39,965"],
     ["April", "2 years 9 months", "159,859", "39,965"],
@@ -230,6 +235,8 @@ test("Taylor merged graphic cells retain currencies, complete titles and exact i
     hasPrice("MY-145", /^Bachelor of Food Science \(Hons\)$/, "151,273"),
   );
   const applied = sourceSchedules("MY-145", /^Master of Applied Computing$/)[0];
+  assert.ok(applied);
+  assert.ok(applied.tables[0]);
   assert.deepEqual(
     applied.tables[0].rows.find((r) => r[0] === "September"),
     [
@@ -253,6 +260,9 @@ test("MILA open grid borders do not join programmes or omit last payments", () =
     "MY-117",
     /^Bachelor of Science \(Biotechnology\) \(Hons\)$/,
   )[0];
+  assert.ok(biotech);
+  assert.ok(biotech.tables[0]);
+  assert.ok(biotech.tables[0].rows[6]);
   assert.equal(biotech.tables[0].rows.length, 7);
   assert.deepEqual(biotech.tables[0].rows[6].slice(-4), [
     "1,800",
@@ -264,6 +274,8 @@ test("MILA open grid borders do not join programmes or omit last payments", () =
     "MY-117",
     /^Doctor of Philosophy in Engineering/,
   )[0];
+  assert.ok(phd);
+  assert.ok(phd.tables[0]);
   assert.equal(phd.tables[0].rows.length, 6);
   assert.deepEqual(
     phd.tables[0].rows.map((r) => r.at(-1)),
@@ -273,11 +285,19 @@ test("MILA open grid borders do not join programmes or omit last payments", () =
     "MY-117",
     /^Doctorate of Business Administration/,
   )[0];
+  assert.ok(dba);
+  assert.ok(dba.tables[0]);
+  assert.ok(dba.tables[0].rows[5]);
   assert.equal(dba.tables[0].rows.length, 15);
   assert.equal(dba.tables[0].rows[5].at(-1), "7750");
   const accounting = sourceSchedules("MY-117", /^Bachelor of Accounting/)[0];
+  assert.ok(accounting);
+  assert.ok(accounting.tables[0]);
   assert.equal(accounting.tables[0].rows.length, 7);
   const mass = sourceSchedules("MY-117", /^Bachelor of Mass Communication/)[0];
+  assert.ok(mass);
+  assert.ok(mass.tables[0]);
+  assert.ok(mass.tables[0].rows[6]);
   assert.equal(mass.tables[0].rows.length, 7);
   assert.equal(mass.tables[0].rows[6].at(-1), "2,250");
 });

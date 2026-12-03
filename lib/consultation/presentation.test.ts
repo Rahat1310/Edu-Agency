@@ -177,3 +177,58 @@ test("staff email escapes submitted content and includes the private production 
   assert.ok(email.html.includes("First line<br>Second line"));
   assert.ok(email.html.includes(`<a href="${privateUrl}"`));
 });
+
+test("O/A Level assessments and staff emails preserve subject grades and the exam board", () => {
+  const oa = {
+    ...assessment,
+    academicSystem: "O / A Levels" as const,
+    examBoard: "Cambridge International",
+    sscGrade: "Mathematics: A*\nEnglish: B",
+    hscGrade: "Biology: A\nChemistry: B",
+  };
+  const rows = buildAssessmentSections({ assessment: oa }).flatMap(
+    (s) => s.rows,
+  );
+  assert.equal(
+    rows.find((r) => r.label === "O Level subjects and grades")?.value,
+    oa.sscGrade,
+  );
+  assert.equal(
+    rows.find((r) => r.label === "A Level subjects and grades")?.value,
+    oa.hscGrade,
+  );
+  assert.equal(rows.find((r) => r.label === "Exam board")?.value, oa.examBoard);
+  assert.ok(!rows.some((r) => /SSC|HSC/.test(r.label)));
+  const email = buildStaffAssessmentEmail({
+    assessment: oa,
+    reference: "SAC-TEST",
+    privateUrl: "https://example.com/admin/leads/test",
+  });
+  assert.ok(
+    email.text.includes(
+      "A Level subjects and grades: Biology: A\nChemistry: B",
+    ),
+  );
+  assert.ok(email.html.includes("Biology: A<br>Chemistry: B"));
+  assert.ok(email.text.includes("Exam board: Cambridge International"));
+});
+
+test("pending and not-applicable A Levels omit hidden stale results", () => {
+  for (const hscStatus of [
+    "Result Pending / Appearing",
+    "Not Applicable",
+  ] as const) {
+    const rows = buildAssessmentSections({
+      assessment: {
+        ...assessment,
+        academicSystem: "O / A Levels",
+        hscStatus,
+      },
+    }).flatMap((s) => s.rows);
+    assert.ok(!rows.some((r) => r.label === "A Level subjects and grades"));
+    assert.equal(
+      rows.find((r) => r.label === "Expected A Level passing year")?.value,
+      hscStatus === "Not Applicable" ? undefined : assessment.hscYear,
+    );
+  }
+});

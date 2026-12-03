@@ -1,3 +1,21 @@
+.deferredGlobe {
+  display: grid;
+}
+.globePreview,
+.globeScene {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.deferredGlobe:has(.globeScene .explorer) .globePreview {
+  visibility: hidden;
+  pointer-events: none;
+}
+.globeScene {
+  position: relative;
+}
+.globeScene:has(.explorer) {
+  background: #fafafa;
+}
 .explorer {
   position: relative;
   width: 100%;
@@ -447,7 +465,7 @@
   border-radius: 50%;
   background-image:
     radial-gradient(circle at 28% 25%, transparent 20%, #071a32b0 85%),
-    url("/textures/earth/earth_blue_marble.jpg");
+    url("/textures/earth/earth_blue_marble.webp");
   background-size:
     cover,
     auto 100%;

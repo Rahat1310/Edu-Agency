@@ -253,3 +253,87 @@ test("HTML email content escapes hostile markup", () => {
     "&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;test&#39;",
   );
 });
+
+test("O/A Level subject grades are accepted for Bachelor's and MBBS without GPA conversion", () => {
+  for (const degree of ["Bachelor's", "MBBS"]) {
+    const a = assessmentSchema.parse({
+      ...valid,
+      academicSystem: "O / A Levels",
+      examBoard: "Cambridge International",
+      sscGrade: "Mathematics: A*\nEnglish: B\nBiology: A",
+      hscGrade: "Biology: A\nChemistry: B\nPhysics: A",
+      lastDegree: "A Level",
+      degree,
+    });
+    assert.equal(a.academicSystem, "O / A Levels");
+    assert.equal(a.examBoard, "Cambridge International");
+    assert.equal(a.hscGrade, "Biology: A\nChemistry: B\nPhysics: A");
+    assert.equal(a.bachelorGrade, "");
+  }
+});
+
+test("O Level-only Diploma and pending A Level applicants can continue", () => {
+  for (const data of [
+    { degree: "Diploma", hscStatus: "Not Applicable", lastDegree: "O Level" },
+    {
+      degree: "Bachelor's",
+      hscStatus: "Result Pending / Appearing",
+      lastDegree: "O Level",
+    },
+  ]) {
+    assert.equal(
+      assessmentSchema.safeParse({
+        ...valid,
+        ...data,
+        academicSystem: "O / A Levels",
+        sscGrade: "Mathematics: 9\nEnglish: 7",
+        hscGrade: "",
+        hscYear: "",
+      }).success,
+      true,
+    );
+  }
+});
+
+test("O/A Levels require completed results and chronological passing years", () => {
+  const oa = {
+    ...valid,
+    academicSystem: "O / A Levels",
+    lastDegree: "A Level",
+  };
+  for (const data of [
+    { sscGrade: "" },
+    { sscYear: "" },
+    { hscGrade: "" },
+    { hscYear: "" },
+    { hscYear: "2021" },
+    { hscStatus: "Not Applicable" },
+    { sscGrade: "A".repeat(1001) },
+    { academicSystem: "Unknown" },
+  ])
+    assert.equal(assessmentSchema.safeParse({ ...oa, ...data }).success, false);
+  const result = assessmentSchema.safeParse({ ...oa, hscGrade: "" });
+  assert.equal(result.success, false);
+  if (!result.success)
+    assert.ok(
+      result.error.issues.some((i) =>
+        i.message.includes("A Level subjects and grades"),
+      ),
+    );
+});
+
+test("O/A Level subject summaries can exceed the old single-result length", () => {
+  const summary = Array.from(
+    { length: 12 },
+    (_, i) => `Subject ${i + 1}: A*`,
+  ).join("\n");
+  assert.ok(summary.length > 160);
+  assert.equal(
+    assessmentSchema.safeParse({
+      ...valid,
+      academicSystem: "O / A Levels",
+      sscGrade: summary,
+    }).success,
+    true,
+  );
+});

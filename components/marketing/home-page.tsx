@@ -1,6 +1,5 @@
 import { MessageCircle, ShieldCheck, Star } from "lucide-react";
 import Link from "next/link";
-import * as motion from "framer-motion/client";
 
 import { LeadForm } from "@/components/lead-form";
 import { DestinationCard } from "@/components/marketing/destination-card";
@@ -13,22 +12,16 @@ import { HomeAboutSection } from "@/components/marketing/home-about-section";
 import { JourneyRoadmap } from "@/components/marketing/journey-roadmap";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { PageShell } from "@/components/layout/page-shell";
-import {
-  DESTINATIONS,
-  DESTINATION_SLUGS,
-  type DestinationSlug,
-} from "@/lib/destinations";
+import { DESTINATIONS, DESTINATION_SLUGS } from "@/lib/destinations";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
-import type { UpcomingIntakeCountdown } from "@/lib/intakes/countdown";
 import type { SuccessStoryView } from "@/lib/success-stories/featured";
 import { getWhatsAppHref } from "@/lib/whatsapp";
 
 type HomePageProps = {
   locale: Locale;
   dict: Dictionary;
-  countdowns?: Partial<Record<DestinationSlug, UpcomingIntakeCountdown>>;
   stories?: SuccessStoryView[];
   storiesOffset?: number;
 };
@@ -52,30 +45,16 @@ export function HomePage({
           {/* Top Centered Header Content: Clean, High Clarity, Zero Visual Clutter */}
           <div className="mx-auto flex max-w-3xl flex-col items-center">
             {/* Minimal Clean Pill Badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.14em] text-[var(--brand-blue)] uppercase"
-            >
+            <div className="inline-flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.14em] text-[var(--brand-blue)] uppercase">
               <span>
                 {locale === "bn"
                   ? "স্প্রিং ২০২৭ সেশন অ্যাডমিশন"
                   : "Spring 2027 Admissions Open"}
               </span>
-            </motion.div>
+            </div>
 
             {/* Simple, Punchy Display Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.2,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="font-heading mt-4 text-[2.5rem] leading-[1.1] font-semibold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.08] lg:text-[3.8rem]"
-            >
+            <h1 className="font-heading mt-4 text-[2.5rem] leading-[1.1] font-semibold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.08] lg:text-[3.8rem]">
               {locale === "bn" ? (
                 <>
                   বিশ্বের শীর্ষ বিশ্ববিদ্যালয়ে{" "}
@@ -91,35 +70,17 @@ export function HomePage({
                   </span>
                 </>
               )}
-            </motion.h1>
+            </h1>
 
             {/* Simple, Crisp Paragraph (2 lines max, centered) */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.3,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-4 max-w-2xl text-base leading-relaxed font-normal text-slate-600 sm:text-lg"
-            >
+            <p className="mt-4 max-w-2xl text-base leading-relaxed font-normal text-slate-600 sm:text-lg">
               {locale === "bn"
                 ? "আবেদন থেকে ভিসা — মালয়েশিয়া, চীন, দক্ষিণ কোরিয়া ও ভারতের জন্য পূর্ণাঙ্গ সেবা।"
                 : "Full-service support — from application to visa — for Malaysia, China, South Korea & India."}
-            </motion.p>
+            </p>
 
             {/* Clean Action Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.4,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
-            >
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href={localizedHref("/consultation", locale)}
                 className="btn-sunset inline-flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-bold shadow-md"
@@ -145,15 +106,10 @@ export function HomePage({
                     : "WhatsApp Consultation"}
                 </span>
               </a>
-            </motion.div>
+            </div>
 
             {/* Social Proof & Rating Bar (Single clean line) */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs"
-            >
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
               <div className="flex items-center gap-1 text-amber-500">
                 {[...Array(5)].map((_, i) => (
                   <Star
@@ -179,36 +135,18 @@ export function HomePage({
                   ? "১০০% স্বচ্ছ গাইডেন্স"
                   : "100% Transparent Process"}
               </span>
-            </motion.div>
+            </div>
           </div>
 
           {/* Bottom Horizon: 3D Earth Globe Arching up from Bottom */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1.1,
-              delay: 0.35,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="relative mx-auto -mb-4 w-full max-w-6xl select-none"
-          >
+          <div className="relative mx-auto -mb-4 w-full max-w-6xl select-none">
             <HeroGlobe locale={locale} />
-          </motion.div>
+          </div>
 
           {/* Features / Why Choose Us Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.45,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="mt-6 mb-10 w-full sm:mt-8 sm:mb-12"
-          >
+          <div className="mt-6 mb-10 w-full sm:mt-8 sm:mb-12">
             <HeroFeaturesBar dict={dict} />
-          </motion.div>
+          </div>
         </PageShell>
       </section>
 

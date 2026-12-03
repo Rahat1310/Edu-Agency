@@ -36,6 +36,7 @@ const bodyFontEn = Inter({
 const displayFontBn = Anek_Bangla({
   subsets: ["bengali"],
   variable: "--font-display-bn",
+  preload: false,
   display: "swap",
 });
 
@@ -43,6 +44,7 @@ const displayFontBn = Anek_Bangla({
 const bodyFontBn = Noto_Sans_Bengali({
   subsets: ["bengali"],
   variable: "--font-sans-bn",
+  preload: false,
   display: "swap",
 });
 
@@ -91,7 +93,7 @@ export default function RootLayout({
         {/* Google Tag Manager */}
         <Script
           id="gtm-script"
-          strategy="beforeInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
