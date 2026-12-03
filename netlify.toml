@@ -1,4 +1,6 @@
 [build.environment]
+  # Keep open tabs on a consistent deployment while a new release goes live.
+  NETLIFY_NEXT_SKEW_PROTECTION = "true"
   # These variables hold public, non-sensitive values (route paths, public
   # contact details, browser-safe keys). Next.js intentionally inlines them into
   # the build output, which trips Netlify's secrets scanner because they are

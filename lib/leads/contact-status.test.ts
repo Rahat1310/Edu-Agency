@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PgDialect } from "drizzle-orm/pg-core";
 
-import { leadContactStatusOptions } from "@/lib/leads/labels";
+import {
+  leadContactStatusLabels,
+  leadContactStatusOptions,
+} from "@/lib/leads/labels";
 import { leadContactStatusChangeQuery } from "@/lib/leads/contact-status";
 import {
   leadListQuerySchema,
@@ -16,10 +19,12 @@ const change = {
   toStatus: "file_open" as const,
 };
 
-test("lead menus and filters accept only contact statuses and File open", () => {
+test("lead menus and filters accept all contact statuses", () => {
   assert.deepEqual(leadContactStatusOptions, [
     "new",
     "contacted",
+    "whatsapp_message",
+    "phone_call",
     "not_connected",
     "not_interested",
     "file_open",
@@ -39,6 +44,26 @@ test("lead menus and filters accept only contact statuses and File open", () => 
       false,
     );
     assert.equal(leadListQuerySchema.parse({ status }).status, "");
+  }
+});
+
+test("WhatsApp message and Phone call can be saved and changed with readable history", () => {
+  for (const status of ["whatsapp_message", "phone_call"] as const) {
+    assert.equal(
+      moveLeadContactStatusSchema.safeParse({ ...change, fromStatus: status })
+        .success,
+      true,
+    );
+    const query = new PgDialect().sqlToQuery(
+      leadContactStatusChangeQuery({ ...change, toStatus: status }),
+    );
+    assert.ok(query.params.includes(status));
+    assert.ok(
+      query.params.includes(
+        `Lead status changed: Contacted → ${leadContactStatusLabels[status]}.`,
+      ),
+    );
+    assert.doesNotMatch(query.sql, /SET status=|UPDATE applications/);
   }
 });
 

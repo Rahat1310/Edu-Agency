@@ -104,6 +104,8 @@ export const leadStatuses = [
 export const leadContactStatuses = [
   "new",
   "contacted",
+  "whatsapp_message",
+  "phone_call",
   "not_connected",
   "not_interested",
   "file_open",

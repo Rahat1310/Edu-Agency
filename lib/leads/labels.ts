@@ -35,6 +35,8 @@ export const leadContactStatusOptions = leadContactStatuses;
 export const leadContactStatusLabels: Record<LeadContactStatus, string> = {
   new: "New",
   contacted: "Contacted",
+  whatsapp_message: "WhatsApp message",
+  phone_call: "Phone call",
   not_connected: "Not connected",
   not_interested: "Not interested",
   file_open: "File open",

@@ -43,7 +43,24 @@ function isPublicRoute(pathname: string): boolean {
   );
 }
 
-const runClerk = clerkMiddleware(async (auth) => {
+const runClerk = clerkMiddleware(async (auth, request) => {
+  // Clerk's default protection rewrites unauthenticated RSC/prefetch requests
+  // to a deliberately missing route. Next can cache that result and show a
+  // 404 when a user later clicks a protected page. Redirect page reads
+  // explicitly, while retaining Clerk's API and Server Action protection.
+  const isPageRead =
+    (request.method === "GET" || request.method === "HEAD") &&
+    !/^\/(?:api|trpc|__clerk)(?:\/|$)/.test(request.nextUrl.pathname);
+
+  if (isPageRead) {
+    const session = await auth();
+    if (!session.isAuthenticated) {
+      const returnTo = new URL(request.url);
+      returnTo.searchParams.delete("_rsc");
+      return session.redirectToSignIn({ returnBackUrl: returnTo.toString() });
+    }
+  }
+
   await auth.protect();
 });
 
