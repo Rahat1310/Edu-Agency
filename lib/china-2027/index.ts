@@ -1,5 +1,6 @@
 import rawOffers from "./offers.json";
 import type { ChinaOffer } from "./types";
+import { studentChinaOffer } from "@/lib/programs-offer-copy";
 import type {
   PublicProgramDetail,
   PublicProgramFilters,
@@ -88,7 +89,10 @@ export function filterChinaOffers(filters: Partial<PublicProgramFilters>) {
   );
 }
 
-export function chinaOfferProgram(offer: ChinaOffer): PublicProgramDetail {
+export function chinaOfferProgram(
+  catalogueOffer: ChinaOffer,
+): PublicProgramDetail {
+  const offer = studentChinaOffer(catalogueOffer);
   return {
     id: offer.id,
     universityName: offer.university,
@@ -99,7 +103,7 @@ export function chinaOfferProgram(offer: ChinaOffer): PublicProgramDetail {
       offer.tuition.amount == null ? "" : String(offer.tuition.amount),
     tuitionCurrency: "CNY",
     tuitionDisplay: offer.tuition.display,
-    intakeMonths: offer.entryIntakes ?? [offer.intake],
+    intakeMonths: catalogueOffer.entryIntakes ?? [catalogueOffer.intake],
     requirements: [
       ...offer.requirements,
       ...offer.notes,

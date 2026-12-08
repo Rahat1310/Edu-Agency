@@ -4,13 +4,17 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Locale } from "@/lib/i18n/config";
+import {
+  CountryFlagBadge,
+  type CountryFlagSlug,
+} from "@/components/marketing/destination-watermarks";
 
 interface StudentMilestone {
   name: string;
   from: string;
   university: string;
   country: string;
-  flag: string;
+  flag: CountryFlagSlug;
   achievement: string;
   program: string;
   badgeColor: string;
@@ -22,7 +26,7 @@ const MILESTONES: StudentMilestone[] = [
     from: "Dhaka",
     university: "Zhejiang University",
     country: "China",
-    flag: "🇨🇳",
+    flag: "china",
     achievement: "100% CSC Full Scholarship",
     program: "B.Sc Computer Science & AI",
     badgeColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
@@ -32,7 +36,7 @@ const MILESTONES: StudentMilestone[] = [
     from: "Chittagong",
     university: "Monash University Malaysia",
     country: "Malaysia",
-    flag: "🇲🇾",
+    flag: "malaysia",
     achievement: "Visa Approved in 11 Days",
     program: "B.Eng Software Engineering",
     badgeColor: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
@@ -42,7 +46,7 @@ const MILESTONES: StudentMilestone[] = [
     from: "Dhaka",
     university: "Seoul National University",
     country: "South Korea",
-    flag: "🇰🇷",
+    flag: "south-korea",
     achievement: "GKS Government Scholarship",
     program: "M.Sc Robotics & Automation",
     badgeColor: "text-purple-400 border-purple-500/30 bg-purple-500/10",
@@ -52,7 +56,7 @@ const MILESTONES: StudentMilestone[] = [
     from: "Sylhet",
     university: "VIT Vellore",
     country: "India",
-    flag: "🇮🇳",
+    flag: "india",
     achievement: "75% Merit Tuition Waiver",
     program: "B.Tech Information Technology",
     badgeColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
@@ -62,7 +66,7 @@ const MILESTONES: StudentMilestone[] = [
     from: "Dhaka",
     university: "IU International Univ",
     country: "Germany / EU",
-    flag: "🇩🇪",
+    flag: "germany",
     achievement: "Visa Granted + 50% Waiver",
     program: "M.Sc Data Science",
     badgeColor: "text-sky-400 border-sky-500/30 bg-sky-500/10",
@@ -72,7 +76,7 @@ const MILESTONES: StudentMilestone[] = [
     from: "Rajshahi",
     university: "Harbin Institute of Tech",
     country: "China",
-    flag: "🇨🇳",
+    flag: "china",
     achievement: "Presidential Full Waiver",
     program: "Mechanical Engineering",
     badgeColor: "text-rose-400 border-rose-500/30 bg-rose-500/10",
@@ -141,7 +145,7 @@ export function HeroLiveTicker({ locale = "en" }: { locale?: Locale }) {
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 text-base shadow-2xs">
-                  {current.flag}
+                  <CountryFlagBadge slug={current.flag} />
                 </div>
                 <div className="min-w-0 truncate">
                   <div className="flex items-center gap-2">

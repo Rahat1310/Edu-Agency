@@ -7,7 +7,6 @@ import { MalaysiaProgrammeDetail } from "./malaysia-catalogue";
 
 import { PageShell } from "@/components/layout/page-shell";
 import { costCalculatorHref } from "@/lib/costs/href";
-import { chinaAdmissionsUrl } from "@/lib/china-admissions";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
@@ -102,8 +101,8 @@ export function ProgramDetail({
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
             <p>
               {locale === "bn"
-                ? "এটি আগের তালিকার তথ্য। এই প্রোগ্রামের ২০২৭-এর ফি বা প্রাপ্যতা যাচাই করা হয়নি।"
-                : "This is an older listing. Its 2027 availability and fees have not been verified."}
+                ? "এটি আগের ইনটেকের তালিকা। বর্তমান ফি ও কোর্সের প্রাপ্যতা আমাদের টিমের কাছ থেকে জেনে নিন।"
+                : "This listing is from an earlier intake. Ask our team for current fees and course availability."}
             </p>
             <Link
               href={localizedHref("/programs?country=china", locale)}
@@ -121,16 +120,16 @@ export function ProgramDetail({
           <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
             <p>
               {locale === "bn"
-                ? "তালিকাভুক্ত ফি পরিকল্পনার জন্য। নির্দিষ্ট কোর্সের নাম, পাঠদানের ভাষা, বর্তমান ফি, আবেদনের শেষ তারিখ ও স্কলারশিপ বিশ্ববিদ্যালয়ের লিখিত অফার দিয়ে নিশ্চিত করুন।"
-                : "Listed fees are for planning. Confirm the exact degree title, teaching language, current tuition, application deadline and scholarship terms against the university’s written offer."}
+                ? "আপনার নির্বাচিত ইনটেকের কোর্স, পড়ার মাধ্যম, বর্তমান ফি, আবেদনের শেষ তারিখ ও স্কলারশিপ আমাদের টিমের কাছ থেকে জেনে নিন।"
+                : "Our team can confirm course details, teaching language, current fees, application dates and scholarship terms for your intake."}
             </p>
             <a
-              href={chinaAdmissionsUrl(program.universityName, program.level)}
+              href={localizedHref("/consultation?destination=china", locale)}
               className="focus-ring mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-orange-700"
             >
               {locale === "bn"
-                ? "অফিসিয়াল বিশ্ববিদ্যালয়ের তথ্য"
-                : "Check official admissions information"}
+                ? "ভর্তি নিয়ে আমাদের টিমের সঙ্গে কথা বলুন"
+                : "Ask our team about admission"}
               <ArrowRight className="size-4" />
             </a>
           </div>
@@ -179,14 +178,14 @@ export function ProgramDetail({
                 {intake.length > 0
                   ? intake.join(", ")
                   : locale === "bn"
-                    ? "নিশ্চিত করুন"
-                    : "To be confirmed"}
+                    ? "আমাদের টিমের কাছ থেকে জেনে নিন"
+                    : "Confirm with our team"}
               </p>
               <p className="mt-3 text-xs text-slate-500">
                 {program.country === "china"
                   ? locale === "bn"
-                    ? "নির্দিষ্ট প্রোগ্রাম ও স্কলারশিপের বর্তমান সময়সীমা নিশ্চিত করুন।"
-                    : "Confirm the current deadline for your program and scholarship route."
+                    ? "কোর্স ও স্কলারশিপে আবেদনের শেষ তারিখ আমাদের টিমের কাছ থেকে জেনে নিন।"
+                    : "Contact our team for course and scholarship application deadlines."
                   : "Applications open 4-6 months prior to session commencement"}
               </p>
             </dd>

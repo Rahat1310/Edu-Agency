@@ -1,32 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown,
-  ArrowUpRight,
-  BookOpen,
   Check,
-  Compass,
   GraduationCap,
   Languages,
   MapPin,
   MessageCircle,
   Plane,
   Plus,
-  Sparkles,
   Wallet,
 } from "lucide-react";
-
 import { PageShell } from "@/components/layout/page-shell";
 import { ChinaReveal as Reveal } from "@/components/marketing/china-reveal";
-import {
-  MalaysiaExperience,
-  MalaysiaPathways,
-} from "@/components/marketing/malaysia-experience";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
 import { malaysiaInstitutions, malaysiaProgrammes } from "@/lib/malaysia";
 import { malaysiaDestinationCopy } from "@/lib/malaysia/destination-copy";
+import {
+  malaysiaRankingEdition,
+  malaysiaRankingExamples,
+  malaysiaRankingsCheckedOn,
+  malaysiaGuideSources,
+} from "@/lib/malaysia/destination-guide";
 import base from "./china-destination-page.module.css";
 import styles from "./malaysia-destination-page.module.css";
 
@@ -74,35 +70,27 @@ const heroPhotograph = {
   licenseName: "CC BY 2.0",
 };
 
-const featuredIds = ["sunway", "apu", "taylors", "inti", "uow", "mmu"];
-const institutionIds = new Set(
-  malaysiaInstitutions
-    .filter(
-      (institution) =>
-        institution.kind === "university" || institution.kind === "group",
-    )
-    .map((institution) => institution.id),
-);
 const programmes = malaysiaProgrammes.filter((programme) =>
-  institutionIds.has(programme.institutionId),
+  malaysiaInstitutions.some(
+    (institution) =>
+      institution.id === programme.institutionId &&
+      (institution.kind === "university" || institution.kind === "group"),
+  ),
 );
-const institutions = malaysiaInstitutions.filter(
-  (institution) =>
-    institutionIds.has(institution.id) &&
-    programmes.some((programme) => programme.institutionId === institution.id),
-);
+const institutionCount = new Set(
+  programmes.map((programme) => programme.institutionId),
+).size;
 const sections = [
   "why-malaysia",
   "campus-life",
   "universities",
-  "pathways",
   "your-budget",
+  "pathways",
   "visa-arrival",
 ];
 const pathwayLevels = [
   ["foundation", "diploma", "bachelor"],
   ["master", "phd"],
-  ["language"],
 ];
 
 export function MalaysiaDestinationPage({
@@ -119,43 +107,41 @@ export function MalaysiaDestinationPage({
   const assessment = href("/consultation?destination=malaysia");
   const number = (value: number) =>
     new Intl.NumberFormat(bn ? "bn-BD" : "en-GB").format(value);
-  const reasonIcons = [GraduationCap, Compass, Wallet];
-  const budgetIcons = [BookOpen, MapPin, Plane];
+  const rankText = (rank: string) =>
+    rank
+      .split("–")
+      .map((part) =>
+        new Intl.NumberFormat(bn ? "bn-BD" : "en-GB", {
+          useGrouping: false,
+        }).format(Number(part)),
+      )
+      .join("–");
+  const checked = new Intl.DateTimeFormat(bn ? "bn-BD" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(malaysiaRankingsCheckedOn));
+  const reasonIcons = [Languages, GraduationCap, Wallet];
+  const budgetIcons = [GraduationCap, MapPin, Plane];
 
   return (
-    <MalaysiaExperience
-      locale={locale}
-      className={`${base.page} ${styles.page}`}
-    >
-      <section
-        className={`${base.hero} ${styles.hero}`}
-        aria-labelledby="malaysia-title"
-      >
-        <div className={styles.heroOrb} aria-hidden="true" />
+    <div className={`${base.page} ${styles.page}`}>
+      <section className={base.hero} aria-labelledby="malaysia-title">
         <PageShell className={base.heroGrid}>
           <div className={base.heroCopy}>
-            <p className={`${base.eyebrow} ${styles.heroEyebrow}`}>
-              <span aria-hidden="true">MY</span>
-              {c.eyebrow}
-            </p>
-            <h1
-              id="malaysia-title"
-              className={`${base.heroTitle} ${styles.heroTitle}`}
-            >
+            <p className={base.eyebrow}>{c.eyebrow}</p>
+            <h1 id="malaysia-title" className={base.heroTitle}>
               {c.title}
               <span>{c.accent}</span>
             </h1>
             <p className={base.heroIntro}>{c.intro}</p>
             <div className={base.actions}>
-              <Link
-                href={explore}
-                className={`${base.primary} ${styles.primary}`}
-              >
+              <Link href={explore} className={base.primary}>
                 {c.explore}
-                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <Link href={assessment} className={base.textLink}>
-                <MessageCircle size={18} aria-hidden="true" />
+                <MessageCircle size={19} aria-hidden="true" />
                 {c.assessment}
               </Link>
             </div>
@@ -163,114 +149,74 @@ export function MalaysiaDestinationPage({
               <Check size={16} aria-hidden="true" />
               {c.reassurance}
             </p>
-            <a href="#why-malaysia" className={styles.scrollCue}>
-              <ArrowDown size={15} aria-hidden="true" />
-              {bn
-                ? "আপনার সম্ভাবনাগুলো দেখুন"
-                : "A little further. A lot to discover."}
-            </a>
           </div>
-          <div
-            className={`${base.heroVisual} ${styles.heroVisual}`}
-            data-hero-visual
-          >
-            <div className={styles.orbit} aria-hidden="true" />
-            <figure className={`${base.heroPhoto} ${styles.heroPhoto}`}>
+          <div className={base.heroVisual}>
+            <figure className={base.heroPhoto}>
               <Image
                 src={heroPhotograph.src}
                 alt={
                   bn
-                    ? "রাতের আলোয় কুয়ালালামপুর ও পেট্রোনাস টুইন টাওয়ার"
+                    ? "KLCC Park থেকে পেট্রোনাস টুইন টাওয়ার"
                     : heroPhotograph.alt
                 }
                 fill
                 priority
-                sizes="(max-width: 760px) 95vw, 48vw"
+                sizes="(max-width: 760px) 100vw, 48vw"
               />
               <figcaption>
                 <MapPin size={15} aria-hidden="true" />
-                {c.heroCaption}
+                Kuala Lumpur
               </figcaption>
             </figure>
-            <figure className={`${base.cityPhoto} ${styles.cityPhoto}`}>
+            <figure className={base.cityPhoto}>
               <Image
                 src={photographs[0].src}
                 alt={
                   bn
-                    ? "Sunway University-এর ক্যাম্পাস ও শিক্ষাভবন"
+                    ? "Bandar Sunway-এ Sunway University-এর ক্যাম্পাস"
                     : photographs[0].alt
                 }
                 fill
-                sizes="(max-width: 760px) 48vw, 280px"
+                sizes="(max-width: 760px) 45vw, 260px"
               />
               <figcaption>Sunway University</figcaption>
             </figure>
-            <div className={`${base.heroNote} ${styles.heroNote}`}>
-              <Sparkles size={22} aria-hidden="true" />
+            <div className={base.heroNote}>
+              <GraduationCap size={24} aria-hidden="true" />
               <p>{c.heroNote}</p>
-            </div>
-            <div className={styles.boardingCard} aria-hidden="true">
-              <p>{c.boarding}</p>
-              <div>
-                <span>
-                  DAC<small>Dhaka</small>
-                </span>
-                <div className={styles.flightRoute}>
-                  <i />
-                  <Plane size={20} />
-                  <i />
-                </div>
-                <span>
-                  KUL<small>Kuala Lumpur</small>
-                </span>
-              </div>
-              <div className={styles.boardingFooter}>
-                <span>YOUR FUTURE AWAITS</span>
-                <span className={styles.barcode} />
-              </div>
             </div>
           </div>
         </PageShell>
         <PageShell>
-          <dl className={`${base.stats} ${styles.stats}`}>
+          <dl className={base.stats}>
             {[
-              [programmes.length, c.programmeCount],
-              [institutions.length, c.institutionCount],
+              [number(programmes.length), c.programmeCount],
+              [number(institutionCount), c.institutionCount],
+              ["1:1", c.personal],
             ].map(([value, label]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>
-                  <span data-count-value={value} aria-hidden="true">
-                    {number(Number(value))}
-                  </span>
-                  <span className="sr-only">{number(Number(value))}</span>
-                </dd>
+                <dd>{value}</dd>
               </div>
             ))}
-            <div>
-              <dt>{c.personal}</dt>
-              <dd>1:1</dd>
-            </div>
           </dl>
         </PageShell>
       </section>
-
       <nav
-        className={`${base.sectionNav} ${styles.sectionNav}`}
+        className={base.sectionNav}
         aria-label={
           bn ? "মালয়েশিয়ায় পড়াশোনার গাইড" : "Explore the Malaysia guide"
         }
       >
-        <PageShell className={`${base.navInner} ${styles.navInner}`}>
+        <PageShell className={base.navInner}>
           {c.nav.map((label, index) => (
-            <a key={label} href={`#${sections[index]}`} data-guide-link>
+            <a key={label} href={`#${sections[index]}`}>
               {label}
             </a>
           ))}
         </PageShell>
       </nav>
-
-      <section id="why-malaysia" data-guide-section className={base.section}>
+      <section id="why-malaysia" className={base.section}>
         <PageShell className={base.whyGrid}>
           <Reveal>
             <p className={base.eyebrow}>{c.whyEyebrow}</p>
@@ -285,8 +231,8 @@ export function MalaysiaDestinationPage({
             {c.reasons.map(([title, body], index) => {
               const Icon = reasonIcons[index] ?? GraduationCap;
               return (
-                <Reveal key={title} delay={index * 85}>
-                  <div className={`${base.reason} ${styles.reason}`}>
+                <Reveal key={title} delay={index * 70}>
+                  <div className={base.reason}>
                     <span className={base.icon}>
                       <Icon size={23} aria-hidden="true" />
                     </span>
@@ -301,12 +247,7 @@ export function MalaysiaDestinationPage({
           </div>
         </PageShell>
       </section>
-
-      <section
-        id="campus-life"
-        data-guide-section
-        className={`${base.life} ${styles.life}`}
-      >
+      <section id="campus-life" className={base.life}>
         <PageShell>
           <Reveal className={base.sectionHeading}>
             <div>
@@ -320,37 +261,24 @@ export function MalaysiaDestinationPage({
               <Reveal
                 key={photo.src}
                 className={index === 0 ? base.galleryMain : base.gallerySmall}
-                delay={index * 90}
+                delay={index * 80}
               >
-                <a
-                  href={photo.src}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${bn ? "ছবি দেখুন" : "View photograph"}: ${photo.location} (${bn ? "নতুন ট্যাবে খুলবে" : "opens in a new tab"})`}
-                  className={styles.galleryLink}
-                >
-                  <figure
-                    className={`${base.galleryPhoto} ${styles.galleryPhoto}`}
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes={
-                        index === 0
-                          ? "(max-width: 760px) 100vw, 60vw"
-                          : "(max-width: 760px) 50vw, 32vw"
-                      }
-                    />
-                    <figcaption>
-                      <span>{c.lifeLabels[index]}</span>
-                      <strong>{photo.location}</strong>
-                    </figcaption>
-                    <span className={styles.galleryArrow} aria-hidden="true">
-                      <ArrowUpRight size={22} />
-                    </span>
-                  </figure>
-                </a>
+                <figure className={base.galleryPhoto}>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(max-width: 760px) 100vw, 62vw"
+                        : "(max-width: 760px) 50vw, 32vw"
+                    }
+                  />
+                  <figcaption>
+                    <span>{c.lifeLabels[index]}</span>
+                    <strong>{photo.location}</strong>
+                  </figcaption>
+                </figure>
               </Reveal>
             ))}
           </div>
@@ -364,17 +292,10 @@ export function MalaysiaDestinationPage({
                 </div>
               ))}
             </div>
-            <Link
-              href={href("/destinations/malaysia/pre-departure")}
-              className={base.sourceLink}
-            >
-              {c.arrival}
-            </Link>
           </Reveal>
         </PageShell>
       </section>
-
-      <section id="universities" data-guide-section className={base.section}>
+      <section id="universities" className={base.section}>
         <PageShell>
           <Reveal className={base.sectionHeading}>
             <div>
@@ -383,124 +304,68 @@ export function MalaysiaDestinationPage({
             </div>
             <p className={base.body}>{c.universitiesBody}</p>
           </Reveal>
-          <div className={styles.universityMeta}>
-            <span>{c.catalogueLabel}</span>
+          <div className={base.rankingMeta}>
+            <span>QS World University Rankings {malaysiaRankingEdition}</span>
             <span>
-              <span className={styles.statusDot} aria-hidden="true" />
-              {bn
-                ? "প্রোগ্রাম থেকে নিজের তালিকা তৈরি করুন"
-                : "Find a course. Make it your own."}
+              {bn ? "যাচাই: " : "Checked "}
+              <time dateTime={malaysiaRankingsCheckedOn}>{checked}</time>
             </span>
           </div>
-          <ul className={styles.universities}>
-            {featuredIds.map((id, index) => {
-              const institution = malaysiaInstitutions.find(
-                (item) => item.id === id,
-              );
-              if (!institution) return null;
-              const count = programmes.filter(
-                (programme) => programme.institutionId === id,
-              ).length;
-              return (
-                <li key={id}>
-                  <Reveal
-                    delay={index * 55}
-                    className={styles.universityReveal}
+          <ul className={base.rankings}>
+            {malaysiaRankingExamples.map((university, index) => (
+              <li key={university.id}>
+                <Reveal className={base.rankCard} delay={index * 45}>
+                  <div className={base.rankTop}>
+                    <span>{university.city}</span>
+                    <span>{c.worldRank}</span>
+                  </div>
+                  <div
+                    className={`${base.rankNumber} ${university.rank.includes("–") ? styles.rankRange : ""}`}
                   >
-                    <Link
-                      href={href(`/destinations/malaysia/universities/${id}`)}
-                      className={styles.universityCard}
-                    >
-                      <div className={styles.universityTop}>
-                        <span className={styles.monogram}>
-                          {id === "taylors"
-                            ? "T’s"
-                            : id === "sunway"
-                              ? "SU"
-                              : id.toUpperCase()}
-                        </span>
-                        <ArrowUpRight size={22} aria-hidden="true" />
-                      </div>
-                      <p className={styles.universityTag}>
-                        {c.universityTags[index]}
-                      </p>
-                      <h3>{institution.name}</h3>
-                      <p className={styles.universityCount}>
-                        <strong>{number(count)}</strong> {c.programmeLabel}
-                      </p>
-                      <span className={styles.universityCta}>
-                        {c.viewProgrammes}
-                        <span aria-hidden="true">→</span>
-                      </span>
-                    </Link>
-                  </Reveal>
-                </li>
-              );
-            })}
+                    {rankText(university.rank)}
+                    {university.tied ? <span>{c.tied}</span> : null}
+                  </div>
+                  <h3>{university.name}</h3>
+                  <Link
+                    href={href(
+                      `/destinations/malaysia/universities/${university.id}`,
+                    )}
+                    className={base.rankCta}
+                  >
+                    {c.viewProgrammes}
+                  </Link>
+                  <a
+                    href={university.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={base.sourceLink}
+                  >
+                    {c.rankSource}
+                    <span className="sr-only">: {university.name}</span>
+                  </a>
+                </Reveal>
+              </li>
+            ))}
           </ul>
           <Link href={explore} className={base.secondary}>
             {c.allUniversities}
-            <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </PageShell>
       </section>
-
-      <section
-        id="pathways"
-        data-guide-section
-        className={`${base.section} ${styles.pathways}`}
-      >
-        <PageShell>
-          <Reveal className={base.sectionHeading}>
-            <div>
-              <p className={base.eyebrow}>{c.pathwaysEyebrow}</p>
-              <h2 className={base.title}>{c.pathwaysTitle}</h2>
-            </div>
-            <p className={base.body}>{c.pathwaysBody}</p>
-          </Reveal>
-          <Reveal>
-            <MalaysiaPathways
-              label={c.pathwaysLabel}
-              items={c.pathways.map((item, index) => ({
-                ...item,
-                options: item.options.map((label, optionIndex) => ({
-                  label,
-                  href: href(
-                    `/programs?country=malaysia&level=${pathwayLevels[index]?.[optionIndex] ?? "bachelor"}`,
-                  ),
-                })),
-              }))}
-            />
-          </Reveal>
-          <p className={styles.pathwayNote}>
-            <Languages size={20} aria-hidden="true" />
-            {c.pathwayNote}
-          </p>
-        </PageShell>
-      </section>
-
-      <section
-        id="your-budget"
-        data-guide-section
-        className={`${base.funding} ${styles.funding}`}
-      >
-        <div className={styles.fundingOrb} aria-hidden="true" />
+      <section id="your-budget" className={base.funding}>
         <PageShell className={base.fundingGrid}>
           <Reveal>
             <p className={base.eyebrow}>{c.fundingEyebrow}</p>
             <h2 className={base.title}>{c.fundingTitle}</h2>
             <p className={base.body}>{c.fundingBody}</p>
-            <div className={styles.budgetPills}>
-              {c.budgetLabels.map((label) => (
-                <span key={label}>{label}</span>
-              ))}
-            </div>
             <Link href={explore} className={base.primary}>
               {c.fundingCta}
-              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href={assessment} className={base.costLink}>
+              {c.assessment}
             </Link>
           </Reveal>
-          <Reveal className={base.fundingDetails} delay={100}>
+          <Reveal className={base.fundingDetails}>
             {c.budget.map(([title, body], index) => {
               const Icon = budgetIcons[index] ?? Wallet;
               return (
@@ -517,10 +382,56 @@ export function MalaysiaDestinationPage({
           </Reveal>
         </PageShell>
       </section>
-
+      <section id="pathways" className={base.section}>
+        <PageShell>
+          <Reveal className={base.sectionHeading}>
+            <div>
+              <p className={base.eyebrow}>{c.pathwaysEyebrow}</p>
+              <h2 className={base.title}>{c.pathwaysTitle}</h2>
+            </div>
+            <p className={base.body}>{c.pathwaysBody}</p>
+          </Reveal>
+          <div className={base.intakes}>
+            {c.pathways.map((pathway, index) => (
+              <Reveal
+                key={pathway.label}
+                className={base.intakeCard}
+                delay={index * 90}
+              >
+                <p className={base.eyebrow}>{pathway.label}</p>
+                <h3>{pathway.title}</h3>
+                <p>{pathway.body}</p>
+                <div className={styles.pathwayOptions}>
+                  {pathway.options.map((label, optionIndex) => (
+                    <Link
+                      key={label}
+                      href={href(
+                        `/programs?country=malaysia&level=${pathwayLevels[index]?.[optionIndex] ?? "bachelor"}`,
+                      )}
+                    >
+                      {label}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  ))}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className={base.otherIntakes}>
+            <p>{c.pathwayNote}</p>
+          </div>
+          <Reveal className={base.csca}>
+            <Languages size={25} aria-hidden="true" />
+            <div>
+              <h3>{c.englishTitle}</h3>
+              <p>{c.englishBody}</p>
+            </div>
+            <Link href={assessment}>{c.assessment}</Link>
+          </Reveal>
+        </PageShell>
+      </section>
       <section
         id="visa-arrival"
-        data-guide-section
         className={`${base.section} ${styles.visaSection}`}
       >
         <PageShell>
@@ -534,9 +445,10 @@ export function MalaysiaDestinationPage({
           <ol className={styles.journey}>
             {c.visaSteps.map(([title, body], index) => (
               <li key={title}>
-                <Reveal delay={index * 100} className={styles.journeyStep}>
-                  <span className={styles.stepNumber}>{number(index + 1)}</span>
-                  <span className={styles.stepLabel}>STEP 0{index + 1}</span>
+                <Reveal delay={index * 70}>
+                  <span className={styles.stepNumber}>
+                    {number(index + 1).padStart(2, bn ? "০" : "0")}
+                  </span>
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </Reveal>
@@ -544,32 +456,29 @@ export function MalaysiaDestinationPage({
             ))}
           </ol>
           <div className={styles.visaLinks}>
+            <Link href={assessment}>{c.assessment}</Link>
+            <Link href={href("/destinations/malaysia/pre-departure")}>
+              {c.arrival}
+            </Link>
             <a
-              href="https://www.imi.gov.my/index.php/en/main-services/pass/student-pass/"
+              href={malaysiaGuideSources.studentPass}
               target="_blank"
               rel="noreferrer"
             >
               {c.officialVisa}
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only">
+                {" "}
+                ({bn ? "নতুন ট্যাবে খুলবে" : "opens in a new tab"})
+              </span>
             </a>
-            <Link href={href("/destinations/malaysia/pre-departure")}>
-              {c.arrival}
-              <Plane size={17} aria-hidden="true" />
-            </Link>
           </div>
         </PageShell>
       </section>
-
-      <section className={`${base.faq} ${styles.faq}`}>
+      <section className={base.faq}>
         <PageShell className={base.faqGrid}>
           <Reveal>
             <p className={base.eyebrow}>{c.faqEyebrow}</p>
             <h2 className={base.title}>{c.faqTitle}</h2>
-            <div className={styles.faqIllustration} aria-hidden="true">
-              <MessageCircle size={48} strokeWidth={1.1} />
-              <span>hello, future.</span>
-              <Sparkles size={23} />
-            </div>
           </Reveal>
           <div>
             {c.questions.map(([question, answer]) => (
@@ -584,8 +493,7 @@ export function MalaysiaDestinationPage({
           </div>
         </PageShell>
       </section>
-
-      <section className={`${base.support} ${styles.support}`}>
+      <section className={base.support}>
         <PageShell className={base.supportGrid}>
           <Reveal>
             <p className={base.eyebrow}>{c.supportEyebrow}</p>
@@ -594,36 +502,22 @@ export function MalaysiaDestinationPage({
             <div className={base.actions}>
               <Link href={assessment} className={base.primary}>
                 {c.assessment}
-                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <Link href={explore} className={base.lightLink}>
                 {c.explore}
               </Link>
             </div>
-            <p className={base.reassurance}>
-              <Check size={16} aria-hidden="true" />
-              {c.reassurance}
-            </p>
+            <p className={base.reassurance}>{c.reassurance}</p>
           </Reveal>
-          <Reveal className={styles.supportVisual}>
-            <figure className={base.supportPhoto}>
-              <Image
-                src={photographs[2].src}
-                alt={photographs[2].alt}
-                fill
-                sizes="(max-width: 760px) 100vw, 40vw"
-              />
-              <figcaption>{photographs[2].location}</figcaption>
-            </figure>
-            <div className={styles.postcardStamp} aria-hidden="true">
-              <Compass size={30} />
-              <span>
-                GO FIND
-                <br />
-                YOUR NEXT.
-              </span>
-            </div>
-          </Reveal>
+          <figure className={base.supportPhoto}>
+            <Image
+              src={photographs[0].src}
+              alt={photographs[0].alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 40vw"
+            />
+            <figcaption>{photographs[0].location}</figcaption>
+          </figure>
         </PageShell>
       </section>
       <PageShell>
@@ -633,7 +527,7 @@ export function MalaysiaDestinationPage({
             {(["china", "india", "south-korea"] as const).map((slug) => (
               <Link key={slug} href={href(`/destinations/${slug}`)}>
                 {dict.destinations[slug].name}
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <span aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
@@ -653,10 +547,6 @@ export function MalaysiaDestinationPage({
                   — {photo.author},{" "}
                   <a href={photo.license} target="_blank" rel="noreferrer">
                     {photo.licenseName}
-                  </a>{" "}
-                  ·{" "}
-                  <a href={photo.src} download>
-                    {bn ? "ওয়েব সংস্করণ" : "Web adaptation"}
                   </a>
                 </li>
               ))}
@@ -664,6 +554,6 @@ export function MalaysiaDestinationPage({
           </details>
         </PageShell>
       </div>
-    </MalaysiaExperience>
+    </div>
   );
 }

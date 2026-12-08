@@ -98,7 +98,10 @@ test("unknown and combined fees retain their meaning in directory and compare da
   )!;
   assert.equal(unknown.tuition.amount, null);
   assert.equal(chinaOfferProgram(unknown).tuitionAmount, "");
-  assert.match(chinaOfferProgram(unknown).tuitionDisplay!, /Confirm tuition/);
+  assert.match(
+    chinaOfferProgram(unknown).tuitionDisplay!,
+    /Confirm tuition.*our team/,
+  );
   const combined = chinaOffers.find(
     (o) => o.university === "Xingtai University",
   )!;

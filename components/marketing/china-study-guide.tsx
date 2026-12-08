@@ -191,7 +191,7 @@ export function ChinaStudyGuide({ locale }: { locale: Locale }) {
         ],
         [
           "স্নাতক আবেদনে CSCA লাগবে?",
-          "Zhejiang University-এর ২০২৬/২৭ স্নাতক নির্দেশিকায় CSCA স্কোর চাওয়া হয়েছে। আপনার বিশ্ববিদ্যালয় ও বিষয় অনুযায়ী পরীক্ষার বিষয়, ভাষা ও সময়সীমা নিশ্চিত করুন।",
+          "Zhejiang University-এর ২০২৬/২৭ স্নাতক নির্দেশিকায় CSCA স্কোর চাওয়া হয়েছে। আপনার বিষয় অনুযায়ী পরীক্ষার বিষয়, ভাষা ও সময়সীমা আমাদের টিমের কাছ থেকে জেনে নিন।",
         ],
         [
           "চীনের MBBS করে বাংলাদেশে প্র্যাকটিস করা যাবে?",
@@ -209,7 +209,7 @@ export function ChinaStudyGuide({ locale }: { locale: Locale }) {
         ],
         [
           "Do undergraduate applicants need CSCA?",
-          "Zhejiang University’s 2026/27 undergraduate guide requires a CSCA score. Confirm the subjects, exam language and submission deadline for your chosen university and major.",
+          "Zhejiang University’s 2026/27 undergraduate guide requires a CSCA score. Our team can help you check the subjects, test language and submission deadline for your chosen major.",
         ],
         [
           "Can I practise in Bangladesh after an MBBS in China?",
@@ -235,8 +235,8 @@ export function ChinaStudyGuide({ locale }: { locale: Locale }) {
               </h2>
               <p className="mt-4 text-sm leading-7 text-slate-600">
                 {bn
-                  ? "বিষয় ও শহর অনুযায়ী তুলনা করুন। বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি নির্দেশিকা থেকে প্রোগ্রাম, ভাষা ও ফি মিলিয়ে নিন।"
-                  : "Compare subject strengths and cities, then check the university’s official admissions guide for program availability, teaching language and fees."}
+                  ? "বিষয় ও শহর অনুযায়ী তুলনা করুন। কোর্সের প্রাপ্যতা, পড়ার মাধ্যম ও ফি আমাদের টিমের কাছ থেকে জেনে নিন।"
+                  : "Compare subjects and cities, then ask our team about available courses, teaching languages and fees."}
               </p>
             </div>
             <Link

@@ -214,8 +214,8 @@ function CompareTable({
       {programs.some((program) => program.country === "china") && (
         <p className="mt-6 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm leading-6 text-slate-700">
           {locale === "bn"
-            ? "চীনের প্রতিটি অফারের ফি কোন মেয়াদের ও কী অন্তর্ভুক্ত তা দেখুন। নির্দিষ্ট ডিগ্রি, পাঠদানের ভাষা ও বৃত্তির শর্ত নিশ্চিত করুন। ইনটেকের মাস আবেদনের শেষ তারিখ নয়।"
-            : "Use the fee period and coverage shown for each China offer. Confirm the exact degree, teaching language and scholarship conditions. Intake months are start dates, not application deadlines."}
+            ? "প্রতিটি অফারের ফি কোন মেয়াদের ও কী অন্তর্ভুক্ত তা তুলনা করুন। কোর্স, স্কলারশিপ ও আবেদনের শেষ তারিখ আমাদের টিমের কাছ থেকে জেনে নিন।"
+            : "Compare the fee period and coverage for each offer. Our team can help you check course details, scholarship terms and application deadlines."}
         </p>
       )}
 

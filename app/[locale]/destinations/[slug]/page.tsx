@@ -9,7 +9,9 @@ import { loadUpcomingCountdownForSlug } from "@/lib/intakes/load";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const revalidate = 3600;
-export const dynamicParams = false;
+// Netlify can resolve the unprefixed English rewrite at request time. Allow
+// that fallback; resolveLocale/isDestinationSlug still reject unknown params.
+export const dynamicParams = true;
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;

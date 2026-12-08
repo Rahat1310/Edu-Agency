@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { LanguageToggle } from "@/components/i18n/language-toggle";
 import { HeaderAuth } from "@/components/layout/header-auth";
+import { CountryFlagBadge } from "@/components/marketing/destination-watermarks";
 import { COST_CALCULATOR_ENABLED } from "@/lib/costs/config";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
@@ -129,7 +130,6 @@ export function SiteHeader({
   const destinationsList = [
     {
       slug: "china",
-      flag: "🇨🇳",
       name: dict.chrome.destinationLinks.china,
       href: localizedHref("/destinations/china", locale),
       visaTag: "X1 / X2 Visa",
@@ -142,7 +142,6 @@ export function SiteHeader({
     },
     {
       slug: "india",
-      flag: "🇮🇳",
       name: dict.chrome.destinationLinks.india,
       href: localizedHref("/destinations/india", locale),
       visaTag: "SII + e-Student",
@@ -155,7 +154,6 @@ export function SiteHeader({
     },
     {
       slug: "malaysia",
-      flag: "🇲🇾",
       name: dict.chrome.destinationLinks.malaysia,
       href: localizedHref("/destinations/malaysia", locale),
       visaTag: "EMGS Pass",
@@ -168,7 +166,6 @@ export function SiteHeader({
     },
     {
       slug: "south-korea",
-      flag: "🇰🇷",
       name: dict.chrome.destinationLinks["south-korea"],
       href: localizedHref("/destinations/south-korea", locale),
       visaTag: "D-2 / D-4 Visa",
@@ -179,7 +176,7 @@ export function SiteHeader({
           ? "রোবোটিক্স, এআই এবং জিকেএস স্কলারশিপ"
           : "Leading robotics, AI research & GKS funding",
     },
-  ];
+  ] as const;
 
   return (
     <>
@@ -276,7 +273,7 @@ export function SiteHeader({
                       >
                         <div className="flex items-center justify-between">
                           <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-                            <span className="text-base">{dest.flag}</span>
+                            <CountryFlagBadge slug={dest.slug} />
                             <span className="transition-colors group-hover/item:text-slate-600">
                               {dest.name}
                             </span>
@@ -674,7 +671,7 @@ export function SiteHeader({
                       className={`flex flex-col gap-1 rounded-xl border border-stone-200/80 p-2.5 transition-colors ${dest.accent}`}
                     >
                       <div className="flex items-center gap-1.5">
-                        <span className="text-base">{dest.flag}</span>
+                        <CountryFlagBadge slug={dest.slug} />
                         <span className="line-clamp-1 text-xs font-semibold text-slate-800">
                           {dest.name}
                         </span>

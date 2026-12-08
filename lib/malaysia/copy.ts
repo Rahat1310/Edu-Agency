@@ -9,17 +9,17 @@ export function malaysiaCopy(locale: Locale) {
       ? "মালয়েশিয়ার বিশ্ববিদ্যালয় ও অফার দেখুন"
       : "Explore Malaysia Universities & Offers",
     intro: bn
-      ? "প্রতিষ্ঠান বেছে নিয়ে প্রোগ্রাম, ক্যাম্পাস ও প্রকাশিত ফি দেখুন। প্রতিটি সময়সূচির মেয়াদ ও যোগ্যতার শর্ত আলাদা।"
-      : "Choose an institution to explore programmes, campuses and published fees. Each schedule has its own period and eligibility conditions.",
+      ? "প্রতিষ্ঠান বেছে নিয়ে প্রোগ্রাম, ক্যাম্পাস ও ফি দেখুন। আবেদন ও স্কলারশিপের বিষয়ে আমাদের টিম সহায়তা করবে।"
+      : "Choose an institution to explore courses, campuses and fees. Our team can help with applications and scholarship options.",
     dated: bn
-      ? "এগুলো তারিখযুক্ত প্রকাশিত ফি। বর্তমান ফি, ইনটেক ও বৃত্তির প্রাপ্যতা আবেদনের আগে নিশ্চিত করুন।"
-      : "These are dated published schedules. Confirm current fees, intakes and scholarship availability before applying.",
+      ? "আপনার নির্বাচিত ইনটেকের বর্তমান ফি, আবেদনের শেষ তারিখ ও স্কলারশিপ জানতে আমাদের টিমের সঙ্গে যোগাযোগ করুন।"
+      : "Contact our team for current fees, application deadlines and scholarships for your chosen intake.",
     search: bn
       ? "নাম, বিষয় বা ক্যাম্পাস খুঁজুন"
       : "Search name, subject or campus",
     level: bn ? "শিক্ষার স্তর" : "Study level",
     mode: bn ? "পড়ার ধরন" : "Study mode",
-    intake: bn ? "প্রকাশিত ইনটেক" : "Published intake",
+    intake: bn ? "ইনটেক" : "Intake",
     all: bn ? "সব" : "All",
     apply: bn ? "খুঁজুন" : "Search",
     reset: bn ? "ফিল্টার মুছুন" : "Clear filters",
@@ -34,26 +34,26 @@ export function malaysiaCopy(locale: Locale) {
     schools: bn
       ? "আন্তর্জাতিক স্কুল ও AUSMAT"
       : "International schools & AUSMAT",
-    reference: bn ? "অফিসিয়াল ফি রেফারেন্স" : "Official fee reference",
+    reference: bn
+      ? "ফি জানতে আমাদের টিমের সঙ্গে যোগাযোগ করুন"
+      : "Contact our team for fees",
     back: bn ? "মালয়েশিয়ার সব প্রতিষ্ঠান" : "All Malaysia institutions",
-    historical: bn ? "আগের প্রকাশিত ফি" : "Historical schedule",
+    historical: bn ? "আগের ফি তালিকা" : "Previous fee schedule",
     confirmation: bn
-      ? "বর্তমান প্রাপ্যতা নিশ্চিত করুন"
-      : "Current availability to confirm",
-    schedules: bn ? "প্রকাশিত ফি সময়সূচি" : "Published fee schedules",
+      ? "বর্তমান তথ্য আমাদের টিমের কাছ থেকে জেনে নিন"
+      : "Confirm current details with our team",
+    schedules: bn ? "ফি ও পেমেন্টের সময়সূচি" : "Fees and payment schedules",
     conditions: bn
       ? "যোগ্যতা, পেমেন্ট ও অন্যান্য শর্ত"
       : "Eligibility, payment & other conditions",
-    unknown: bn
-      ? "সূত্রে উল্লেখ নেই — নিশ্চিত করুন"
-      : "Not specified in source — confirm",
+    unknown: bn ? "আমাদের টিমের কাছ থেকে জেনে নিন" : "Confirm with our team",
     source: bn ? "প্রকাশিত সূত্র" : "Published source",
     note: bn
-      ? "মূল প্রোগ্রামের নাম, ফি ও শর্ত ইংরেজিতে রাখা হয়েছে। ফাঁকা তথ্য অজানা; ড্যাশকে শূন্য ধরা হয়নি।"
-      : "Printed programme names, fees and conditions are retained in English. Missing information is unknown; a dash is not treated as zero.",
+      ? "প্রোগ্রাম বাছাইয়ে সাহায্য দরকার? আমাদের টিমের সঙ্গে কথা বলুন।"
+      : "Need help choosing a programme? Speak with our team.",
     basis: bn
-      ? "বার্ষিক, সেমিস্টার ও সম্পূর্ণ প্রোগ্রামের ফি আলাদা ভিত্তিতে দেওয়া। কোনো মুদ্রা রূপান্তর করা হয়নি।"
-      : "Annual, semester and whole-programme amounts have distinct bases. No currency conversion has been applied.",
+      ? "প্রতিটি ফি কোন মেয়াদের জন্য—বছর, সেমিস্টার বা সম্পূর্ণ কোর্স—তা তালিকায় দেখুন।"
+      : "Each fee shows whether it covers a year, a semester or the full course.",
     previous: bn ? "আগের পৃষ্ঠা" : "Previous",
     next: bn ? "পরের পৃষ্ঠা" : "Next",
     page: bn ? "পৃষ্ঠা" : "Page",

@@ -5,6 +5,11 @@ import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import { malaysiaCopy, malaysiaLevelLabel } from "@/lib/malaysia/copy";
 import {
+  studentMalaysiaSchedule,
+  studentOfferLines,
+  studentOfferText,
+} from "@/lib/programs-offer-copy";
+import {
   malaysiaInstitutions,
   malaysiaProgrammes,
   getMalaysiaSchedules,
@@ -126,7 +131,7 @@ export function MalaysiaCatalogue({
             {c.schools}
           </a>
         </div>
-        <p className="mt-6 max-w-3xl rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950">
+        <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-600">
           {c.dated}
         </p>
         <form
@@ -231,9 +236,6 @@ export function MalaysiaCatalogue({
             </ul>
           </section>
         ))}
-        <p className="mt-10 max-w-3xl text-sm leading-7 text-slate-600">
-          {c.note}
-        </p>
       </PageShell>
     </section>
   );
@@ -290,7 +292,7 @@ export function MalaysiaInstitutionPage({
         <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">
           {c.dated}
         </p>
-        {institution.notes.map((note) => (
+        {studentOfferLines(institution.notes).map((note) => (
           <p key={note} className="mt-3 max-w-3xl text-sm leading-7">
             {note}
           </p>
@@ -407,7 +409,9 @@ export function MalaysiaInstitutionPage({
                             </Link>
                           </h3>
                           <p className="mt-3 text-sm leading-6 text-slate-600">
-                            {p.duration ?? c.unknown}
+                            {p.duration
+                              ? studentOfferText(p.duration)
+                              : c.unknown}
                           </p>
                           <Link
                             className="focus-ring mt-3 inline-flex min-h-11 items-center text-sm font-bold text-orange-700"
@@ -443,23 +447,35 @@ export function MalaysiaInstitutionPage({
   );
 }
 function FeeSchedule({
-  schedule: s,
+  schedule,
   locale,
 }: {
   schedule: MalaysiaSchedule;
   locale: Locale;
 }) {
   const c = malaysiaCopy(locale);
+  const s = studentMalaysiaSchedule(schedule);
   return (
     <section
       id={`schedule-${s.id}`}
       className="mt-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 sm:p-7"
     >
       <h3 className="text-xl font-bold text-slate-900">{s.label}</h3>
-      <p className="mt-3 text-sm font-bold text-amber-900">
-        {s.status === "historical" ? c.historical : c.confirmation} · {s.period}
+      <p className="mt-3 text-sm font-semibold text-slate-600">
+        {s.status === "historical" ? `${c.historical} · ` : ""}
+        {s.period}
       </p>
       <p className="mt-3 text-sm leading-7">{s.audience}</p>
+      {s.tables.length === 0 && (
+        <Link
+          className="focus-ring mt-5 inline-flex min-h-11 items-center font-semibold text-orange-700 underline"
+          href={localizedHref("/consultation?destination=malaysia", locale)}
+        >
+          {locale === "bn"
+            ? "ফি-এর বিস্তারিত ও পেমেন্টের সময়সূচি আমাদের টিমের কাছ থেকে জেনে নিন"
+            : "Contact our team for a fee breakdown and payment schedule"}
+        </Link>
+      )}
       {s.tables.map((t, index) => (
         <div
           key={index}
@@ -512,25 +528,18 @@ function FeeSchedule({
           </table>
         </div>
       ))}
-      <details className="mt-5 rounded-xl bg-slate-50 p-4" open>
-        <summary className="focus-ring min-h-11 cursor-pointer font-bold">
-          {c.conditions}
-        </summary>
-        <ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-7">
-          {s.terms.map((t, i) => (
-            <li key={i}>{t}</li>
-          ))}
-        </ul>
-      </details>
-      <p className="mt-5 text-xs leading-6 text-slate-500">
-        {c.source}:{" "}
-        {s.refs
-          .map(
-            (r) =>
-              `${r.title} · ${r.period} · ${locale === "bn" ? "পৃষ্ঠা" : "page"} ${r.page}`,
-          )
-          .join("; ")}
-      </p>
+      {s.terms.length > 0 && (
+        <details className="mt-5 rounded-xl bg-slate-50 p-4" open>
+          <summary className="focus-ring min-h-11 cursor-pointer font-bold">
+            {c.conditions}
+          </summary>
+          <ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-7">
+            {s.terms.map((t, i) => (
+              <li key={i}>{t}</li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   );
 }
@@ -569,14 +578,18 @@ export function MalaysiaProgrammeDetail({
             [c.duration, p.duration],
             [c.intake, p.intakes.join(" · ")],
             [c.code, p.code],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-xs font-bold text-slate-500 uppercase">
-                {label}
-              </dt>
-              <dd className="mt-2 text-sm leading-6">{value || c.unknown}</dd>
-            </div>
-          ))}
+          ]
+            .filter(([, value]) => Boolean(value))
+            .map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs font-bold text-slate-500 uppercase">
+                  {label}
+                </dt>
+                <dd className="mt-2 text-sm leading-6">
+                  {studentOfferText(value!)}
+                </dd>
+              </div>
+            ))}
         </dl>
         <div className="mt-6">
           <Link
@@ -590,11 +603,11 @@ export function MalaysiaProgrammeDetail({
           </Link>
           <MalaysiaCompare id={p.id} locale={locale} />
         </div>
-        <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
+        <div className="mt-7 rounded-xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600">
           <p>{c.dated}</p>
           <p className="mt-2">{c.basis}</p>
         </div>
-        {p.notes.map((note) => (
+        {studentOfferLines(p.notes).map((note) => (
           <p key={note} className="mt-4 text-sm leading-7">
             {note}
           </p>
@@ -607,14 +620,13 @@ export function MalaysiaProgrammeDetail({
               className="focus-ring inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-bold"
               href={`#schedule-${s.id}`}
             >
-              {s.label}
+              {studentOfferText(s.label)}
             </a>
           ))}
         </nav>
         {schedules.map((s) => (
           <FeeSchedule key={s.id} schedule={s} locale={locale} />
         ))}
-        <p className="mt-8 text-sm leading-7 text-slate-600">{c.note}</p>
       </PageShell>
     </article>
   );

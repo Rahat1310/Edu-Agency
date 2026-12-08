@@ -318,8 +318,8 @@ export function ProgramsDirectory({
                   </summary>
                   <p>
                     {bn
-                      ? "CNY ও RMB চীনা মুদ্রার নাম। ‘Semester’ এক টার্মের ফি, ‘year’ এক বছরের। প্যাকেজে কী আছে তা দেখুন। স্কলারশিপের পরের ফি পেতে লিখিত অ্যাওয়ার্ড লাগবে। অনিশ্চিত ফি কোর্সের পেজে নিশ্চিত করুন।"
-                      : "CNY and RMB both mean Chinese yuan. A semester fee covers one term; a yearly fee covers one year. Check what each package includes. After-scholarship prices depend on a written award. Open the course for fees that still need confirmation."}
+                      ? "CNY ও RMB চীনা মুদ্রার নাম। ফি সেমিস্টার, বছর বা প্যাকেজ অনুযায়ী দেখানো হয়েছে। স্কলারশিপের পরের ফি অ্যাওয়ার্ড অনুযায়ী প্রযোজ্য। আপনার কোর্সের ফি-এর বিস্তারিত আমাদের টিমের কাছ থেকে জেনে নিন।"
+                      : "CNY and RMB both mean Chinese yuan. Fees are shown per semester, year or package. Scholarship rates depend on your award. Ask our team for a fee breakdown for your chosen course."}
                   </p>
                 </details>
               </div>

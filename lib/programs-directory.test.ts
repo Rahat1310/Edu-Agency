@@ -88,7 +88,7 @@ test("entry routes, rolling admission and pending dates retain distinct labels",
   );
   assert.equal(programIntakeText("March 2027", "en"), "March 2027");
 });
-test("review labels identify missing fees or teaching language without implying an award", () => {
+test("offers needing review direct students to the team without implying an award", () => {
   const row = {
     ...chinaOffers[0]!,
     eligibility: "confirm" as const,
@@ -100,10 +100,7 @@ test("review labels identify missing fees or teaching language without implying 
       display: "To be confirmed",
     },
   };
-  assert.deepEqual(programReviewLabels(row, "en"), [
-    "Teaching language to confirm",
-    "Fees to confirm",
-  ]);
+  assert.deepEqual(programReviewLabels(row, "en"), ["Speak with our team"]);
   assert.deepEqual(
     programReviewLabels({ ...row, eligibility: "eligible" }, "en"),
     [],

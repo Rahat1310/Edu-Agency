@@ -15,6 +15,7 @@ import type { Dictionary } from "@/lib/i18n/types";
 import type { PublicProgramCard } from "@/lib/programs-public";
 import styles from "./programs-directory.module.css";
 import { malaysiaLevelLabel } from "@/lib/malaysia/copy";
+import { studentChinaOffer } from "@/lib/programs-offer-copy";
 
 type ProgramCardProps = {
   program: PublicProgramCard;
@@ -33,7 +34,8 @@ const campusPhotos: Record<string, { src: string; alt: string }> = {
 };
 
 export function ProgramCard({ program, locale }: ProgramCardProps) {
-  const offer = getChinaOffer(program.id);
+  const catalogueOffer = getChinaOffer(program.id);
+  const offer = catalogueOffer ? studentChinaOffer(catalogueOffer) : undefined;
   const bn = locale === "bn";
   const href = localizedHref("/programs/" + program.id, locale);
   const title = program.field.replace(
@@ -45,7 +47,9 @@ export function ProgramCard({ program, locale }: ProgramCardProps) {
     /^Application deadline$/i.test(deadline.label),
   );
   const photo = offer ? campusPhotos[offer.universityId] : undefined;
-  const review = offer ? programReviewLabels(offer, locale) : [];
+  const review = catalogueOffer
+    ? programReviewLabels(catalogueOffer, locale)
+    : [];
   const majors = offer?.majors ?? [];
   const amount = Number(program.tuitionAmount);
   const price =
@@ -58,16 +62,16 @@ export function ProgramCard({ program, locale }: ProgramCardProps) {
           amount,
         )
       : bn
-        ? "ফি নিশ্চিত করতে হবে"
-        : "Fee to be confirmed");
+        ? "ফি জানতে আমাদের টিমের সঙ্গে যোগাযোগ করুন"
+        : "Contact our team for fees");
   const facts: [string, string][] = [];
   if (offer) {
     facts.push([
       bn ? "পড়ার মাধ্যম" : "Teaching language",
-      offer.language === "To be confirmed"
+      catalogueOffer?.language === "To be confirmed"
         ? bn
-          ? "নিশ্চিত করা বাকি"
-          : "To be confirmed"
+          ? "আমাদের টিমের কাছ থেকে জেনে নিন"
+          : "Confirm with our team"
         : offer.language,
     ]);
     facts.push([bn ? "মেয়াদ" : "Course length", offer.duration]);
@@ -170,8 +174,8 @@ export function ProgramCard({ program, locale }: ProgramCardProps) {
           {!offer ? (
             <span>
               {bn
-                ? "ফি কোন মেয়াদের জন্য এবং কী অন্তর্ভুক্ত, তা নিশ্চিত করুন।"
-                : "Confirm the fee period and what it includes."}
+                ? "ফি-এর বিস্তারিত ও পেমেন্টের সময়সূচি আমাদের টিমের কাছ থেকে জেনে নিন।"
+                : "Ask our team for a fee breakdown and payment schedule."}
             </span>
           ) : offer.tuition.basis === "after-scholarship" ? (
             <span>
@@ -194,8 +198,8 @@ export function ProgramCard({ program, locale }: ProgramCardProps) {
               {offer.scholarship.available
                 ? offer.scholarship.summary
                 : bn
-                  ? "এই অফারে স্কলারশিপের তথ্য নেই।"
-                  : "No scholarship listed for this offer."}
+                  ? "স্কলারশিপের সুযোগ নিয়ে আমাদের টিমের সঙ্গে কথা বলুন।"
+                  : "Ask our team about scholarship options."}
             </p>
           </div>
         ) : null}

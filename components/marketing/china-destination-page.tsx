@@ -179,9 +179,9 @@ export function ChinaDestinationPage({ locale }: { locale: Locale }) {
           "ইংরেজি ও চীনা মাধ্যমে bachelor's, master's ও PhD বিকল্প দেখুন। বিষয় ও স্কলারশিপভেদে আবেদনের সময় আলাদা।",
         intakeCta: "এই ইনটেকের অফার দেখুন",
         pending:
-          "সময় এখনো ঠিক করেননি? চলমান ভর্তি ও অনিশ্চিত শুরুর তারিখও আলাদা করে দেখতে পারেন।",
+          "কখন শুরু করবেন ঠিক করেননি? চলমান ভর্তি দেখুন বা পরবর্তী ইনটেক নিয়ে আমাদের টিমের সঙ্গে কথা বলুন।",
         rolling: "চলমান ভর্তি",
-        unconfirmed: "তারিখ নিশ্চিত করা বাকি",
+        unconfirmed: "ইনটেকের তারিখ আমাদের টিমের কাছ থেকে জানুন",
         csca: "CSCA ও ভাষার শর্ত নিয়ে সাহায্য চান?",
         cscaBody:
           "কোন বিষয়ে পরীক্ষা, HSK বা English proficiency লাগবে, তা আপনার নির্বাচিত প্রোগ্রামের সঙ্গে মিলিয়ে দেখব। Foundation শেষ করা নিজে থেকেই ডিগ্রি ভর্তি নিশ্চিত করে না।",
@@ -198,7 +198,7 @@ export function ChinaDestinationPage({ locale }: { locale: Locale }) {
           ],
           [
             "ক্যাম্পাসে থাকার জায়গা পাব?",
-            "কিছু অফারে আবাসন আছে, কিছুতে আলাদা ফি দিতে হয়, আবার কিছুতে বাইরে থাকতে হয়। রুমের ধরন, প্রাপ্যতা ও বুকিংয়ের সময় আগে নিশ্চিত করতে হবে।",
+            "কিছু অফারে আবাসন আছে, কিছুতে আলাদা ফি দিতে হয়, আবার কিছুতে বাইরে থাকতে হয়। আপনার ক্যাম্পাসের রুম, খরচ ও বুকিংয়ের তারিখ আমাদের টিমের কাছ থেকে জেনে নিন।",
           ],
           [
             "আমার জন্য সঠিক বিশ্ববিদ্যালয় কোনটি?",
@@ -319,9 +319,9 @@ export function ChinaDestinationPage({ locale }: { locale: Locale }) {
           "Explore English- and Chinese-taught bachelor’s, master’s and PhD options. Application windows and scholarship deadlines depend on your program.",
         intakeCta: "Explore this intake",
         pending:
-          "Still working out your timing? You can also browse rolling enrollment and offers with a start date awaiting confirmation.",
+          "Not sure when to start? Browse rolling admissions or speak with our team about the next intake.",
         rolling: "Rolling enrollment",
-        unconfirmed: "Start date to be confirmed",
+        unconfirmed: "Ask our team about intake dates",
         csca: "Need a hand with CSCA or language requirements?",
         cscaBody:
           "We’ll help you check the test subjects, HSK or English evidence for your chosen program. Completing foundation study does not automatically secure a degree place.",
@@ -338,7 +338,7 @@ export function ChinaDestinationPage({ locale }: { locale: Locale }) {
           ],
           [
             "Will I have a room on campus?",
-            "Some offers include housing, some list separate dormitory charges, and others require off-campus accommodation. Confirm the room type, availability and booking deadline before you travel.",
+            "Some offers include housing; others charge separately or require off-campus accommodation. Our team can check room options, costs and booking dates for your campus.",
           ],
           [
             "How do I know which university is right for me?",

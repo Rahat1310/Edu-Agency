@@ -25,12 +25,16 @@ export const programLevelText = (level: ProgramLevel, locale: Locale) =>
   levelNames[level][locale === "bn" ? 1 : 0];
 
 export function programIntakeText(intake: string, locale: Locale) {
+  if (intake === "Intake to be confirmed") {
+    return locale === "bn"
+      ? "ইনটেকের তারিখ আমাদের টিমের কাছ থেকে জানুন"
+      : "Ask our team about intake dates";
+  }
   if (locale !== "bn") return intake;
   const labels: Record<string, string> = {
     "March 2027": "মার্চ ২০২৭",
     "September 2027": "সেপ্টেম্বর ২০২৭",
     "Rolling enrollment": "সারা বছর ভর্তি",
-    "Intake to be confirmed": "শুরুর তারিখ নিশ্চিত করা বাকি",
   };
   return labels[intake] ?? intake;
 }
@@ -74,32 +78,10 @@ export function removeProgramFilter(
   return { ...filters, [key]: key === "scholarship" ? false : "", page: 1 };
 }
 
-// Identify the question a student needs answered without exposing audit notes.
+// Keep one clear contact prompt rather than a list of unresolved review items.
 export function programReviewLabels(offer: ChinaOffer, locale: Locale) {
   if (offer.eligibility !== "confirm") return [];
-  const bn = locale === "bn";
-  const notes = [...offer.notes, offer.tuition.display].join(" ").toLowerCase();
-  const labels: string[] = [];
-  if (offer.language === "To be confirmed")
-    labels.push(
-      bn ? "পড়ার মাধ্যম নিশ্চিত করতে হবে" : "Teaching language to confirm",
-    );
-  if (
-    offer.tuition.amount == null ||
-    /tuition|fees?|refund|charges|payment/.test(notes)
-  )
-    labels.push(bn ? "ফি নিশ্চিত করতে হবে" : "Fees to confirm");
-  if (/scholarship|award/.test(notes))
-    labels.push(
-      bn ? "স্কলারশিপের শর্ত নিশ্চিত করতে হবে" : "Scholarship terms to confirm",
-    );
-  if (/deadline|intake|start date|entry date/.test(notes))
-    labels.push(
-      bn ? "ভর্তির তারিখ নিশ্চিত করতে হবে" : "Admission dates to confirm",
-    );
-  if (!labels.length)
-    labels.push(
-      bn ? "ভর্তির শর্ত নিশ্চিত করতে হবে" : "Entry requirements to confirm",
-    );
-  return labels.slice(0, 2);
+  return [
+    locale === "bn" ? "আমাদের টিমের সঙ্গে কথা বলুন" : "Speak with our team",
+  ];
 }

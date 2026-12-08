@@ -9,6 +9,7 @@ import type { ChinaOffer } from "@/lib/china-2027/types";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import { programLevelLabels } from "@/lib/programs-labels";
+import { studentChinaOffer } from "@/lib/programs-offer-copy";
 import { getWhatsAppHref } from "@/lib/whatsapp";
 
 function Points({ items }: { items: string[] }) {
@@ -22,19 +23,22 @@ function Points({ items }: { items: string[] }) {
 }
 
 export function ChinaOfferDetail({
-  offer,
+  offer: catalogueOffer,
   locale,
 }: {
   offer: ChinaOffer;
   locale: Locale;
 }) {
+  const offer = studentChinaOffer(catalogueOffer);
   const bn = locale === "bn";
   const href = (path: string) => localizedHref(path, locale);
   const ranking = chinaRankingExamples.find((u) => u.id === offer.universityId);
-  const related = chinaOffers.filter(
-    (other) =>
-      other.universityId === offer.universityId && other.id !== offer.id,
-  );
+  const related = chinaOffers
+    .filter(
+      (other) =>
+        other.universityId === offer.universityId && other.id !== offer.id,
+    )
+    .map(studentChinaOffer);
   const unavailable = offer.eligibility === "unavailable";
   const majorList = (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -116,17 +120,17 @@ export function ChinaOfferDetail({
                   ? "এই অফার বাংলাদেশি আবেদনকারীদের জন্য উন্মুক্ত নয়"
                   : "This offer is not open to Bangladeshi applicants"
                 : bn
-                  ? "আবেদনের আগে নির্বাচিত তথ্য নিশ্চিত করুন"
-                  : "Confirm the highlighted details before applying"}
+                  ? "এই অফার নিয়ে আমাদের টিমের সঙ্গে কথা বলুন"
+                  : "Speak with our team about this offer"}
             </p>
             <p className="mt-2 text-sm leading-7">
               {unavailable
                 ? bn
                   ? "অফারের দেশের তালিকায় বাংলাদেশ নেই। উপযুক্ত বিকল্প দেখতে অন্য অফার দেখুন।"
-                  : "Bangladesh is excluded from the supplied country list. Explore an eligible alternative below."
+                  : "Explore the alternatives below or ask our team to help you find a suitable course."
                 : bn
-                  ? "যোগ্যতা, ভাষা বা ফি সম্পর্কে যেসব বিষয় নিশ্চিত করা দরকার, তা নিচের শর্তে দেওয়া আছে।"
-                  : "The conditions below identify eligibility, language or fee details that need confirmation with the university."}
+                  ? "আপনার নির্বাচিত ইনটেকের ফি, আবেদনের সময়সীমা ও যোগ্যতা আমাদের টিমের কাছ থেকে জেনে নিন।"
+                  : "Our team can confirm fees, application dates and entry requirements for your chosen intake."}
             </p>
           </div>
         ) : null}
@@ -169,8 +173,8 @@ export function ChinaOfferDetail({
               </dl>
               <p className="mt-5 text-xs leading-6 text-slate-500">
                 {bn
-                  ? "সব খরচ CNY/RMB-তে। স্কলারশিপের সিদ্ধান্তের আগে মূল ফি ধরে বাজেট করুন; ছাড়ের পরের ফি ও প্যাকেজ আলাদাভাবে লেখা আছে।"
-                  : "All fees are in CNY (RMB). Budget using original fees until an award is confirmed. After-scholarship and combined packages are explicitly labelled."}
+                  ? "সব খরচ CNY/RMB-তে। স্কলারশিপের পরের ফি অ্যাওয়ার্ডের শর্ত অনুযায়ী প্রযোজ্য।"
+                  : "All fees are in CNY (RMB). Scholarship rates apply once an award is granted."}
               </p>
             </section>
             <section className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8">
@@ -203,8 +207,8 @@ export function ChinaOfferDetail({
               </dl>
               <p className="mt-4 text-xs leading-6 text-slate-500">
                 {bn
-                  ? "খাবার, যাতায়াত ও ব্যক্তিগত খরচ আলাদা। আবেদন বা ডিপোজিট দেওয়ার আগে লিখিত ফি ও রিফান্ড পলিসি নিশ্চিত করুন।"
-                  : "Meals, travel and personal expenses are additional. Confirm the university’s written fee breakdown and refund rules before paying application fees or deposits."}
+                  ? "খাবার, যাতায়াত ও ব্যক্তিগত খরচ আলাদা। আমাদের টিমের কাছ থেকে ফি-এর বিস্তারিত ও রিফান্ডের শর্ত জেনে নিন।"
+                  : "Meals, travel and personal expenses are additional. Ask our team for a fee breakdown and refund terms."}
               </p>
             </section>
             <section className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8">
@@ -227,8 +231,8 @@ export function ChinaOfferDetail({
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-500">
                 {bn
-                  ? "যেখানে উল্লেখ আছে, CSCA বিষয় ও ক্যাম্পাসের নামও দেওয়া হয়েছে।"
-                  : "CSCA subjects and campus names are retained where the offer specifies them."}
+                  ? "বিষয় বাছাই ও CSCA-এর প্রস্তুতিতে আমাদের টিম সহায়তা করবে।"
+                  : "Our team can help you choose a major and prepare for the required CSCA subjects."}
               </p>
               {offer.majors.length > 12 ? (
                 <details className="mt-4">
@@ -304,8 +308,8 @@ export function ChinaOfferDetail({
               </dl>
               <p className="mt-4 text-xs leading-6 text-slate-500">
                 {bn
-                  ? "উল্লিখিত তারিখ অফারের তথ্য অনুযায়ী। আসন পূর্ণ হলে আগে বন্ধ হতে পারে।"
-                  : "Dates follow the supplied offer. Applications may close earlier when places are filled; confirm availability before submitting."}
+                  ? "আসন পূর্ণ হলে আবেদন আগে বন্ধ হতে পারে। আপনার নির্বাচিত ইনটেকের শেষ তারিখ আমাদের টিমের কাছ থেকে জেনে নিন।"
+                  : "Applications may close when places fill. Contact our team for the deadline for your intake."}
               </p>
             </section>
             <section className="rounded-3xl bg-[#0b2038] p-6 text-white">

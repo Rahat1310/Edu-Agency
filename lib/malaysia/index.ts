@@ -6,6 +6,10 @@ import type {
   PublicProgramFilters,
 } from "@/lib/programs-public";
 import type { ProgramLevel } from "@/db/schema";
+import {
+  studentMalaysiaSchedule,
+  studentOfferLines,
+} from "@/lib/programs-offer-copy";
 
 export const malaysiaCatalogue = data as unknown as MalaysiaCatalogue;
 export const malaysiaInstitutions = malaysiaCatalogue.institutions;
@@ -40,18 +44,25 @@ export function malaysiaProgrammeCard(
     level: (sharedLevels.has(p.level) ? p.level : "foundation") as ProgramLevel,
     catalogueLevel: p.level,
     comparisonFeeDisplay: getMalaysiaSchedules(p)
+      .map(studentMalaysiaSchedule)
       .map((s) =>
         [
           s.label,
-          `${s.period} · ${s.status === "historical" ? "Historical" : "Confirm availability"}`,
+          `${s.period}${s.status === "historical" ? " · Previous fee schedule" : ""}`,
           s.audience,
+          ...(s.tables.length === 0
+            ? ["Contact our team for a fee breakdown and payment schedule."]
+            : []),
           ...s.tables
             .slice(0, 1)
             .flatMap((t) => [
               t.caption,
               ...t.rows.map((r) =>
                 r
-                  .map((value, i) => `${t.headers[i]}: ${value || "Unknown"}`)
+                  .map(
+                    (value, i) =>
+                      `${t.headers[i]}: ${value || "Confirm with our team"}`,
+                  )
                   .join(" · "),
               ),
             ]),
@@ -61,14 +72,15 @@ export function malaysiaProgrammeCard(
     field: p.title,
     tuitionAmount: "",
     tuitionCurrency: "MYR",
-    tuitionDisplay:
-      "See dated fee schedules · annual, semester and programme bases differ",
+    tuitionDisplay: "View course fees and payment schedules",
     intakeMonths: p.intakes,
-    requirements: [p.provider, p.campus, p.mode, p.duration, ...p.notes]
-      .filter(Boolean)
-      .join("\n"),
+    requirements: studentOfferLines(
+      [p.provider, p.campus, p.mode, p.duration, ...p.notes].filter(
+        (value): value is string => Boolean(value),
+      ),
+    ).join("\n"),
     scholarshipInfo:
-      "See the eligibility and period on each fee schedule. Current availability requires confirmation.",
+      "Our team can check scholarship eligibility and available offers for your intake.",
   };
 }
 export function filterMalaysiaProgrammes(
