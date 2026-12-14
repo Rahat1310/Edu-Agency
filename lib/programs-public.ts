@@ -3,7 +3,6 @@ import { unstable_cache } from "next/cache";
 import { createHash } from "node:crypto";
 import {
   chinaOffers,
-  chinaInstitutions,
   chinaOfferProgram,
   filterChinaOffers,
   getChinaOffer,
@@ -115,11 +114,7 @@ export function parsePublicProgramFilters(input: {
     field: (input.field ?? "").trim().slice(0, 200),
     page: Number.isFinite(page) && page > 0 ? page : 1,
     ...parseChinaOfferFilters({ ...input, country }),
-    university:
-      country !== "china" &&
-      chinaInstitutions.some((item) => item.id === university)
-        ? ""
-        : university,
+    university,
   };
 }
 
@@ -148,9 +143,7 @@ function publishedWhere(filters: PublicProgramFilters) {
   }
 
   if (filters.university) {
-    conditions.push(
-      ilike(programs.universityName, likePattern(filters.university)),
-    );
+    conditions.push(eq(programs.universityName, filters.university));
   }
 
   return and(...conditions);
@@ -224,7 +217,7 @@ export function getPublishedProgramPage(filters: PublicProgramFilters) {
   return unstable_cache(
     () => queryPublishedProgramPage(filters),
     [
-      "published-program-page",
+      "published-program-page-exact-university-v2",
       CHINA_CATALOG_VERSION,
       filters.country,
       filters.level,

@@ -1,3 +1,4 @@
+import { PRIVACY_CONSENT_VERSION } from "@/lib/privacy-consent";
 import { leads } from "@/db/schema";
 import {
   scoreEligibility,
@@ -130,6 +131,8 @@ export async function submitEligibilityQuiz(
       quizAnswers,
       source: "eligibility-quiz",
       status: "new",
+      consentAt: new Date(),
+      consentVersion: PRIVACY_CONSENT_VERSION,
     });
   } catch {
     return { ok: false, code: "server", message: SERVER_MESSAGE };

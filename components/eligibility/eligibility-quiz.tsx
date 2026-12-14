@@ -1,4 +1,5 @@
 "use client";
+import { PrivacyConsentText } from "@/components/privacy-consent-text";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
@@ -440,7 +441,9 @@ export function EligibilityQuiz({
                 className="focus-ring mt-1 size-4 rounded border-[var(--input)]"
                 {...form.register("consent")}
               />
-              <span>{copy.consentLabel}</span>
+              <span>
+                <PrivacyConsentText locale={locale} />
+              </span>
             </label>
             <FieldError message={form.formState.errors.consent?.message} />
           </div>

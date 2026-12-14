@@ -1,4 +1,5 @@
 "use client";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
@@ -32,6 +33,7 @@ export function SuccessStoriesPage({
     : "";
   const visibleStories = stories;
   const isFiltered = Boolean(destination);
+  if (!SUCCESS_STORIES_ENABLED) return null;
   return (
     <section className="py-10 sm:py-16">
       <PageShell>

@@ -1,3 +1,5 @@
+import { PRIVACY_CONSENT_TEXT } from "@/lib/privacy-consent";
+
 export const en = {
   meta: {
     siteName: "Study Abroad Consultant",
@@ -33,7 +35,7 @@ export const en = {
     footerConnect: "Connect",
     footerPrivacy: "Privacy & legal",
     footerNewTab: "(opens in a new tab)",
-    footerCredit: "Study beyond borders. Dream beyond limits.",
+    footerCredit: "Study Beyond Borders, Dream Beyond Limits",
     footerContactTitle: "Headquarters & Contact",
     footerAddressLabel: "Dhaka Principal Office",
     footerAddressLine1: "1st Floor, House 16, Road 14",
@@ -126,7 +128,7 @@ export const en = {
   },
   home: {
     metaTitle:
-      "Study Abroad Consultancy — Study in China, India, Malaysia & South Korea from Bangladesh",
+      "Study Abroad Consultant — Study in China, India, Malaysia & South Korea from Bangladesh",
     metaDescription:
       "Expert admissions, scholarship, and student visa guidance for Bangladeshi students targeting China, India, Malaysia, and South Korea.",
     ogTitle: "Study Abroad Consultant | From Bangladesh to Global Campuses",
@@ -187,7 +189,7 @@ export const en = {
         step: "04",
         tag: "Admissions",
         title: "Direct University Application",
-        body: "Direct submission through official institutional channels to secure formal Offer Letters, JW201/JW202, or EMGS approvals without intermediaries.",
+        body: "Support with university application submission and, where applicable, offer letters, JW201/JW202 documents or EMGS processing.",
       },
       {
         step: "05",
@@ -247,20 +249,11 @@ export const en = {
     universitiesShowLess: "Show Less",
     testimonialsEyebrow: "Student & Family Voices",
     testimonialsTitle: "Real Student Journeys from Dhaka to Campus",
-    testimonials: [
-      {
-        quote:
-          "Other agencies gave us confusing brochures, but this desk mapped out China's JW202 form and the student file bank process before we spent a single Taka.",
-        name: "Ayesha Rahman",
-        role: "Student · Computer Science, Tsinghua University",
-      },
-      {
-        quote:
-          "As parents, we appreciated having every step explained in Bangla. The counselor managed our son's EMGS pass and university hostel without any stress.",
-        name: "Rafiqul Islam",
-        role: "Parent · Taylor's University, Malaysia",
-      },
-    ],
+    testimonials: [] as readonly {
+      quote: string;
+      name: string;
+      role: string;
+    }[],
     leadEyebrow: "Start Your Application",
     leadTitle: "Get a Free Profile Assessment & Visa Roadmap Today",
     leadBody:
@@ -287,7 +280,7 @@ export const en = {
   },
   about: {
     metaTitle:
-      "About Us — Study Abroad Consultant | Study Beyond Borders. Dream Beyond Limits.",
+      "About Us — Study Abroad Consultant | Study Beyond Borders, Dream Beyond Limits",
     metaDescription:
       "Meet Study Abroad Consultant, a Dhaka-based education consultancy supporting Bangladeshi students with counselling, university applications, scholarships, and student visa preparation.",
     ogTitle: "About Us — Study Abroad Consultant | Trusted Guidance from Dhaka",
@@ -328,7 +321,7 @@ export const en = {
     ],
   },
   contact: {
-    metaTitle: "Contact Study Abroad Consultancy",
+    metaTitle: "Contact Study Abroad Consultant",
     metaDescription:
       "Speak directly with our senior education counselors about studying in China, India, Malaysia, or South Korea.",
     ogTitle: "Contact Our Admissions Team",
@@ -376,8 +369,7 @@ export const en = {
     messageLabel: "Message (optional)",
     messagePlaceholder:
       "What you want help with — intake, subject, or a question.",
-    consentLabel:
-      "I agree that Study Abroad Consultancy may store this message and contact me about study guidance.",
+    consentLabel: PRIVACY_CONSENT_TEXT.en,
     honeypotLabel: "Leave this blank",
     submit: "Send message",
     submitting: "Sending…",
@@ -892,8 +884,7 @@ export const en = {
     phoneHint: "Include country code, e.g. +880 1XXX-XXXXXX",
     whatsappLabel: "WhatsApp (if different)",
     emailLabel: "Email (optional)",
-    consentLabel:
-      "I agree that Study Abroad Consultancy may store this quiz and contact me about study guidance.",
+    consentLabel: PRIVACY_CONSENT_TEXT.en,
     honeypotLabel: "Leave this blank",
     next: "Continue",
     back: "Back",
@@ -1026,7 +1017,7 @@ export const en = {
   chatbot: {
     launcherOpen: "Ask a question",
     launcherClose: "Close chat",
-    title: "Ask Study Abroad Consultancy",
+    title: "Ask Study Abroad Consultant",
     subtitle:
       "Ask about studying abroad or contact a counsellor for personal advice.",
     placeholder: "Ask about China, India, Malaysia, or South Korea…",
@@ -1035,7 +1026,7 @@ export const en = {
     typing: "The assistant is typing",
     messagesAria: "Chat messages",
     you: "You",
-    assistant: "Study Abroad Consultancy",
+    assistant: "Study Abroad Consultant",
     greeting:
       "Hello! Which country or programme are you interested in? I can answer general questions. For advice about your documents, fees, or eligibility, I can help you reach a counsellor.",
     handoff:
@@ -1053,10 +1044,10 @@ export const en = {
     close: "Close chat",
   },
   privacy: {
-    metaTitle: "Privacy & Legal Notice",
+    metaTitle: "Privacy Policy | Study Abroad Consultant",
     metaDescription:
-      "Data protection and privacy commitments for Study Abroad Consultancy students and families.",
+      "How Study Abroad Consultant collects, uses and shares student information for counselling, academic screening and admission processing, and how to contact us about your data.",
     title: "Privacy Policy",
-    body: "Study Abroad Consultancy is committed to safeguarding your personal and academic information. Data collected through our contact forms, eligibility assessments, and counseling sessions is processed solely for evaluating university admissions and student visa feasibility in compliance with applicable data privacy standards.",
+    body: "Read how we handle information submitted through enquiries, assessments and student applications, including sharing with authorised counsellors and relevant university authorities.",
   },
 } as const;

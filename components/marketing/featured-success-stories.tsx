@@ -1,4 +1,5 @@
 "use client";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -58,6 +59,8 @@ export function FeaturedSuccessStories({
     reduceMotion ? initialOffset : offset,
     visible,
   );
+
+  if (!SUCCESS_STORIES_ENABLED) return null;
 
   return (
     <div>

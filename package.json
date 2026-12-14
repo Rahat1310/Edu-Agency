@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
+    "test:phase1": "node scripts/test-phase-1.mjs",
     "import:china-2027": "tsx scripts/import-china-2027.ts",
     "test:china-2027": "tsx --test lib/china-2027/catalog.test.ts scripts/import-china-2027.test.ts",
     "validate:china-2027": "python3 scripts/validate-china-2027-pages.py",

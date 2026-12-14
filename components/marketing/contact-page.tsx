@@ -201,7 +201,7 @@ export function ContactPage({ dict, locale }: ContactPageProps) {
 
             <div
               id="contact-form"
-              className="scroll-mt-28 rounded-2xl border border-stone-200 p-6 sm:p-8 lg:p-10"
+              className="min-w-0 scroll-mt-28 rounded-2xl border border-stone-200 p-6 sm:p-8 lg:p-10"
             >
               <p className="mb-4 text-xs font-semibold tracking-[0.14em] text-[var(--brand-blue)] uppercase">
                 {dict.contact.formEyebrow}

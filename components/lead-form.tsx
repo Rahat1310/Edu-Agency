@@ -14,6 +14,8 @@ import {
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { PrivacyConsentText } from "@/components/privacy-consent-text";
+import { useLocale } from "@/lib/i18n/use-locale";
 import { TurnstileField } from "@/components/turnstile-field";
 import type { LeadSubmitResult } from "@/lib/leads/types";
 import type { Dictionary } from "@/lib/i18n/types";
@@ -48,6 +50,7 @@ export function LeadForm({
   compact = false,
   className,
 }: LeadFormProps) {
+  const locale = useLocale();
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
   const fieldId = useId();
   const [formError, setFormError] = useState<string | null>(null);
@@ -88,7 +91,9 @@ export function LeadForm({
         ) : null}
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 text-sm leading-relaxed text-emerald-900 shadow-2xs">
           <p className="font-bold text-emerald-950">
-            Thank you! Your submission was received.
+            {locale === "bn"
+              ? "ধন্যবাদ! আপনার তথ্য জমা হয়েছে।"
+              : "Thank you! Your submission was received."}
           </p>
           <p className="mt-1 text-emerald-800">{copy.success}</p>
         </div>
@@ -227,7 +232,9 @@ export function LeadForm({
           <input
             id={`${fieldId}-name`}
             className={inputWithIconClass}
-            placeholder="e.g. Tanvir Ahmed"
+            placeholder={
+              locale === "bn" ? "যেমন: তানভীর আহমেদ" : "e.g. Tanvir Ahmed"
+            }
             autoComplete="name"
             aria-invalid={Boolean(form.formState.errors.name)}
             {...form.register("name")}
@@ -278,7 +285,9 @@ export function LeadForm({
               id={`${fieldId}-whatsapp`}
               className={inputWithIconClass}
               type="tel"
-              placeholder="WhatsApp number"
+              placeholder={
+                locale === "bn" ? "হোয়াটসঅ্যাপ নম্বর" : "WhatsApp number"
+              }
               autoComplete="tel"
               inputMode="tel"
               aria-invalid={Boolean(form.formState.errors.whatsapp)}
@@ -379,14 +388,14 @@ export function LeadForm({
 
       {/* 6. Consent Checkbox */}
       <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-5 text-slate-600">
+        <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-6 text-slate-600">
           <input
             type="checkbox"
             className="mt-0.5 size-4 shrink-0 cursor-pointer rounded border-slate-300 text-orange-600 accent-orange-600 focus:ring-orange-500/20"
             aria-invalid={Boolean(form.formState.errors.consent)}
             {...form.register("consent")}
           />
-          <span>{copy.consentLabel}</span>
+          <PrivacyConsentText locale={locale} />
         </label>
         <FieldError message={form.formState.errors.consent?.message} />
       </div>

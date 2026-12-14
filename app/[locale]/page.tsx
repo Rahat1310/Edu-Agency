@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 
 import { HomePage } from "@/components/marketing/home-page";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -54,7 +55,7 @@ export default async function Home({ params }: PageProps) {
 
   return (
     <>
-      {featured.length > 0 ? (
+      {SUCCESS_STORIES_ENABLED && featured.length > 0 ? (
         <JsonLd
           data={successStoriesItemListJsonLd(
             featured,

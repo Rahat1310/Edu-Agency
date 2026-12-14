@@ -1,4 +1,6 @@
 "use client";
+import { brandName } from "@/lib/brand";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -113,7 +115,7 @@ export function AboutPage({
   const isBn = locale === "bn";
   const whatsappConsultationHref = getWhatsAppHref(
     isBn
-      ? "হ্যালো, আমি বিদেশে উচ্চশিক্ষা নিয়ে স্টাডি অ্যাব্রড কনসালটেন্সির সাথে কথা বলতে চাই।"
+      ? "হ্যালো, আমি বিদেশে উচ্চশিক্ষা নিয়ে স্টাডি অ্যাব্রোড কনসালট্যান্টের সাথে কথা বলতে চাই।"
       : "Hello, I would like to consult with Study Abroad Consultant regarding my international study options.",
   );
   return (
@@ -159,10 +161,10 @@ export function AboutPage({
                 {isBn ? "আমাদের মূলমন্ত্র" : "Our motto"}
               </p>
               <p className="font-serif text-[clamp(1.5rem,2.7vw,2.3rem)] leading-[1.45] tracking-tight text-[var(--brand-navy)] italic">
-                Study Beyond Borders.
+                Study Beyond Borders,
                 <br />
                 <span className="text-[var(--brand-blue)]">
-                  Dream Beyond Limits.
+                  Dream Beyond Limits
                 </span>
               </p>
             </div>
@@ -207,7 +209,7 @@ export function AboutPage({
               {/* Supporting Copy */}
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">
                 {isBn
-                  ? "Study Abroad Consultant ঢাকার নিকুঞ্জে অবস্থিত একটি শিক্ষা পরামর্শ প্রতিষ্ঠান। আমরা শিক্ষার্থীদের বিশ্ববিদ্যালয় ও কোর্স তুলনা করতে, খরচ বুঝতে, স্কলারশিপের সুযোগ খুঁজতে এবং ভর্তি ও স্টুডেন্ট ভিসার আবেদন প্রস্তুত করতে সাহায্য করি। আপনার শিক্ষাগত যোগ্যতা, আগ্রহ ও বাজেট বুঝেই আমাদের কাউন্সেলিং শুরু হয়।"
+                  ? "স্টাডি অ্যাব্রোড কনসালট্যান্ট ঢাকার নিকুঞ্জে অবস্থিত একটি শিক্ষা পরামর্শ প্রতিষ্ঠান। আমরা শিক্ষার্থীদের বিশ্ববিদ্যালয় ও কোর্স তুলনা করতে, খরচ বুঝতে, স্কলারশিপের সুযোগ খুঁজতে এবং ভর্তি ও স্টুডেন্ট ভিসার আবেদন প্রস্তুত করতে সাহায্য করি। আপনার শিক্ষাগত যোগ্যতা, আগ্রহ ও বাজেট বুঝেই আমাদের কাউন্সেলিং শুরু হয়।"
                   : "Study Abroad Consultant is an education consultancy based in Nikunja, Dhaka. We help students compare universities and courses, understand costs, explore scholarships, and prepare admission and student visa applications. Our counselling starts with your academic background, interests, and budget."}
               </p>
 
@@ -376,7 +378,7 @@ export function AboutPage({
             </p>
             <p>
               {isBn
-                ? "আরও বেশি গন্তব্যে সেবা সম্প্রসারণের সঙ্গে সঙ্গে ফেব্রুয়ারি ২০২৬-এ আমরা Study Abroad Consultant নামটি চালু করি।"
+                ? "আরও বেশি গন্তব্যে সেবা সম্প্রসারণের সঙ্গে সঙ্গে ফেব্রুয়ারি ২০২৬-এ আমরা স্টাডি অ্যাব্রোড কনসালট্যান্ট নামটি চালু করি।"
                 : "In February 2026, we introduced the name Study Abroad Consultant as we expanded our services to more destinations."}
             </p>
             <p>
@@ -715,7 +717,7 @@ export function AboutPage({
               : "Admission, scholarship, and visa decisions are made by the relevant universities and authorities. Our role is to help you understand the requirements and prepare your application."}
           </p>
 
-          {hasPublishedStories ? (
+          {SUCCESS_STORIES_ENABLED && hasPublishedStories ? (
             <div className="mt-6 text-center">
               <Link
                 href={localizedHref("/success-stories", locale)}
@@ -759,9 +761,7 @@ export function AboutPage({
                   ? "প্রধান নির্বাহী কর্মকর্তা ও সহ-প্রতিষ্ঠাতা"
                   : "CEO & Co-founder"}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Study Abroad Consultant
-              </p>
+              <p className="mt-1 text-xs text-slate-500">{brandName(locale)}</p>
             </aside>
             <article>
               <h2
@@ -780,7 +780,7 @@ export function AboutPage({
                 </p>
                 <p>
                   {isBn
-                    ? "Study Abroad Consultant-এ আমাদের দায়িত্ব হলো আপনার বিকল্পগুলো স্পষ্টভাবে বুঝিয়ে দেওয়া এবং যত্নসহকারে আবেদন প্রস্তুত করতে সাহায্য করা। সিদ্ধান্ত নেওয়ার আগে সম্ভাব্য খরচ, ভর্তির যোগ্যতা এবং পরবর্তী ধাপগুলো আপনার জানা থাকা উচিত।"
+                    ? "স্টাডি অ্যাব্রোড কনসালট্যান্ট-এ আমাদের দায়িত্ব হলো আপনার বিকল্পগুলো স্পষ্টভাবে বুঝিয়ে দেওয়া এবং যত্নসহকারে আবেদন প্রস্তুত করতে সাহায্য করা। সিদ্ধান্ত নেওয়ার আগে সম্ভাব্য খরচ, ভর্তির যোগ্যতা এবং পরবর্তী ধাপগুলো আপনার জানা থাকা উচিত।"
                     : "At Study Abroad Consultant, our responsibility is to explain your options clearly and help you prepare your application carefully. You should understand the likely costs, entry requirements, and next steps before making a commitment."}
                 </p>
                 <p>
@@ -795,7 +795,7 @@ export function AboutPage({
                 </p>
                 <p className="mt-2 text-xs font-medium text-slate-500">
                   {isBn
-                    ? "প্রধান নির্বাহী কর্মকর্তা ও সহ-প্রতিষ্ঠাতা · Study Abroad Consultant"
+                    ? "প্রধান নির্বাহী কর্মকর্তা ও সহ-প্রতিষ্ঠাতা · স্টাডি অ্যাব্রোড কনসালট্যান্ট"
                     : "CEO & Co-founder · Study Abroad Consultant"}
                 </p>
               </div>
@@ -859,7 +859,7 @@ export function AboutPage({
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-xl sm:p-8">
                 <h3 className="font-heading text-lg font-bold text-white">
-                  Study Abroad Consultant
+                  {brandName(locale)}
                 </h3>
                 <p className="mt-1 text-xs text-orange-300 italic">
                   Nikunja-2, Khilkhet, Dhaka

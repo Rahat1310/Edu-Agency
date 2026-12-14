@@ -14,6 +14,7 @@ import type { Confirmation } from "@/lib/consultation/schema";
 import type { Locale } from "@/lib/i18n/config";
 import { en } from "@/lib/i18n/en";
 import { buildAssessmentReceipt } from "@/lib/consultation/receipt";
+import { brandName } from "@/lib/brand";
 
 export function AssessmentConfirmation({
   confirmation,
@@ -27,12 +28,14 @@ export function AssessmentConfirmation({
   const phone = c?.phone ?? en.contact.phoneValue;
   const displayPhone = phone.startsWith("+880") ? `0${phone.slice(4)}` : phone;
   const whatsapp = c?.whatsapp ?? process.env.NEXT_PUBLIC_WHATSAPP_PHONE_NUMBER;
-  const text = `Hello, I submitted my student profile assessment with Study Abroad Consultant. My reference number is ${confirmation.reference}. I would like to discuss my study abroad options.`;
+  const text = isBn
+    ? `হ্যালো, আমি স্টাডি অ্যাব্রোড কনসালট্যান্টে শিক্ষার্থী প্রোফাইল মূল্যায়ন জমা দিয়েছি। আমার রেফারেন্স নম্বর ${confirmation.reference}। বিদেশে পড়াশোনার সুযোগ নিয়ে আলোচনা করতে চাই।`
+    : `Hello, I submitted my student profile assessment with Study Abroad Consultant. My reference number is ${confirmation.reference}. I would like to discuss my study abroad options.`;
   const downloadDetails = () => {
     const receipt = buildAssessmentReceipt(
       confirmation,
       c ?? {
-        fullName: "Study Abroad Consultant",
+        fullName: brandName(locale),
         title: "Office contact",
         phone,
         whatsapp: whatsapp ?? "",

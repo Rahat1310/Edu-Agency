@@ -771,7 +771,11 @@ export function HeroFloatingArt({ locale }: HeroFloatingArtProps) {
         vector={<VisaPassportVector />}
         tag={isBn ? "ভিসা সাফল্য" : "98.4% Visa Rate"}
         perk={isBn ? "✓ ১০০% ফাইল ভেরিফিকেশন" : "✓ 100% File Verification"}
-        title={isBn ? "নিশ্চিত ভিসা প্রসেসিং" : "Embassy Visa Approved"}
+        title={
+          isBn
+            ? "ভিসা আবেদন ও প্রসেসিং সহায়তা"
+            : "Student Visa Application Support"
+        }
         subtitle={
           isBn ? "JW202, EMGS ও D-2 ফাইলিং" : "JW202, EMGS & D-2 Filing"
         }

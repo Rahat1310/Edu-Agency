@@ -57,7 +57,7 @@ test("China institution filters accept existing university-name links as well as
   );
 });
 
-test("changing country clears the China catalogue institution and intake", () => {
+test("a mismatched country never silently drops an explicit university selection", () => {
   const filters = parsePublicProgramFilters({
     country: "india",
     university: "xiamen-university",
@@ -65,7 +65,7 @@ test("changing country clears the China catalogue institution and intake", () =>
     language: "English",
     scholarship: "1",
   });
-  assert.equal(filters.university, "");
+  assert.equal(filters.university, "xiamen-university");
   assert.equal(filters.intake, "");
   assert.equal(filters.language, "");
   assert.equal(filters.scholarship, false);

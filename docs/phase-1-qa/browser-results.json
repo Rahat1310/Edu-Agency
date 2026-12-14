@@ -1,0 +1,2247 @@
+{
+  "viewports": [
+    {
+      "width": 375,
+      "route": "/",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/bn",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/privacy",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/bn/privacy",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/contact",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/bn/contact",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/consultation",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/bn/consultation",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/eligibility-quiz",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 375,
+      "route": "/bn/eligibility-quiz",
+      "scrollWidth": 375,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/bn",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/privacy",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/bn/privacy",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/contact",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/bn/contact",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/consultation",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/bn/consultation",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/eligibility-quiz",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 390,
+      "route": "/bn/eligibility-quiz",
+      "scrollWidth": 390,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/bn",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/privacy",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/bn/privacy",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/contact",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/bn/contact",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/consultation",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/bn/consultation",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/eligibility-quiz",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 768,
+      "route": "/bn/eligibility-quiz",
+      "scrollWidth": 753,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "scrollWidth": 1056,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/bn",
+      "scrollWidth": 1009,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/privacy",
+      "scrollWidth": 1056,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/bn/privacy",
+      "scrollWidth": 1009,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/contact",
+      "scrollWidth": 1066,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/bn/contact",
+      "scrollWidth": 1009,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/consultation",
+      "scrollWidth": 1056,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/bn/consultation",
+      "scrollWidth": 1009,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/eligibility-quiz",
+      "scrollWidth": 1056,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1024,
+      "route": "/bn/eligibility-quiz",
+      "scrollWidth": 1009,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/bn",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/privacy",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/bn/privacy",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/contact",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/bn/contact",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/consultation",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/bn/consultation",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/eligibility-quiz",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1440,
+      "route": "/bn/eligibility-quiz",
+      "scrollWidth": 1425,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/bn",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/privacy",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/bn/privacy",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 14,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/contact",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/bn/contact",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/consultation",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/bn/consultation",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/eligibility-quiz",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    },
+    {
+      "width": 1920,
+      "route": "/bn/eligibility-quiz",
+      "scrollWidth": 1905,
+      "hasContent": true,
+      "headings": 0,
+      "stories": 0
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/bn",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "status": 200
+    },
+    {
+      "route": "/bn/privacy",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "status": 200
+    },
+    {
+      "route": "/bn/contact",
+      "status": 200
+    },
+    {
+      "route": "/consultation",
+      "status": 200
+    },
+    {
+      "route": "/bn/consultation",
+      "status": 200
+    },
+    {
+      "route": "/eligibility-quiz",
+      "status": 200
+    },
+    {
+      "route": "/bn/eligibility-quiz",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "status": 200
+    },
+    {
+      "route": "/bn/about",
+      "status": 200
+    }
+  ],
+  "redirects": [
+    {
+      "route": "/success-stories",
+      "status": 307,
+      "location": "/"
+    },
+    {
+      "route": "/bn/success-stories",
+      "status": 307,
+      "location": "/bn"
+    },
+    {
+      "route": "/en/success-stories",
+      "status": 307,
+      "location": "/"
+    }
+  ],
+  "console": [
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "exception",
+      "text": "TypeError: Cannot read properties of undefined (reading 'x')\n    at B.distanceToSquared (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:47826)\n    at nA.getPoint (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:182492)\n    at nA.getPointAt (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:177393)\n    at http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616860\n    at Array.forEach (<anonymous>)\n    at ez (http://127.0.0.1:3210/_next/static/chunks/3d24346f9f5e4b4f.js:1:616672)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Loading the script 'https://www.googletagmanager.com/gtm.js?id=GTM-5KFVN2TG' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.accounts.dev https://clerk.com https://current-stingray-7374.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Refused to execute script from 'http://127.0.0.1:3210/_vercel/speed-insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "log",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "forms": [
+    {
+      "case": "lead-initial",
+      "checked": false
+    },
+    {
+      "case": "lead-validation-and-mocked-success",
+      "passed": true,
+      "posts": 1
+    },
+    {
+      "case": "Bangla-policy-link",
+      "href": "/bn/privacy"
+    }
+  ],
+  "links": [
+    {
+      "href": "/bn",
+      "status": 200
+    },
+    {
+      "href": "/bn/about",
+      "status": 200
+    },
+    {
+      "href": "/bn/contact",
+      "status": 200
+    },
+    {
+      "href": "/contact",
+      "status": 200
+    },
+    {
+      "href": "/bn/consultation",
+      "status": 200
+    },
+    {
+      "href": "/bn/destinations/china",
+      "status": 200
+    },
+    {
+      "href": "/bn/destinations/india",
+      "status": 200
+    },
+    {
+      "href": "/bn/destinations/malaysia",
+      "status": 200
+    },
+    {
+      "href": "/bn/destinations/south-korea",
+      "status": 200
+    },
+    {
+      "href": "/bn/programs",
+      "status": 500
+    },
+    {
+      "href": "/bn/cost-calculator",
+      "status": 200
+    },
+    {
+      "href": "/bn/eligibility-quiz",
+      "status": 200
+    },
+    {
+      "href": "/bn/privacy",
+      "status": 200
+    }
+  ],
+  "failures": [
+    "Route /sitemap.xml returned 500",
+    "Overflow / at 1024: 1056",
+    "Overflow /privacy at 1024: 1056",
+    "Overflow /contact at 1024: 1066",
+    "Overflow /consultation at 1024: 1056",
+    "Overflow /eligibility-quiz at 1024: 1056",
+    "Link /bn/programs returned 500"
+  ]
+}

@@ -38,11 +38,11 @@ export const nurtureSequence: readonly NurtureStep[] = [
   {
     id: "idle-5",
     afterDays: 5,
-    emailSubject: "Checking in from Study Abroad Consultancy",
+    emailSubject: "Checking in from Study Abroad Consultant",
     emailBody:
-      "Hi {name},\n\nWe noticed a few days have passed since we last heard from you about studying in {destination}. A counselor is happy to pick up whenever you are ready — reply to this email or open your portal:\n{portalUrl}\n\nThis is a follow-up from Study Abroad Consultancy. It is not an admission decision.",
+      "Hi {name},\n\nWe noticed a few days have passed since we last heard from you about studying in {destination}. A counselor is happy to pick up whenever you are ready — reply to this email or open your portal:\n{portalUrl}\n\nThis is a follow-up from Study Abroad Consultant. It is not an admission decision.",
     whatsappBody:
-      "Hi {name}, Study Abroad Consultancy here. Just checking in about {destination} — a counselor can continue whenever you are ready. Portal: {portalUrl}",
+      "Hi {name}, Study Abroad Consultant here. Just checking in about {destination} — a counselor can continue whenever you are ready. Portal: {portalUrl}",
     whatsappTemplate: {
       name: "nurture_idle_5",
       language: "en",
@@ -53,7 +53,7 @@ export const nurtureSequence: readonly NurtureStep[] = [
     afterDays: 10,
     emailSubject: "Still here if you want help with {destination}",
     emailBody:
-      "Hi {name},\n\nIt has been a little while since we last spoke about {destination}. If you still want help with documents, intakes, or next steps, reply to this email or use the portal:\n{portalUrl}\n\nThis is a follow-up from Study Abroad Consultancy. It is not an admission decision.",
+      "Hi {name},\n\nIt has been a little while since we last spoke about {destination}. If you still want help with documents, intakes, or next steps, reply to this email or use the portal:\n{portalUrl}\n\nThis is a follow-up from Study Abroad Consultant. It is not an admission decision.",
     whatsappBody:
       "Hi {name}, still happy to help with {destination} when you are ready. Portal: {portalUrl}",
     whatsappTemplate: {
@@ -64,11 +64,11 @@ export const nurtureSequence: readonly NurtureStep[] = [
   {
     id: "idle-20",
     afterDays: 20,
-    emailSubject: "Last follow-up from Study Abroad Consultancy",
+    emailSubject: "Last follow-up from Study Abroad Consultant",
     emailBody:
-      "Hi {name},\n\nThis is a last check-in about {destination}. We will not keep chasing you. If you want to continue, reply to this email or open the portal:\n{portalUrl}\n\nThis is a follow-up from Study Abroad Consultancy. It is not an admission decision.",
+      "Hi {name},\n\nThis is a last check-in about {destination}. We will not keep chasing you. If you want to continue, reply to this email or open the portal:\n{portalUrl}\n\nThis is a follow-up from Study Abroad Consultant. It is not an admission decision.",
     whatsappBody:
-      "Hi {name}, last check-in from Study Abroad Consultancy about {destination}. Reply when you want to continue. Portal: {portalUrl}",
+      "Hi {name}, last check-in from Study Abroad Consultant about {destination}. Reply when you want to continue. Portal: {portalUrl}",
     whatsappTemplate: {
       name: "nurture_idle_20",
       language: "en",

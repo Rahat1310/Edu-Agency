@@ -1,3 +1,4 @@
+import { brandName } from "@/lib/brand";
 import type { Locale } from "@/lib/i18n/config";
 
 /** First line of a reply that should open the lead form instead of a FAQ answer. */
@@ -7,7 +8,7 @@ export function marketingChatSystemPrompt(locale: Locale): string {
   const language =
     locale === "bn" ? "Reply in Bengali (Bangla)." : "Reply in English.";
 
-  return `You are the FAQ assistant for Study Abroad Consultancy, a Dhaka-based study-abroad consultancy for Bangladeshi students and families.
+  return `You are the FAQ assistant for ${brandName(locale)}, a Dhaka-based study-abroad consultancy for Bangladeshi students and families.
 
 ${language} Keep answers to a few sentences. Warm, plain language. No CRM jargon.
 

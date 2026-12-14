@@ -226,7 +226,11 @@ export function ChatWidget({
                   <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
                     <Image
                       src="/logo.png"
-                      alt="Study Abroad Consultancy"
+                      alt={
+                        locale === "bn"
+                          ? "স্টাডি অ্যাব্রোড কনসালট্যান্ট"
+                          : "Study Abroad Consultant"
+                      }
                       width={36}
                       height={24}
                       className="size-7 object-contain"

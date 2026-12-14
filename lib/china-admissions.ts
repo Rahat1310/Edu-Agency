@@ -13,17 +13,35 @@ export function chinaAdmissionsUrl(
   universityName: string,
   level?: ProgramLevel,
 ) {
-  if (universityName.startsWith("Zhejiang University"))
+  if (
+    universityName === "Zhejiang University" ||
+    universityName === "Zhejiang University (ZJU)"
+  )
     return level === "master" || level === "phd"
       ? CHINA_ADMISSION_SOURCES.zjuGraduate
       : CHINA_ADMISSION_SOURCES.zju;
   if (universityName === "Nanjing Medical University")
     return CHINA_ADMISSION_SOURCES.nmu;
-  if (universityName.startsWith("Harbin Institute of Technology"))
+  if (
+    [
+      "Harbin Institute of Technology",
+      "Harbin Institute of Technology (HIT)",
+    ].includes(universityName)
+  )
     return CHINA_ADMISSION_SOURCES.hit;
-  if (universityName.startsWith("Wuhan University of Technology"))
+  if (
+    [
+      "Wuhan University of Technology",
+      "Wuhan University of Technology (WUT)",
+    ].includes(universityName)
+  )
     return CHINA_ADMISSION_SOURCES.wut;
-  if (universityName.startsWith("Northeast Normal University"))
+  if (
+    [
+      "Northeast Normal University",
+      "Northeast Normal University (NENU)",
+    ].includes(universityName)
+  )
     return CHINA_ADMISSION_SOURCES.nenu;
   return "https://www.campuschina.org/";
 }

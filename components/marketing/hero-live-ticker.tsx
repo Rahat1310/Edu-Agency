@@ -1,4 +1,5 @@
 "use client";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -94,7 +95,11 @@ export function HeroLiveTicker({ locale = "en" }: { locale?: Locale }) {
   }, [isPaused]);
 
   const current = MILESTONES[index];
-  if (!current) return null;
+  // These legacy milestones are placeholder data, never verified public stories.
+  // Retain the original component for future work without publishing the samples.
+  const legacyMilestonesVerified = false;
+  if (!SUCCESS_STORIES_ENABLED || !legacyMilestonesVerified || !current)
+    return null;
 
   return (
     <div

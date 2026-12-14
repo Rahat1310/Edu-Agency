@@ -49,7 +49,7 @@ export function intakeReminderEmail(input: IntakeReminderCopyInput): {
       "Open your portal for documents and next steps:",
       portalUrl,
       "",
-      "This is a deadline reminder from Study Abroad Consultancy. It is not an admission decision.",
+      "This is a deadline reminder from Study Abroad Consultant. It is not an admission decision.",
     ].join("\n"),
   };
 }
@@ -60,5 +60,5 @@ export function intakeReminderSms(input: IntakeReminderCopyInput): string {
   const date = formatDeadlineDate(input.applicationDeadline);
   const portalUrl = absoluteUrl("/portal");
 
-  return `Study Abroad Consultancy: ${destination} ${input.intakeLabel} deadline is ${date} (${when}). Portal: ${portalUrl}`;
+  return `Study Abroad Consultant: ${destination} ${input.intakeLabel} deadline is ${date} (${when}). Portal: ${portalUrl}`;
 }

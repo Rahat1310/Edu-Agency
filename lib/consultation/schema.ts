@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  PRIVACY_CONSENT_TEXT,
+  PRIVACY_CONSENT_VERSION,
+} from "@/lib/privacy-consent";
 
 export const countries = [
   "China",
@@ -29,7 +33,7 @@ export const tests = [
   "Other Proficiency",
   "Not Taken",
 ] as const;
-export const CONSENT_VERSION = "assessment-contact-v1";
+export const CONSENT_VERSION = PRIVACY_CONSENT_VERSION;
 export const supportingDocumentOptions = [
   "Research paper",
   "Recommendation letter",
@@ -39,8 +43,7 @@ export const supportingDocumentOptions = [
   "Police clearance",
   "Medical certificate",
 ] as const;
-export const CONSENT_TEXT =
-  "I agree that Study Abroad Consultant will store my submitted information and contact me about counselling, admissions and scholarship enquiries.";
+export const CONSENT_TEXT = PRIVACY_CONSENT_TEXT.en;
 export function normalizePhone(raw: string) {
   let value = raw.trim().replace(/[\s().-]/g, "");
   if (/^01[3-9]\d{8}$/.test(value)) value = "+880" + value.slice(1);

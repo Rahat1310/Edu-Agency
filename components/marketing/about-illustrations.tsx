@@ -390,7 +390,7 @@ export function TimelineJourneyIllustration({
         ? "অভিজ্ঞ পথচলা, নতুন পরিচয়"
         : "An experienced team. A new name.",
       body: isBn
-        ? "চীন উচ্চশিক্ষায় ১২+ বছরের অভিজ্ঞতাকে সঙ্গে নিয়ে আমাদের টিম Study Abroad Consultant নামে নতুন পরিচয় গ্রহণ করে। চীনের পাশাপাশি আরও কয়েকটি দেশে কাউন্সেলিং ও আবেদন সহায়তার পরিধি বাড়াই।"
+        ? "চীন উচ্চশিক্ষায় ১২+ বছরের অভিজ্ঞতাকে সঙ্গে নিয়ে আমাদের টিম স্টাডি অ্যাব্রোড কনসালট্যান্ট নামে নতুন পরিচয় গ্রহণ করে। চীনের পাশাপাশি আরও কয়েকটি দেশে কাউন্সেলিং ও আবেদন সহায়তার পরিধি বাড়াই।"
         : "With 12+ years of China-focused education experience, our team introduced the name Study Abroad Consultant and expanded our counselling and application support to more study destinations.",
     },
     {
@@ -420,7 +420,7 @@ export function TimelineJourneyIllustration({
         </h3>
         <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
           {isBn
-            ? "চীন নিয়ে কাজের অভিজ্ঞতা থেকে আজকের Study Abroad Consultant।"
+            ? "চীন নিয়ে কাজের অভিজ্ঞতা থেকে আজকের স্টাডি অ্যাব্রোড কনসালট্যান্ট।"
             : "From our team’s work with China to Study Abroad Consultant today."}
         </p>
       </div>

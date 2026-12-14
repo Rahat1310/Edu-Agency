@@ -1,7 +1,8 @@
-import { MessageCircle, ShieldCheck, Star } from "lucide-react";
+import { MessageCircle, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import * as motion from "framer-motion/client";
 
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import { LeadForm } from "@/components/lead-form";
 import { DestinationCard } from "@/components/marketing/destination-card";
 import { FeaturedSuccessStories } from "@/components/marketing/featured-success-stories";
@@ -154,19 +155,6 @@ export function HomePage({
               transition={{ duration: 0.8, delay: 0.5 }}
               className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs"
             >
-              <div className="flex items-center gap-1 text-amber-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="size-3.5 fill-amber-400 text-amber-400"
-                    aria-hidden="true"
-                  />
-                ))}
-                <span className="ml-1 font-semibold text-slate-900">
-                  {locale === "bn" ? "৪.৯/৫" : "4.9/5"}
-                </span>
-              </div>
-              <span className="text-slate-300">·</span>
               <span className="font-bold text-slate-800">
                 {locale === "bn"
                   ? "২৫০+ শিক্ষার্থী ও পরিবারের আস্থা"
@@ -243,51 +231,23 @@ export function HomePage({
       {/* Featured Partner Universities Section */}
       <FeaturedUniversities locale={locale} dict={dict} />
 
-      {/* Testimonials Section */}
-      <section className="border-t border-[var(--border)] bg-white py-16 sm:py-24">
-        <PageShell>
-          <SectionHeading
-            eyebrow={dict.home.testimonialsEyebrow}
-            title={dict.home.testimonialsTitle}
-          />
-          {stories.length > 0 ? (
+      {/* Show verified published stories only; never fall back to placeholders. */}
+      {SUCCESS_STORIES_ENABLED && stories.length > 0 ? (
+        <section className="border-t border-[var(--border)] bg-white py-16 sm:py-24">
+          <PageShell>
+            <SectionHeading
+              eyebrow={dict.home.testimonialsEyebrow}
+              title={dict.home.testimonialsTitle}
+            />
             <FeaturedSuccessStories
               stories={stories}
               initialOffset={storiesOffset}
               locale={locale}
               dict={dict}
             />
-          ) : (
-            <ul className="mt-12 grid gap-6 md:grid-cols-2">
-              {dict.home.testimonials.map((item) => (
-                <li
-                  key={item.role}
-                  className="glass-panel rounded-3xl p-8 transition-all hover:shadow-[0_16px_36px_rgba(11,30,54,0.08)]"
-                >
-                  <blockquote>
-                    <p className="text-base leading-8 font-medium text-[var(--brand-ink)]/90 italic">
-                      “{item.quote}”
-                    </p>
-                    <footer className="mt-6 flex items-center gap-3 border-t border-[var(--border)]/60 pt-4">
-                      <div className="font-display flex size-10 items-center justify-center rounded-full bg-[var(--brand-sky)] text-sm font-bold text-[var(--brand-navy)] shadow-xs">
-                        {item.name.charAt(0)}
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold text-[var(--brand-navy)]">
-                          {item.name}
-                        </p>
-                        <p className="text-xs text-[var(--muted-foreground)]">
-                          {item.role}
-                        </p>
-                      </div>
-                    </footer>
-                  </blockquote>
-                </li>
-              ))}
-            </ul>
-          )}
-        </PageShell>
-      </section>
+          </PageShell>
+        </section>
+      ) : null}
 
       {/* High-Impact Lead Capture CTA */}
       <section

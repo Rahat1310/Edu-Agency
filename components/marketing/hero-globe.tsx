@@ -717,7 +717,9 @@ export function HeroGlobe({ locale = "en" }: { locale?: Locale }) {
     let elapsed = 0;
     const render = (now: number) => {
       frameId = requestAnimationFrame(render);
-      const delta = Math.min((now - previousTime) / 1000, 0.05);
+      // The first RAF timestamp can precede effect setup during a busy frame.
+      // Keep route progress in range without changing the animation speed.
+      const delta = THREE.MathUtils.clamp((now - previousTime) / 1000, 0, 0.05);
       previousTime = now;
       if (!inView || document.hidden) return;
       const moving = !pausedRef.current && !reducedMotion;

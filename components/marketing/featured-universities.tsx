@@ -386,7 +386,7 @@ function UniversityCard({
 
         <Link
           href={localizedHref(
-            `/programs?country=${uni.programsHrefCountry}&university=${encodeURIComponent(uni.name.replace(/\s*\([^)]*\)$/, ""))}`,
+            `/programs?country=${uni.programsHrefCountry}&university=${encodeURIComponent(uni.programsUniversity ?? uni.name)}`,
             locale,
           )}
           className="focus-ring inline-flex items-center gap-1 text-xs font-bold text-orange-600 transition-colors group-hover:translate-x-0.5 hover:text-orange-700"

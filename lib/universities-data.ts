@@ -30,6 +30,8 @@ export type FeaturedUniversity = {
     bn: string;
   };
   programsHrefCountry: string;
+  // Exact published catalogue name when it differs from the display name.
+  programsUniversity?: string;
 };
 
 export const FEATURED_UNIVERSITIES: FeaturedUniversity[] = [
@@ -146,39 +148,6 @@ export const FEATURED_UNIVERSITIES: FeaturedUniversity[] = [
   // CHINA
   // =========================================================================
   {
-    id: "zju",
-    name: "Zhejiang University (ZJU)",
-    country: "china",
-    countryLabel: { en: "China", bn: "চীন" },
-    city: { en: "Hangzhou", bn: "হাংচৌ" },
-    rankingBadge: {
-      en: "Research university · Hangzhou",
-      bn: "গবেষণা বিশ্ববিদ্যালয় · হাংচৌ",
-    },
-    has100PercentScholarship: true,
-    scholarshipInfo: {
-      en: "Competitive scholarships; undergraduate CSC Type A is for Chinese-taught programs. English-taught awards have separate terms.",
-      bn: "প্রতিযোগিতামূলক স্কলারশিপ; স্নাতকের CSC Type A চীনা মাধ্যমের জন্য। ইংরেজি মাধ্যমের বৃত্তির শর্ত আলাদা।",
-    },
-    popularMajors: {
-      en: [
-        "Computer Science & AI",
-        "Mechanical Engineering",
-        "Global Business",
-      ],
-      bn: [
-        "কম্পিউটার সায়েন্স ও এআই",
-        "মেকানিক্যাল ইঞ্জিনিয়ারিং",
-        "গ্লোবাল বিজনেস",
-      ],
-    },
-    tuitionEst: {
-      en: "Program-specific fees; confirm your offer",
-      bn: "প্রোগ্রাম অনুযায়ী ফি; অফার মিলিয়ে নিন",
-    },
-    programsHrefCountry: "china",
-  },
-  {
     id: "nmu",
     name: "Nanjing Medical University",
     country: "china",
@@ -284,6 +253,7 @@ export const FEATURED_UNIVERSITIES: FeaturedUniversity[] = [
   {
     id: "snu",
     name: "Seoul National University",
+    programsUniversity: "Seoul National University (SNU)",
     country: "south-korea",
     countryLabel: { en: "South Korea", bn: "দক্ষিণ কোরিয়া" },
     city: { en: "Seoul", bn: "সিউল" },
@@ -317,6 +287,8 @@ export const FEATURED_UNIVERSITIES: FeaturedUniversity[] = [
   {
     id: "kaist",
     name: "KAIST",
+    programsUniversity:
+      "KAIST (Korea Advanced Institute of Science and Technology)",
     country: "south-korea",
     countryLabel: { en: "South Korea", bn: "দক্ষিণ কোরিয়া" },
     city: { en: "Daejeon", bn: "দেজন" },
@@ -368,6 +340,7 @@ export const FEATURED_UNIVERSITIES: FeaturedUniversity[] = [
   {
     id: "vit",
     name: "Vellore Institute of Technology (VIT)",
+    programsUniversity: "Vellore Institute of Technology (VIT - Vellore)",
     country: "india",
     countryLabel: { en: "India", bn: "ভারত" },
     city: { en: "Vellore / Chennai", bn: "ভেলোর / চেন্নাই" },

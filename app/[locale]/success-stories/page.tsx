@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/json-ld";
@@ -44,6 +46,7 @@ export default async function SuccessStoriesRoute({
 }: PageProps) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
+  if (!SUCCESS_STORIES_ENABLED) redirect(localizedHref("/", locale));
   const raw = await searchParams;
   const destination = parseStoryDestination(
     first(raw.destination) ?? first(raw.country),

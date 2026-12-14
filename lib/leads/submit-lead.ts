@@ -1,3 +1,4 @@
+import { PRIVACY_CONSENT_VERSION } from "@/lib/privacy-consent";
 import { leads } from "@/db/schema";
 import type { LeadSubmitResult } from "@/lib/leads/types";
 import { rateLimit } from "@/lib/rate-limit";
@@ -81,6 +82,8 @@ export async function submitLead(
       message: parsed.data.message,
       source: resolveLeadSource(parsed.data.source),
       status: "new",
+      consentAt: new Date(),
+      consentVersion: PRIVACY_CONSENT_VERSION,
     });
   } catch {
     return { ok: false, code: "server", message: SERVER_MESSAGE };

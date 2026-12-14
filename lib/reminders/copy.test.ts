@@ -26,7 +26,7 @@ test("email copy names the deadline and never invents an admission chance", () =
 test("SMS stays short and names the same deadline", () => {
   const sms = intakeReminderSms({ ...input, daysRemaining: 2 });
 
-  assert.match(sms, /Study Abroad Consultancy/);
+  assert.match(sms, /Study Abroad Consultant/);
   assert.match(sms, /South Korea/);
   assert.match(sms, /in 2 days/);
   assert.equal(/chance|likely|admit/i.test(sms), false);

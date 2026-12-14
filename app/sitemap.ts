@@ -1,3 +1,4 @@
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import type { MetadataRoute } from "next";
 
 import { DESTINATION_SLUGS } from "@/lib/destinations";
@@ -59,7 +60,9 @@ function entriesForPath(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticEntries = STATIC_PAGES.flatMap((page) =>
+  const staticEntries = STATIC_PAGES.filter(
+    (page) => SUCCESS_STORIES_ENABLED || page.path !== "/success-stories",
+  ).flatMap((page) =>
     entriesForPath(page.path, {
       changeFrequency: page.changeFrequency,
       priority: page.priority,

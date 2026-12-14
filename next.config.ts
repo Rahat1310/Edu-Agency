@@ -2,12 +2,34 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 import { getSecurityHeaders } from "./lib/security-headers";
+import { SUCCESS_STORIES_ENABLED } from "./lib/features";
 
 const nextConfig: NextConfig = {
   // Canonicalize external English URLs before middleware rewrites them to /en.
   // Doing both operations in middleware can re-enter the redirect on a rewrite.
   async redirects() {
-    return [{ source: "/en/:path*", destination: "/:path*", permanent: false }];
+    return [
+      ...(!SUCCESS_STORIES_ENABLED
+        ? [
+            {
+              source: "/success-stories/:path*",
+              destination: "/",
+              permanent: false,
+            },
+            {
+              source: "/en/success-stories/:path*",
+              destination: "/",
+              permanent: false,
+            },
+            {
+              source: "/bn/success-stories/:path*",
+              destination: "/bn",
+              permanent: false,
+            },
+          ]
+        : []),
+      { source: "/en/:path*", destination: "/:path*", permanent: false },
+    ];
   },
   async rewrites() {
     return {

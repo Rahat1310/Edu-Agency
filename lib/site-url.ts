@@ -10,7 +10,7 @@ export function getSiteUrl(): string {
 
   // Keep share images and canonical URLs on the public domain even when the
   // deployment provider supplies a temporary deployment hostname.
-  return "https://www.studyabroadconsultantbd.com";
+  return "https://studyabroadconsultantbd.com";
 }
 
 export function absoluteUrl(path: string): string {

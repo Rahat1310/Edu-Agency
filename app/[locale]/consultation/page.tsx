@@ -2,17 +2,24 @@ import { AssessmentForm } from "@/components/consultation/assessment-form";
 import { resolveLocale } from "@/lib/i18n/resolve-locale";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { chinaAssessmentIntake, getChinaOffer } from "@/lib/china-2027";
+import { brandName } from "@/lib/brand";
 type Props = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 export async function generateMetadata({ params }: Props) {
+  const locale = await resolveLocale(params);
   return pageMetadata({
-    title: "Free Student Profile Assessment | Study Abroad Consultant",
+    title:
+      locale === "bn"
+        ? "বিনামূল্যে শিক্ষার্থী প্রোফাইল মূল্যায়ন | স্টাডি অ্যাব্রোড কনসালট্যান্ট"
+        : "Free Student Profile Assessment | Study Abroad Consultant",
     description:
-      "Request a free study abroad profile assessment. Share your academic background and explore suitable university admission and scholarship opportunities with Study Abroad Consultant.",
+      locale === "bn"
+        ? "স্টাডি অ্যাব্রোড কনসালট্যান্টের সঙ্গে আপনার শিক্ষাগত যোগ্যতা মূল্যায়ন করুন এবং উপযুক্ত বিশ্ববিদ্যালয়ে ভর্তি ও স্কলারশিপের সুযোগ নিয়ে আলোচনা করুন।"
+        : "Request a free study abroad profile assessment. Share your academic background and explore suitable university admission and scholarship opportunities with Study Abroad Consultant.",
     path: "/consultation",
-    locale: await resolveLocale(params),
+    locale,
   });
 }
 export default async function Consultation({ params, searchParams }: Props) {
@@ -42,7 +49,7 @@ export default async function Consultation({ params, searchParams }: Props) {
           introduction={
             <header className="mb-10 max-w-3xl">
               <p className="mb-3 text-sm font-semibold tracking-wider text-[#92702c] uppercase">
-                Study Abroad Consultant
+                {brandName(locale)}
               </p>
               <h1 className="text-3xl font-bold tracking-tight text-[#102b4e] sm:text-4xl">
                 {locale === "bn"
@@ -50,7 +57,9 @@ export default async function Consultation({ params, searchParams }: Props) {
                   : "Free Student Profile Assessment"}
               </h1>
               <p className="mt-4 text-xl font-medium text-slate-800">
-                Check Your Admission &amp; Scholarship Opportunities
+                {locale === "bn"
+                  ? "ভর্তি ও স্কলারশিপের সুযোগ যাচাই করুন"
+                  : "Check Your Admission & Scholarship Opportunities"}
               </p>
               <p className="mt-4 leading-7 text-slate-600">
                 {locale === "bn"

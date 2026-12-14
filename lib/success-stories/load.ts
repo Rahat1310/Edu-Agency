@@ -1,3 +1,4 @@
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import { desc, eq } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 
@@ -47,6 +48,7 @@ export function listPublishedSuccessStories() {
 export async function loadPublishedSuccessStories(
   destination: ProgramCountry | "" = "",
 ): Promise<SuccessStoryView[]> {
+  if (!SUCCESS_STORIES_ENABLED) return [];
   try {
     const rows = await listPublishedSuccessStories();
     return filterStoriesByDestination(rows, destination).map((story) => ({

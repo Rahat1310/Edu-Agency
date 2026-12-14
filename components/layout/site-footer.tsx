@@ -1,3 +1,4 @@
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 import {
   ArrowUpRight,
   Clock,
@@ -18,8 +19,14 @@ import type { Dictionary } from "@/lib/i18n/types";
 import { getWhatsAppHref } from "@/lib/whatsapp";
 
 const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://www.facebook.com/Studyabroadconsultantbd01/" },
-  { label: "Instagram", href: "https://www.instagram.com/study_abroad_consultant_bd/" },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/studyabroadconsultant01",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/study_abroad_consultant_bd/",
+  },
 ] as const;
 
 const OFFICE_MAP_LINK = "https://maps.app.goo.gl/f98QPnkAhscY3WAYA";
@@ -44,23 +51,35 @@ export function SiteFooter({
       {/* 🏷️ Left Vertical Architectural "SAC" Watermark (Rotated -90°, Symmetrically Aligned & Enlarged) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1 sm:left-3 lg:left-6 top-1/2 z-0 -translate-y-1/2 select-none"
+        className="pointer-events-none absolute top-1/2 left-1 z-0 -translate-y-1/2 select-none sm:left-3 lg:left-6"
       >
         <svg
           viewBox="0 0 160 480"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="h-72 w-auto sm:h-96 lg:h-[28rem] select-none pointer-events-none opacity-40 transition-all"
+          className="pointer-events-none h-72 w-auto opacity-40 transition-all select-none sm:h-96 lg:h-[28rem]"
           role="img"
           aria-label="SAC left vertical watermark"
         >
           <defs>
-            <linearGradient id="sacVerticalGradLeft" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient
+              id="sacVerticalGradLeft"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
               <stop offset="0%" stopColor="#EA580C" stopOpacity="0.16" />
               <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.07" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.03" />
             </linearGradient>
-            <linearGradient id="sacVerticalStrokeLeft" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient
+              id="sacVerticalStrokeLeft"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
               <stop offset="0%" stopColor="#EA580C" stopOpacity="0.38" />
               <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.2" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.14" />
@@ -89,23 +108,35 @@ export function SiteFooter({
       {/* 🏷️ Right Vertical Architectural "SAC" Watermark (Rotated +90°, Symmetrically Aligned & Enlarged) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-1 sm:right-3 lg:right-6 top-1/2 z-0 -translate-y-1/2 select-none"
+        className="pointer-events-none absolute top-1/2 right-1 z-0 -translate-y-1/2 select-none sm:right-3 lg:right-6"
       >
         <svg
           viewBox="0 0 160 480"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="h-72 w-auto sm:h-96 lg:h-[28rem] select-none pointer-events-none opacity-40 transition-all"
+          className="pointer-events-none h-72 w-auto opacity-40 transition-all select-none sm:h-96 lg:h-[28rem]"
           role="img"
           aria-label="SAC right vertical watermark"
         >
           <defs>
-            <linearGradient id="sacVerticalGradRight" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient
+              id="sacVerticalGradRight"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
               <stop offset="0%" stopColor="#EA580C" stopOpacity="0.16" />
               <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.07" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.03" />
             </linearGradient>
-            <linearGradient id="sacVerticalStrokeRight" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient
+              id="sacVerticalStrokeRight"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
               <stop offset="0%" stopColor="#EA580C" stopOpacity="0.38" />
               <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.2" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.14" />
@@ -142,7 +173,7 @@ export function SiteFooter({
             >
               <Image
                 src="/logo.png"
-                alt="Study Abroad Consultant"
+                alt={dict.meta.siteName}
                 width={200}
                 height={130}
                 className="h-12 w-auto object-contain sm:h-14 md:h-15"
@@ -225,14 +256,16 @@ export function SiteFooter({
                   {dict.chrome.nav.eligibility}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href={localizedHref("/success-stories", locale)}
-                  className="text-slate-400 transition-colors hover:text-white"
-                >
-                  {dict.chrome.nav.stories}
-                </Link>
-              </li>
+              {SUCCESS_STORIES_ENABLED ? (
+                <li>
+                  <Link
+                    href={localizedHref("/success-stories", locale)}
+                    className="text-slate-400 transition-colors hover:text-white"
+                  >
+                    {dict.chrome.nav.stories}
+                  </Link>
+                </li>
+              ) : null}
               <li>
                 <Link
                   href={localizedHref("/about", locale)}
@@ -287,7 +320,7 @@ export function SiteFooter({
                     {dict.chrome.footerPhoneLabel}
                   </p>
                   <a
-                    href={`tel:${dict.chrome.footerPhoneValue.replace(/\s+/g, "")}`}
+                    href="tel:+8801354935958"
                     className="font-medium text-white transition-colors hover:text-orange-400"
                   >
                     {dict.chrome.footerPhoneValue}
@@ -307,7 +340,7 @@ export function SiteFooter({
                   </p>
                   <a
                     href={`mailto:${dict.chrome.footerEmailValue}`}
-                    className="break-all font-medium text-white transition-colors hover:text-orange-400"
+                    className="font-medium break-all text-white transition-colors hover:text-orange-400"
                     title={dict.chrome.footerEmailValue}
                   >
                     {dict.chrome.footerEmailValue}
@@ -337,7 +370,11 @@ export function SiteFooter({
                   style={{ border: 0 }}
                   allowFullScreen={false}
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Study Abroad Consultant Office Location Map"
+                  title={
+                    isBn
+                      ? "স্টাডি অ্যাব্রোড কনসালট্যান্ট অফিসের মানচিত্র"
+                      : "Study Abroad Consultant Office Location Map"
+                  }
                   className="h-full w-full opacity-90 transition-opacity duration-300 hover:opacity-100"
                 />
               </div>
@@ -351,7 +388,7 @@ export function SiteFooter({
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold text-white">
-                      Study Abroad Consultant
+                      {dict.meta.siteName}
                     </p>
                     <p className="truncate text-[0.68rem] text-slate-400">
                       Nikunja 2, Khilkhet, Dhaka
@@ -422,8 +459,7 @@ export function SiteFooter({
           >
             CC BY 4.0
           </a>
-          )
-          {" · "}
+          ){" · "}
           <a
             href="https://www.naturalearthdata.com/"
             target="_blank"

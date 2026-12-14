@@ -1,17 +1,16 @@
 "use client";
-import Link from "next/link";
+import { PrivacyConsentText } from "@/components/privacy-consent-text";
+import { brandName } from "@/lib/brand";
 import { useRef, useState, type ReactNode } from "react";
 import {
   assessmentSchema,
   countries,
   tests,
   supportingDocumentOptions,
-  CONSENT_TEXT,
   type Assessment,
   type Confirmation,
 } from "@/lib/consultation/schema";
 import { TurnstileField } from "@/components/turnstile-field";
-import { localizedHref } from "@/lib/i18n/paths";
 import type { Locale } from "@/lib/i18n/config";
 import { AssessmentConfirmation } from "./assessment-confirmation";
 
@@ -292,7 +291,7 @@ export function AssessmentForm({
       <>
         <header className="mb-8 max-w-3xl">
           <p className="mb-3 text-sm font-semibold tracking-wider text-[#92702c] uppercase">
-            Study Abroad Consultant
+            {brandName(locale)}
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-[#102b4e] sm:text-4xl">
             {locale === "bn"
@@ -799,7 +798,7 @@ export function AssessmentForm({
         )}
         {(step === 3 || review) && (
           <div className="mt-8 space-y-4">
-            <label className="flex items-start gap-3">
+            <label className="flex items-start gap-3 text-sm leading-7">
               <input
                 id="consent"
                 type="checkbox"
@@ -808,16 +807,7 @@ export function AssessmentForm({
                 onChange={(e) => update("consent", e.target.checked)}
                 aria-describedby="consent-error"
               />
-              <span>
-                {CONSENT_TEXT}{" "}
-                <Link
-                  href={localizedHref("/privacy", locale)}
-                  className="text-blue-800 underline"
-                  target="_blank"
-                >
-                  Privacy policy
-                </Link>
-              </span>
+              <PrivacyConsentText locale={locale} />
             </label>
             <p id="consent-error" className="text-sm text-red-700">
               {errors.consent}

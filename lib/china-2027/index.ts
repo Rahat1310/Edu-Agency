@@ -75,9 +75,7 @@ export function filterChinaOffers(filters: Partial<PublicProgramFilters>) {
         (offer.entryIntakes ?? [offer.intake]).includes(filters.intake)) &&
       (!filters.university ||
         offer.universityId === filters.university ||
-        offer.university
-          .toLowerCase()
-          .includes(filters.university.toLowerCase())) &&
+        offer.university === filters.university) &&
       (!filters.language || offer.language.includes(filters.language)) &&
       (!filters.scholarship || offer.scholarship.available) &&
       (!search ||

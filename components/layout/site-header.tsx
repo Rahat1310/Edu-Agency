@@ -1,4 +1,5 @@
 "use client";
+import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 
 import {
   ArrowRight,
@@ -35,7 +36,11 @@ function Brand({ label, locale }: { label: string; locale: Locale }) {
     >
       <Image
         src="/logo.png"
-        alt="Study Abroad Consultancy"
+        alt={
+          locale === "bn"
+            ? "স্টাডি অ্যাব্রোড কনসালট্যান্ট"
+            : "Study Abroad Consultant"
+        }
         width={220}
         height={143}
         className="h-11 w-auto object-contain transition-transform duration-200 sm:h-13 md:h-15 lg:h-16"
@@ -198,7 +203,7 @@ export function SiteHeader({
 
           {/* 💎 Desktop Navigation Menu with Interactive Mega-Flyouts */}
           <nav
-            className="hidden items-center gap-1 lg:flex xl:gap-1.5"
+            className="hidden items-center gap-1.5 xl:flex"
             aria-label={dict.chrome.navAria}
           >
             {/* 1. Home */}
@@ -513,24 +518,26 @@ export function SiteHeader({
                     </Link>
 
                     {/* Success Stories */}
-                    <Link
-                      href={localizedHref("/success-stories", locale)}
-                      className="focus-ring group/story flex items-start gap-3 rounded-xl border border-transparent p-2.5 transition-all hover:border-stone-200 hover:bg-stone-50"
-                    >
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-slate-600 transition-colors group-hover/story:bg-slate-700 group-hover/story:text-white">
-                        <Sparkles className="size-4.5" />
-                      </div>
-                      <div>
-                        <span className="text-sm font-semibold text-slate-900 transition-colors group-hover/story:text-slate-600">
-                          {dict.chrome.nav.stories}
-                        </span>
-                        <p className="text-[0.73rem] text-slate-500">
-                          {locale === "bn"
-                            ? "ভিসাপ্রাপ্ত বাংলাদেশি শিক্ষার্থীদের অভিজ্ঞতা ও রিভিউ"
-                            : "Real visa approvals, university journeys & student testimonials"}
-                        </p>
-                      </div>
-                    </Link>
+                    {SUCCESS_STORIES_ENABLED ? (
+                      <Link
+                        href={localizedHref("/success-stories", locale)}
+                        className="focus-ring group/story flex items-start gap-3 rounded-xl border border-transparent p-2.5 transition-all hover:border-stone-200 hover:bg-stone-50"
+                      >
+                        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-slate-600 transition-colors group-hover/story:bg-slate-700 group-hover/story:text-white">
+                          <Sparkles className="size-4.5" />
+                        </div>
+                        <div>
+                          <span className="text-sm font-semibold text-slate-900 transition-colors group-hover/story:text-slate-600">
+                            {dict.chrome.nav.stories}
+                          </span>
+                          <p className="text-[0.73rem] text-slate-500">
+                            {locale === "bn"
+                              ? "ভিসাপ্রাপ্ত বাংলাদেশি শিক্ষার্থীদের অভিজ্ঞতা ও রিভিউ"
+                              : "Real visa approvals, university journeys & student testimonials"}
+                          </p>
+                        </div>
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               )}
@@ -595,7 +602,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="focus-ring flex size-9.5 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-slate-800 shadow-2xs transition-all hover:bg-stone-50 hover:text-[var(--brand-blue)] active:scale-95 lg:hidden"
+              className="focus-ring flex size-9.5 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-slate-800 shadow-2xs transition-all hover:bg-stone-50 hover:text-[var(--brand-blue)] active:scale-95 xl:hidden"
               aria-label={dict.chrome.openMenu}
               aria-expanded={mobileMenuOpen}
             >
@@ -608,7 +615,7 @@ export function SiteHeader({
       {/* 📱 Redesigned Mobile Navigation Drawer (App-like Sheet with Backdrop) */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-50 xl:hidden"
           role="dialog"
           aria-modal="true"
         >
@@ -760,19 +767,23 @@ export function SiteHeader({
                     </span>
                   </Link>
 
-                  <Link
-                    href={localizedHref("/success-stories", locale)}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="focus-ring flex items-center justify-between rounded-xl border border-stone-200/60 bg-stone-50/70 p-2.5 font-semibold text-slate-800 transition-colors hover:bg-stone-50 hover:text-slate-600"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Sparkles className="size-4 text-slate-600" />
-                      <span className="text-xs">{dict.chrome.nav.stories}</span>
-                    </div>
-                    <span className="text-[0.65rem] text-slate-500">
-                      Reviews
-                    </span>
-                  </Link>
+                  {SUCCESS_STORIES_ENABLED ? (
+                    <Link
+                      href={localizedHref("/success-stories", locale)}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="focus-ring flex items-center justify-between rounded-xl border border-stone-200/60 bg-stone-50/70 p-2.5 font-semibold text-slate-800 transition-colors hover:bg-stone-50 hover:text-slate-600"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Sparkles className="size-4 text-slate-600" />
+                        <span className="text-xs">
+                          {dict.chrome.nav.stories}
+                        </span>
+                      </div>
+                      <span className="text-[0.65rem] text-slate-500">
+                        Reviews
+                      </span>
+                    </Link>
+                  ) : null}
                 </div>
               </div>
 

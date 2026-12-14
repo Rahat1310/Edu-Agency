@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { PrivacyConsentText } from "@/components/privacy-consent-text";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { saveStudentApplication } from "@/app/portal/application/actions";
@@ -525,9 +526,8 @@ export function StudentApplicationForm({
                   }
                 />
                 <span>
-                  I confirm that my details and documents are accurate, and
-                  consent to the admissions team reviewing my application and
-                  contacting me about my preferred university and alternatives.
+                  I confirm that my details and documents are accurate.{" "}
+                  <PrivacyConsentText locale="en" />
                 </span>
               </label>
               {errors.consent && (

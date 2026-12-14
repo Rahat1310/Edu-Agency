@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Study Abroad Consultancy",
+    name: "Study Abroad Consultant",
     short_name: "SAC",
     description:
       "Dhaka-based guidance for Bangladeshi students applying to China, India, Malaysia, and South Korea.",

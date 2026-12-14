@@ -49,7 +49,7 @@ export function HomeAboutSection({ locale }: HomeAboutSectionProps) {
             <div className="inline-flex w-fit items-center gap-2 text-[0.7rem] font-semibold tracking-[0.14em] text-[var(--brand-blue)] uppercase">
               <span>
                 {isBn
-                  ? "স্টাডি অ্যাব্রড কনসালটেন্সি সম্পর্কে"
+                  ? "স্টাডি অ্যাব্রোড কনসালট্যান্ট সম্পর্কে"
                   : "ABOUT STUDY ABROAD CONSULTANT"}
               </span>
             </div>
@@ -74,7 +74,7 @@ export function HomeAboutSection({ locale }: HomeAboutSectionProps) {
             <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-slate-600 sm:text-base sm:leading-relaxed">
               <p>
                 {isBn
-                  ? "স্টাডি অ্যাব্রড কনসালটেন্সিতে আমরা বাংলাদেশি শিক্ষার্থী ও তাদের পরিবারকে আন্তর্জাতিক উচ্চশিক্ষার বিষয়ে আত্মবিশ্বাসী সিদ্ধান্ত নিতে সাহায্য করি।"
+                  ? "স্টাডি অ্যাব্রোড কনসালট্যান্টে আমরা বাংলাদেশি শিক্ষার্থী ও তাদের পরিবারকে আন্তর্জাতিক উচ্চশিক্ষার বিষয়ে আত্মবিশ্বাসী সিদ্ধান্ত নিতে সাহায্য করি।"
                   : "At Study Abroad Consultant, we help Bangladeshi students and their families make confident decisions about international education."}
               </p>
               <p>

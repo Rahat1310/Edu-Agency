@@ -206,11 +206,11 @@ function DeskBrand() {
     <Link
       href="/admin/leads"
       className="desk-focus group flex items-center rounded-[var(--desk-radius)]"
-      aria-label="Study Abroad Consultancy"
+      aria-label="Study Abroad Consultant"
     >
       <Image
         src="/logo.png"
-        alt="Study Abroad Consultancy"
+        alt="Study Abroad Consultant"
         width={140}
         height={91}
         className="h-9.5 w-auto object-contain transition-transform duration-150 group-hover:scale-105"

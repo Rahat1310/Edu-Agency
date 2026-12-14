@@ -8,6 +8,8 @@ const PUBLIC_EXACT_ROUTES = new Set([
   "/",
   "/en",
   "/bn",
+  "/sitemap.xml",
+  "/robots.txt",
   "/data/globe-destinations.geojson",
 ]);
 

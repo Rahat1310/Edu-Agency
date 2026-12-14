@@ -48,7 +48,7 @@ const bodyFontBn = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "Study Abroad Consultancy — four study routes from Bangladesh",
+  title: "Study Abroad Consultant — four study routes from Bangladesh",
   description:
     "Dhaka-based guidance for Bangladeshi students applying to China, India, Malaysia, and South Korea.",
   icons: {

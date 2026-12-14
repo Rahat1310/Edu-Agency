@@ -74,7 +74,7 @@ async function callOpenAiCompatible(
     if (referer) {
       headers["HTTP-Referer"] = referer;
     }
-    headers["X-Title"] = "Study Abroad Consultancy";
+    headers["X-Title"] = "Study Abroad Consultant";
   }
 
   const body: Record<string, unknown> = {
