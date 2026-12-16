@@ -1,0 +1,118 @@
+/* The shared destination styles supply the same layout as the China guide. */
+.page .rankRange {
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  white-space: nowrap;
+  min-height: 5.5rem;
+  justify-content: center;
+}
+.pathwayOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.2rem;
+  margin-top: 1.75rem;
+}
+.pathwayOptions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.6rem;
+  color: #b13c1a;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.pathwayOptions a:hover {
+  text-decoration: underline;
+}
+.visaSection {
+  background: #f2f7f8;
+}
+.journey {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.2rem;
+}
+.journey li {
+  min-width: 0;
+  padding: 1.65rem;
+  background: #fff;
+  border: 1px solid #dce5e9;
+  border-radius: 0.8rem;
+}
+.stepNumber {
+  display: block;
+  font-size: 2.3rem;
+  font-family: var(--font-display-en), var(--font-display-bn), sans-serif;
+  font-weight: 600;
+  color: #c84a23;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.page .journey h3 {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.page .journey p {
+  margin-top: 0.75rem;
+  color: #506574;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+.visaLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
+}
+.visaLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b13c1a;
+  text-decoration: underline;
+}
+.otherDestinations {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  border-top: 1px solid #dce5e9;
+  padding: 1.5rem 0 2rem;
+  font-size: 0.875rem;
+  color: #506574;
+}
+.otherDestinations > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+.otherDestinations a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.6rem;
+  color: #112c3e;
+  font-weight: 600;
+}
+.otherDestinations a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1100px) {
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .journey {
+    grid-template-columns: 1fr;
+  }
+  .journey li {
+    padding: 1.4rem;
+  }
+}

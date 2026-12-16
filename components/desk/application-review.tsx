@@ -64,11 +64,11 @@ export function ApplicationReview({
         id="processing"
         className="scroll-mt-20 rounded-2xl border border-[var(--desk-line)] bg-[var(--desk-surface)] p-5"
       >
-        <h2 className="text-xl font-semibold">Lead pipeline status</h2>
+        <h2 className="text-xl font-semibold">Application processing status</h2>
         <p className="mt-2 text-sm leading-7 text-[var(--desk-ink-muted)]">
-          This status is shared with the lead list and pipeline board. Select
-          Applied only after recording the university submission in the lead’s
-          activity.
+          Track documents, university submission, offers and visa progress here.
+          This is separate from the contact status in Leads. Select Applied only
+          after recording the university submission in the student’s activity.
         </p>
         <form
           onSubmit={(event) => {
@@ -82,7 +82,7 @@ export function ApplicationReview({
                 });
                 setMessage(
                   result.ok
-                    ? "Lead status updated in the pipeline."
+                    ? "Application processing status updated."
                     : result.message,
                 );
                 if (result.ok) router.refresh();
@@ -96,7 +96,7 @@ export function ApplicationReview({
           className="mt-4 flex flex-wrap items-end gap-3"
         >
           <label className="min-w-48 flex-1 text-sm">
-            Lead status
+            Processing status
             <select
               value={stage}
               onChange={(e) => setStage(e.target.value as LeadStatus)}
@@ -113,7 +113,7 @@ export function ApplicationReview({
             disabled={pending || stage === application.stage}
             className={button}
           >
-            Update lead status
+            Update processing status
           </button>
         </form>
       </section>

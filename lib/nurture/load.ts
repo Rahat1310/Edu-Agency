@@ -9,6 +9,7 @@ import {
   messages,
   nurtureSends,
   type LeadStatus,
+  type LeadContactStatus,
 } from "@/db/schema";
 import type { NurtureCandidate } from "@/lib/nurture/match";
 import {
@@ -34,13 +35,14 @@ export async function loadNurtureCandidates(
       phone: leads.phone,
       whatsapp: leads.whatsapp,
       destinationInterest: leads.destinationInterest,
-      status: leads.status,
+      status: leads.contactStatus,
       createdAt: leads.createdAt,
     })
     .from(leads)
     .where(
       and(
         inArray(leads.status, [...NURTURE_ELIGIBLE_STATUSES]),
+        inArray(leads.contactStatus, [...NURTURE_ELIGIBLE_STATUSES]),
         lte(leads.createdAt, cutoff),
       ),
     )
@@ -132,7 +134,7 @@ export async function loadNurtureCandidates(
 export async function loadLiveNurtureState(
   leadIds: readonly string[],
 ): Promise<{
-  statusByLead: Map<string, LeadStatus>;
+  statusByLead: Map<string, LeadStatus | LeadContactStatus>;
   inboundLeadIds: Set<string>;
   sentKeys: Set<string>;
 }> {
@@ -148,7 +150,11 @@ export async function loadLiveNurtureState(
 
   const [statusRows, inboundRows, sentRows] = await Promise.all([
     db
-      .select({ id: leads.id, status: leads.status })
+      .select({
+        id: leads.id,
+        status: leads.status,
+        contactStatus: leads.contactStatus,
+      })
       .from(leads)
       .where(inArray(leads.id, ids)),
     db
@@ -167,7 +173,14 @@ export async function loadLiveNurtureState(
   ]);
 
   return {
-    statusByLead: new Map(statusRows.map((row) => [row.id, row.status])),
+    statusByLead: new Map(
+      statusRows.map((row) => [
+        row.id,
+        row.status === "new" || row.status === "contacted"
+          ? row.contactStatus
+          : row.status,
+      ]),
+    ),
     inboundLeadIds: new Set(
       inboundRows.flatMap((row) => (row.leadId ? [row.leadId] : [])),
     ),

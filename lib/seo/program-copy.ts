@@ -2,6 +2,8 @@ import type { ProgramCountry, ProgramLevel } from "@/db/schema";
 import type { Locale } from "@/lib/i18n/config";
 import type { PublicProgramDetail } from "@/lib/programs-public";
 import { getChinaOffer } from "@/lib/china-2027";
+import { studentOfferText } from "@/lib/programs-offer-copy";
+import { getMalaysiaProgramme } from "@/lib/malaysia";
 
 const countryCode: Record<ProgramCountry, string> = {
   china: "CN",
@@ -60,16 +62,34 @@ export function programSeoCopy(
   program: PublicProgramDetail,
   locale: Locale,
 ): ProgramSeoCopy {
-  const offer = getChinaOffer(program.id);
-  if (offer) {
+  const malaysia = getMalaysiaProgramme(program.id);
+  if (malaysia) {
     const description =
       locale === "bn"
-        ? `${offer.university} · ${offer.intake} · ${offer.title}। বিষয়, ফি, স্কলারশিপ ও যোগ্যতার শর্ত দেখুন।`
-        : `${offer.title} at ${offer.university}, ${offer.intake}. ${offer.tuition.display}. Explore majors, scholarship coverage, entry requirements and deadlines.`;
+        ? `${program.universityName}-এ ${malaysia.title}। ফি, মেয়াদ ও ভর্তির শর্ত দেখুন। বর্তমান ফি ও ইনটেক জানতে আমাদের টিমের সঙ্গে যোগাযোগ করুন।`
+        : `${malaysia.title} at ${program.universityName}. Explore course fees and entry requirements. Contact our team for current fees and intake dates.`;
     return {
-      title: `${offer.university} | ${offer.title} | ${offer.intake}`,
+      title: `${malaysia.title} | ${program.universityName}`,
       description,
-      ogTitle: `${offer.university} · ${offer.intake}`,
+      ogTitle: malaysia.title,
+      ogDescription: description,
+      courseName: malaysia.title,
+      courseDescription: description,
+      countryCode: "MY",
+      educationalLevel: malaysia.level,
+    };
+  }
+  const offer = getChinaOffer(program.id);
+  if (offer) {
+    const intake = studentOfferText(offer.intake);
+    const description =
+      locale === "bn"
+        ? `${offer.university} · ${intake} · ${offer.title}। বিষয়, ফি, স্কলারশিপ ও যোগ্যতার শর্ত দেখুন।`
+        : `${offer.title} at ${offer.university}, ${intake}. ${studentOfferText(offer.tuition.display)}. Explore majors, scholarship coverage, entry requirements and deadlines.`;
+    return {
+      title: `${offer.university} | ${offer.title} | ${intake}`,
+      description,
+      ogTitle: `${offer.university} · ${intake}`,
       ogDescription: description,
       courseName: offer.title,
       courseDescription: description,
@@ -234,7 +254,7 @@ export function programCourseJsonLd(
           "@type": "Thing",
           name: program.field,
         },
-        ...(!getChinaOffer(program.id)
+        ...(!getChinaOffer(program.id) && !getMalaysiaProgramme(program.id)
           ? {
               offers: {
                 "@type": "Offer",
@@ -246,7 +266,11 @@ export function programCourseJsonLd(
           : {}),
         hasCourseInstance: {
           "@type": "CourseInstance",
-          courseMode: "Onsite",
+          ...(getMalaysiaProgramme(program.id)
+            ? getMalaysiaProgramme(program.id)!.mode
+              ? { courseMode: getMalaysiaProgramme(program.id)!.mode }
+              : {}
+            : { courseMode: "Onsite" }),
           location: {
             "@type": "Place",
             name: program.universityName,

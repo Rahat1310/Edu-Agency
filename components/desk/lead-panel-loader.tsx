@@ -7,13 +7,9 @@ import { getLeadPanel } from "@/lib/leads/list";
 
 type LeadPanelLoaderProps = {
   leadId: string;
-  actorLabel: string;
 };
 
-export async function LeadPanelLoader({
-  leadId,
-  actorLabel,
-}: LeadPanelLoaderProps) {
+export async function LeadPanelLoader({ leadId }: LeadPanelLoaderProps) {
   try {
     const [panel, counselors] = await Promise.all([
       getLeadPanel(leadId),
@@ -21,14 +17,7 @@ export async function LeadPanelLoader({
     ]);
 
     if (!panel) {
-      return (
-        <LeadDetailPanel
-          lead={null}
-          activity={[]}
-          actorLabel={actorLabel}
-          missing
-        />
-      );
+      return <LeadDetailPanel lead={null} activity={[]} missing />;
     }
 
     return (
@@ -42,18 +31,10 @@ export async function LeadPanelLoader({
         hasLinkedApplication={panel.hasLinkedApplication}
         visaLoadError={panel.visaLoadError}
         counselors={counselors}
-        actorLabel={actorLabel}
       />
     );
   } catch {
-    return (
-      <LeadDetailPanel
-        lead={null}
-        activity={[]}
-        actorLabel={actorLabel}
-        loadError
-      />
-    );
+    return <LeadDetailPanel lead={null} activity={[]} loadError />;
   }
 }
 

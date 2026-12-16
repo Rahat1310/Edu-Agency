@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { localizedHref } from "@/lib/i18n/paths";
 import { resolveLocale } from "@/lib/i18n/resolve-locale";
-import { loadUpcomingCountdownsBySlug } from "@/lib/intakes/load";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 import { absoluteUrl, getSiteUrl } from "@/lib/site-url";
 import {
@@ -42,10 +41,7 @@ export async function generateMetadata({
 export default async function Home({ params }: PageProps) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
-  const [countdowns, stories] = await Promise.all([
-    loadUpcomingCountdownsBySlug(),
-    loadPublishedSuccessStories(),
-  ]);
+  const stories = await loadPublishedSuccessStories();
   const storiesOffset = dailyRotationOffset(new Date(), stories.length);
   const featured = rotateStories(
     stories,
@@ -68,7 +64,6 @@ export default async function Home({ params }: PageProps) {
       <HomePage
         locale={locale}
         dict={dict}
-        countdowns={countdowns}
         stories={stories}
         storiesOffset={storiesOffset}
       />

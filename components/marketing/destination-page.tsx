@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChinaDestinationPage } from "@/components/marketing/china-destination-page";
+import { MalaysiaDestinationPage } from "@/components/marketing/malaysia-destination-page";
 
 import { DestinationCard } from "@/components/marketing/destination-card";
 import { DestinationIntakeBlock } from "@/components/marketing/destination-intake-block";
@@ -29,6 +30,8 @@ export function DestinationPage({
   countdown,
 }: DestinationPageProps) {
   if (slug === "china") return <ChinaDestinationPage locale={locale} />;
+  if (slug === "malaysia")
+    return <MalaysiaDestinationPage locale={locale} dict={dict} />;
   const destination = DESTINATIONS[slug];
   const copy = dict.destinations[slug];
   const programsHref = localizedHref(`/programs?country=${slug}`, locale);

@@ -1,6 +1,8 @@
 import React from "react";
 import type { DestinationSlug } from "@/lib/destinations";
 
+export type CountryFlagSlug = DestinationSlug | "japan" | "germany";
+
 interface WatermarkProps {
   slug: DestinationSlug;
   className?: string;
@@ -13,10 +15,35 @@ export function CountryFlagBadge({
   slug,
   className = "w-5 h-3.5",
 }: {
-  slug: DestinationSlug;
+  slug: CountryFlagSlug;
   className?: string;
 }) {
   switch (slug) {
+    case "japan":
+      return (
+        <svg
+          viewBox="0 0 30 20"
+          className={`shrink-0 overflow-hidden rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.18)] ring-1 ring-black/10 ${className}`}
+          aria-hidden="true"
+        >
+          <rect width="30" height="20" fill="#FFFFFF" />
+          <circle cx="15" cy="10" r="6" fill="#BC002D" />
+        </svg>
+      );
+
+    case "germany":
+      return (
+        <svg
+          viewBox="0 0 30 20"
+          className={`shrink-0 overflow-hidden rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.18)] ring-1 ring-black/10 ${className}`}
+          aria-hidden="true"
+        >
+          <rect width="30" height="20" fill="#FFCE00" />
+          <rect width="30" height="13.33" fill="#DD0000" />
+          <rect width="30" height="6.67" fill="#000000" />
+        </svg>
+      );
+
     case "china":
       return (
         <svg

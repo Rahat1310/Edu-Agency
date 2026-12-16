@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import * as motion from "framer-motion/client";
 import { PageShell } from "@/components/layout/page-shell";
+import { CountryFlagBadge } from "@/components/marketing/destination-watermarks";
 import {
   CounsellingProcessIllustration,
   EducationJourneyIllustration,
@@ -29,7 +30,6 @@ import { getWhatsAppHref } from "@/lib/whatsapp";
 const STUDY_DESTINATIONS = [
   {
     id: "china",
-    flag: "🇨🇳",
     nameEn: "China",
     nameBn: "চীন",
     badgeEn: "China-focused guidance",
@@ -44,7 +44,6 @@ const STUDY_DESTINATIONS = [
   },
   {
     id: "india",
-    flag: "🇮🇳",
     nameEn: "India",
     nameBn: "ভারত",
     badgeEn: "Admission & Scholarships",
@@ -59,7 +58,6 @@ const STUDY_DESTINATIONS = [
   },
   {
     id: "malaysia",
-    flag: "🇲🇾",
     nameEn: "Malaysia",
     nameBn: "মালয়েশিয়া",
     badgeEn: "EMGS & Dual Degrees",
@@ -74,7 +72,6 @@ const STUDY_DESTINATIONS = [
   },
   {
     id: "south-korea",
-    flag: "🇰🇷",
     nameEn: "South Korea",
     nameBn: "দক্ষিণ কোরিয়া",
     badgeEn: "D-2 / D-4 Visa Pathways",
@@ -89,7 +86,6 @@ const STUDY_DESTINATIONS = [
   },
   {
     id: "japan",
-    flag: "🇯🇵",
     nameEn: "Japan",
     nameBn: "জাপান",
     badgeEn: "COE & Academic Pathways",
@@ -102,7 +98,7 @@ const STUDY_DESTINATIONS = [
     descBn:
       "জাপানের বিশিষ্ট শিক্ষা প্রতিষ্ঠানগুলোতে উপযুক্ত কোর্স নির্বাচন, ভর্তি আবেদনের যোগ্যতা, COE সংক্রান্ত প্রস্তুতি এবং প্রয়োজনীয় দিকনির্দেশনা।",
   },
-];
+] as const;
 interface AboutPageProps {
   locale?: Locale;
   dict?: Dictionary;
@@ -564,7 +560,10 @@ export function AboutPage({
                           role="img"
                           aria-label={name}
                         >
-                          {dest.flag}
+                          <CountryFlagBadge
+                            slug={dest.id}
+                            className="h-5 w-7.5"
+                          />
                         </span>
                         <span className="font-heading text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-orange-950">
                           {name}

@@ -1,9 +1,6 @@
-import {
-  KeyboardCode,
-  type KeyboardCoordinateGetter,
-} from "@dnd-kit/core";
+import { KeyboardCode, type KeyboardCoordinateGetter } from "@dnd-kit/core";
 
-import { leadStatusOptions } from "@/lib/leads/labels";
+import { leadContactStatusOptions } from "@/lib/leads/labels";
 
 /**
  * Move a picked-up card one pipeline column per Left/Right arrow.
@@ -26,7 +23,7 @@ export const pipelineKeyboardCoordinates: KeyboardCoordinateGetter = (
 
   event.preventDefault();
 
-  const columns = leadStatusOptions.flatMap((status) => {
+  const columns = leadContactStatusOptions.flatMap((status) => {
     const rect = droppableRects.get(status);
     return rect ? [{ status, rect }] : [];
   });

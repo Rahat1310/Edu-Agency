@@ -949,3 +949,7 @@
 .auth-clerk-host .cl-formButtonPrimary:hover {
   background-color: #a73612;
 }
+
+#nl-badge-frame {
+  display: none !important;
+}

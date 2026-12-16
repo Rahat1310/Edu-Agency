@@ -92,7 +92,7 @@ test(
     // No R2 objects, notifications or existing student records are touched.
     const result = await client.transaction([
       client`INSERT INTO users (id, clerk_id, email, full_name) VALUES (${userId}::uuid, ${`application-test-${userId}`}, 'fixture@example.invalid', 'Integration fixture') RETURNING id`,
-      client`INSERT INTO leads (id, name, phone, destination_interest, source) VALUES (${leadId}::uuid, 'Original enquiry name', '+8801700000000', 'china', 'integration-test') RETURNING id`,
+      client`INSERT INTO leads (id, name, phone, destination_interest, source, contact_status) VALUES (${leadId}::uuid, 'Original enquiry name', '+8801700000000', 'china', 'integration-test', 'contacted') RETURNING id`,
       client`INSERT INTO applications (id, lead_id, user_id) VALUES (${applicationId}::uuid, ${leadId}::uuid, ${userId}::uuid) RETURNING id`,
       save(0, "draft"),
       save(1, "draft", { userId: randomUUID() }),
@@ -113,7 +113,7 @@ test(
       }),
       client`SELECT count(*)::int AS total, count(*) FILTER (WHERE is_visible_to_student AND content LIKE '%PRIVATE_CONTACT_RECORD%')::int AS leaked FROM lead_activity WHERE lead_id=${leadId}::uuid`,
       client`SELECT count(*)::int AS total, (array_agg(data->>'fullName' ORDER BY revision))[1] AS original_name, jsonb_array_length((array_agg(document_ids ORDER BY revision))[1]) AS original_document_count, jsonb_array_length((array_agg(document_ids ORDER BY revision))[2]) AS resubmitted_document_count FROM application_submissions WHERE application_id=${applicationId}::uuid`,
-      client`SELECT name, source, status FROM leads WHERE id=${leadId}::uuid`,
+      client`SELECT name, source, status, contact_status FROM leads WHERE id=${leadId}::uuid`,
       client`UPDATE leads SET status='applied' WHERE id=${leadId}::uuid RETURNING id`,
       review(4, ["medical"]),
       save(5, "draft", { data: { ...data, country: "india" } }),
@@ -156,6 +156,11 @@ test(
       "first submission is immutable",
     );
     assert.equal(result[16]?.[0]?.name, "Corrected fixture name");
+    assert.equal(
+      result[16]?.[0]?.contact_status,
+      "contacted",
+      "submission and resubmission preserve the staff-selected lead status",
+    );
     assert.equal(
       result[16]?.[0]?.source,
       "integration-test",

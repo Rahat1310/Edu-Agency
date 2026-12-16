@@ -36,6 +36,8 @@ export const emptyStageCounts: Record<LeadStatus, number> = {
   offer: 0,
   visa: 0,
   departed: 0,
+  not_connected: 0,
+  not_interested: 0,
 };
 
 export function stageCountsFromRows(

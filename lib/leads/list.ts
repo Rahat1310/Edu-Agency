@@ -32,12 +32,13 @@ const listColumns = {
   phone: leads.phone,
   whatsapp: leads.whatsapp,
   destinationInterest: leads.destinationInterest,
-  status: leads.status,
+  status: leads.contactStatus,
   createdAt: leads.createdAt,
 } as const;
 
 const detailColumns = {
   ...listColumns,
+  processingStage: leads.status,
   email: leads.email,
   message: leads.message,
   source: leads.source,
@@ -77,7 +78,7 @@ function listWhere(query: LeadListQuery) {
   }
 
   if (query.status) {
-    filters.push(eq(leads.status, query.status));
+    filters.push(eq(leads.contactStatus, query.status));
   }
   if (query.source === "student-application") {
     filters.push(
@@ -95,7 +96,7 @@ export async function listLeads(query: LeadListQuery): Promise<LeadListResult> {
   const offset = (query.page - 1) * LEADS_PAGE_SIZE;
   const orderBy =
     query.sort === "status"
-      ? [asc(leads.status), desc(leads.createdAt)]
+      ? [asc(leads.contactStatus), desc(leads.createdAt)]
       : [desc(leads.createdAt)];
 
   const [rows, countRows] = await Promise.all([

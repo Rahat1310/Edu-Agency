@@ -1,6 +1,10 @@
 import { z } from "zod";
 
-import { leadDestinationInterests, leadStatuses } from "@/db/schema";
+import {
+  leadContactStatuses,
+  leadDestinationInterests,
+  leadStatuses,
+} from "@/db/schema";
 
 export const leadDestinationInterestValues = leadDestinationInterests;
 
@@ -101,7 +105,7 @@ export function isHoneypotFilled(input: unknown): boolean {
 }
 
 const destinationFilterValues = ["", ...leadDestinationInterests] as const;
-const statusFilterValues = ["", ...leadStatuses] as const;
+const statusFilterValues = ["", ...leadContactStatuses] as const;
 
 export const leadListSortValues = ["created", "status"] as const;
 
@@ -133,6 +137,13 @@ export const moveLeadStageSchema = z.object({
 });
 
 export type MoveLeadStageInput = z.infer<typeof moveLeadStageSchema>;
+
+export const moveLeadContactStatusSchema = z.object({
+  leadId: z.string().uuid(),
+  fromStatus: z.enum(leadContactStatuses),
+  toStatus: z.enum(leadContactStatuses),
+  forceFail: z.boolean().optional(),
+});
 
 export const addLeadNoteSchema = z.object({
   leadId: z.string().uuid(),

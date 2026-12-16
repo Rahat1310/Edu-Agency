@@ -117,6 +117,36 @@ test("dates use Dhaka time and intakes use month names", () => {
   ]);
 });
 
+test("new degree levels appear in staff emails with the relevant academic history", () => {
+  for (const degree of ["MBBS", "Diploma"] as const) {
+    const email = buildStaffAssessmentEmail({
+      ...details,
+      assessment: {
+        ...assessment,
+        degree,
+        hscStatus: degree === "Diploma" ? "Not Applicable" : "Completed",
+        hscGrade: degree === "Diploma" ? "" : "4",
+        hscYear: degree === "Diploma" ? "" : "2019",
+        bachelorGrade: "",
+        bachelorYear: "",
+        recommendations: "",
+        publications: "",
+        publicationCount: "",
+      },
+      reference: "SAC-TEST",
+      submittedAt: details.consentAt,
+      privateUrl: "https://studyabroadconsultantbd.com/admin/leads/test",
+    });
+    assert.ok(email.text.includes(`Intended degree: ${degree}`));
+    assert.ok(!email.text.includes("Bachelor’s CGPA / grade"));
+    assert.ok(!email.text.includes("Recommendation letters"));
+    if (degree === "Diploma") {
+      assert.ok(email.text.includes("HSC / equivalent status: Not Applicable"));
+      assert.ok(!email.text.includes("Expected HSC passing year"));
+    }
+  }
+});
+
 test("staff email escapes submitted content and includes the private production link", () => {
   const privateUrl =
     "https://studyabroadconsultantbd.com/admin/leads/4716fa50-814c-48f5-b721-d6d499e80b2e";
@@ -146,4 +176,59 @@ test("staff email escapes submitted content and includes the private production 
   assert.ok(email.html.includes("Scholarships &amp; admissions"));
   assert.ok(email.html.includes("First line<br>Second line"));
   assert.ok(email.html.includes(`<a href="${privateUrl}"`));
+});
+
+test("O/A Level assessments and staff emails preserve subject grades and the exam board", () => {
+  const oa = {
+    ...assessment,
+    academicSystem: "O / A Levels" as const,
+    examBoard: "Cambridge International",
+    sscGrade: "Mathematics: A*\nEnglish: B",
+    hscGrade: "Biology: A\nChemistry: B",
+  };
+  const rows = buildAssessmentSections({ assessment: oa }).flatMap(
+    (s) => s.rows,
+  );
+  assert.equal(
+    rows.find((r) => r.label === "O Level subjects and grades")?.value,
+    oa.sscGrade,
+  );
+  assert.equal(
+    rows.find((r) => r.label === "A Level subjects and grades")?.value,
+    oa.hscGrade,
+  );
+  assert.equal(rows.find((r) => r.label === "Exam board")?.value, oa.examBoard);
+  assert.ok(!rows.some((r) => /SSC|HSC/.test(r.label)));
+  const email = buildStaffAssessmentEmail({
+    assessment: oa,
+    reference: "SAC-TEST",
+    privateUrl: "https://example.com/admin/leads/test",
+  });
+  assert.ok(
+    email.text.includes(
+      "A Level subjects and grades: Biology: A\nChemistry: B",
+    ),
+  );
+  assert.ok(email.html.includes("Biology: A<br>Chemistry: B"));
+  assert.ok(email.text.includes("Exam board: Cambridge International"));
+});
+
+test("pending and not-applicable A Levels omit hidden stale results", () => {
+  for (const hscStatus of [
+    "Result Pending / Appearing",
+    "Not Applicable",
+  ] as const) {
+    const rows = buildAssessmentSections({
+      assessment: {
+        ...assessment,
+        academicSystem: "O / A Levels",
+        hscStatus,
+      },
+    }).flatMap((s) => s.rows);
+    assert.ok(!rows.some((r) => r.label === "A Level subjects and grades"));
+    assert.equal(
+      rows.find((r) => r.label === "Expected A Level passing year")?.value,
+      hscStatus === "Not Applicable" ? undefined : assessment.hscYear,
+    );
+  }
 });

@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { LeadDeleteButton } from "@/components/admin/lead-delete-button";
 import { AssessmentSections } from "@/components/consultation/assessment-sections";
+import { LeadActivityEntry } from "@/components/desk/lead-activity-entry";
+import { LeadNoteForm } from "@/components/desk/lead-note-form";
 import { notFound } from "next/navigation";
-import { eq, desc } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { leads, counselorProfiles, leadActivity } from "@/db/schema";
+import { leads, counselorProfiles } from "@/db/schema";
 import { requireDashboardAccess } from "@/lib/auth-helpers";
+import { listLeadActivity } from "@/lib/leads/activity";
 import { statuses } from "@/lib/consultation/schema";
 import {
   buildAssessmentSections,
@@ -26,11 +29,7 @@ export default async function LeadDetails({
   if (!lead) notFound();
   const [counselors, notes] = await Promise.all([
     db.select().from(counselorProfiles),
-    db
-      .select()
-      .from(leadActivity)
-      .where(eq(leadActivity.leadId, id))
-      .orderBy(desc(leadActivity.createdAt)),
+    listLeadActivity(id),
   ]);
   const input =
     "mt-1 block w-full rounded border border-slate-300 bg-white p-3 text-slate-900";
@@ -145,10 +144,6 @@ export default async function LeadDetails({
             className={input}
           />
         </label>
-        <label className="sm:col-span-2">
-          Private counselling note
-          <textarea name="note" maxLength={5000} className={input} />
-        </label>
         <button className="rounded bg-slate-900 p-3 text-white">
           Save follow-up
         </button>
@@ -160,16 +155,23 @@ export default async function LeadDetails({
         <AssessmentSections sections={sections} />
       </section>
       <section>
-        <h2 className="text-lg font-semibold">Private notes & history</h2>
-        {notes.map((n) => (
-          <article
-            key={n.id}
-            className="mt-3 rounded border bg-white p-4 whitespace-pre-wrap"
-          >
-            <p>{n.content}</p>
-            <small>{formatAssessmentDate(n.createdAt)}</small>
-          </article>
-        ))}
+        <h2 className="text-lg font-semibold">Notes & history</h2>
+        {notes.length === 0 ? (
+          <p className="mt-2 text-sm text-[var(--desk-ink-muted)]">
+            No notes or stage changes yet — add the first note below.
+          </p>
+        ) : (
+          <ol className="mt-2 space-y-2">
+            {notes.map((item) => (
+              <li key={item.id}>
+                <LeadActivityEntry item={item} />
+              </li>
+            ))}
+          </ol>
+        )}
+        <div className="mt-4">
+          <LeadNoteForm key={lead.id} leadId={lead.id} />
+        </div>
       </section>
     </div>
   );

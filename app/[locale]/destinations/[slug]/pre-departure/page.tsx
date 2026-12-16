@@ -8,7 +8,9 @@ import { resolveLocale } from "@/lib/i18n/resolve-locale";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const revalidate = 3600;
-export const dynamicParams = false;
+// Keep rewritten English URLs renderable on Netlify, as on the main guide.
+// The locale and destination are still validated before rendering.
+export const dynamicParams = true;
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
