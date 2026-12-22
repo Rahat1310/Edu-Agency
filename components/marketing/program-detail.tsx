@@ -80,12 +80,12 @@ export function ProgramDetail({
         {/* Header Badges */}
         <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <span className="font-utility rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold tracking-wider text-orange-700 uppercase">
-            {countryName} · {levelName}
+            {countryName} Â· {levelName}
           </span>
           <span className="font-utility rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
             {program.country === "china"
               ? locale === "bn"
-                ? "চীনে পড়াশোনার বিকল্প"
+                ? "à¦šà§€à¦¨à§‡ à¦ªà¦¡à¦¼à¦¾à¦¶à§‹à¦¨à¦¾à¦° à¦¬à¦¿à¦•à¦²à§à¦ª"
                 : "China study option"
               : "Verified Partner Campus"}
           </span>
@@ -102,7 +102,7 @@ export function ProgramDetail({
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
             <p>
               {locale === "bn"
-                ? "এটি আগের ইনটেকের তালিকা। বর্তমান ফি ও কোর্সের প্রাপ্যতা আমাদের টিমের কাছ থেকে জেনে নিন।"
+                ? "à¦à¦Ÿà¦¿ à¦†à¦—à§‡à¦° à¦‡à¦¨à¦Ÿà§‡à¦•à§‡à¦° à¦¤à¦¾à¦²à¦¿à¦•à¦¾à¥¤ à¦¬à¦°à§à¦¤à¦®à¦¾à¦¨ à¦«à¦¿ à¦“ à¦•à§‹à¦°à§à¦¸à§‡à¦° à¦ªà§à¦°à¦¾à¦ªà§à¦¯à¦¤à¦¾ à¦†à¦®à¦¾à¦¦à§‡à¦° à¦Ÿà¦¿à¦®à§‡à¦° à¦•à¦¾à¦› à¦¥à§‡à¦•à§‡ à¦œà§‡à¦¨à§‡ à¦¨à¦¿à¦¨à¥¤"
                 : "This listing is from an earlier intake. Ask our team for current fees and course availability."}
             </p>
             <Link
@@ -110,9 +110,9 @@ export function ProgramDetail({
               className="focus-ring mt-2 inline-flex min-h-11 items-center font-bold underline"
             >
               {locale === "bn"
-                ? "বর্তমান ২০২৭-এর অফার দেখুন"
+                ? "à¦¬à¦°à§à¦¤à¦®à¦¾à¦¨ à§¨à§¦à§¨à§­-à¦à¦° à¦…à¦«à¦¾à¦° à¦¦à§‡à¦–à§à¦¨"
                 : "Explore the current 2027 offers"}{" "}
-              →
+              â†’
             </Link>
           </div>
         ) : null}
@@ -121,7 +121,7 @@ export function ProgramDetail({
           <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-600">
             <p>
               {locale === "bn"
-                ? "আপনার নির্বাচিত ইনটেকের কোর্স, পড়ার মাধ্যম, বর্তমান ফি, আবেদনের শেষ তারিখ ও স্কলারশিপ আমাদের টিমের কাছ থেকে জেনে নিন।"
+                ? "à¦†à¦ªà¦¨à¦¾à¦° à¦¨à¦¿à¦°à§à¦¬à¦¾à¦šà¦¿à¦¤ à¦‡à¦¨à¦Ÿà§‡à¦•à§‡à¦° à¦•à§‹à¦°à§à¦¸, à¦ªà¦¡à¦¼à¦¾à¦° à¦®à¦¾à¦§à§à¦¯à¦®, à¦¬à¦°à§à¦¤à¦®à¦¾à¦¨ à¦«à¦¿, à¦†à¦¬à§‡à¦¦à¦¨à§‡à¦° à¦¶à§‡à¦· à¦¤à¦¾à¦°à¦¿à¦– à¦“ à¦¸à§à¦•à¦²à¦¾à¦°à¦¶à¦¿à¦ª à¦†à¦®à¦¾à¦¦à§‡à¦° à¦Ÿà¦¿à¦®à§‡à¦° à¦•à¦¾à¦› à¦¥à§‡à¦•à§‡ à¦œà§‡à¦¨à§‡ à¦¨à¦¿à¦¨à¥¤"
                 : "Our team can confirm course details, teaching language, current fees, application dates and scholarship terms for your intake."}
             </p>
             <a
@@ -129,7 +129,7 @@ export function ProgramDetail({
               className="focus-ring mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-orange-700"
             >
               {locale === "bn"
-                ? "ভর্তি নিয়ে আমাদের টিমের সঙ্গে কথা বলুন"
+                ? "à¦­à¦°à§à¦¤à¦¿ à¦¨à¦¿à¦¯à¦¼à§‡ à¦†à¦®à¦¾à¦¦à§‡à¦° à¦Ÿà¦¿à¦®à§‡à¦° à¦¸à¦™à§à¦—à§‡ à¦•à¦¥à¦¾ à¦¬à¦²à§à¦¨"
                 : "Ask our team about admission"}
               <ArrowRight className="size-4" />
             </a>
@@ -143,10 +143,10 @@ export function ProgramDetail({
               {dict.programs.tuitionLabel}{" "}
               {program.country === "china"
                 ? locale === "bn"
-                  ? "(আনুমানিক বার্ষিক)"
+                  ? "(à¦†à¦¨à§à¦®à¦¾à¦¨à¦¿à¦• à¦¬à¦¾à¦°à§à¦·à¦¿à¦•)"
                   : "(Annual estimate)"
                 : locale === "bn"
-                  ? "(বার্ষিক)"
+                  ? "(à¦¬à¦¾à¦°à§à¦·à¦¿à¦•)"
                   : "(Fee period not published)"}
             </dt>
             <dd className="mt-2">
@@ -162,7 +162,7 @@ export function ProgramDetail({
                 className="focus-ring mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700"
               >
                 <span>{dict.programs.estimateCosts}</span>
-                <span>→</span>
+                <span>â†’</span>
               </Link>
             </dd>
           </div>
@@ -176,15 +176,15 @@ export function ProgramDetail({
                 {intake.length > 0
                   ? intake.join(", ")
                   : locale === "bn"
-                    ? "আমাদের টিমের কাছ থেকে জেনে নিন"
+                    ? "à¦†à¦®à¦¾à¦¦à§‡à¦° à¦Ÿà¦¿à¦®à§‡à¦° à¦•à¦¾à¦› à¦¥à§‡à¦•à§‡ à¦œà§‡à¦¨à§‡ à¦¨à¦¿à¦¨"
                     : "Confirm with our team"}
               </p>
               <p className="mt-3 text-xs text-slate-500">
                 {program.country === "china"
                   ? locale === "bn"
-                    ? "কোর্স ও স্কলারশিপে আবেদনের শেষ তারিখ আমাদের টিমের কাছ থেকে জেনে নিন।"
+                    ? "à¦•à§‹à¦°à§à¦¸ à¦“ à¦¸à§à¦•à¦²à¦¾à¦°à¦¶à¦¿à¦ªà§‡ à¦†à¦¬à§‡à¦¦à¦¨à§‡à¦° à¦¶à§‡à¦· à¦¤à¦¾à¦°à¦¿à¦– à¦†à¦®à¦¾à¦¦à§‡à¦° à¦Ÿà¦¿à¦®à§‡à¦° à¦•à¦¾à¦› à¦¥à§‡à¦•à§‡ à¦œà§‡à¦¨à§‡ à¦¨à¦¿à¦¨à¥¤"
                     : "Contact our team for course and scholarship application deadlines."
-                  : locale === "bn" ? "আবেদনের তারিখ জানতে কাউন্সেলরের সঙ্গে কথা বলুন।" : "Contact a counsellor to confirm application dates."}
+                  : locale === "bn" ? "à¦†à¦¬à§‡à¦¦à¦¨à§‡à¦° à¦¤à¦¾à¦°à¦¿à¦– à¦œà¦¾à¦¨à¦¤à§‡ à¦•à¦¾à¦‰à¦¨à§à¦¸à§‡à¦²à¦°à§‡à¦° à¦¸à¦™à§à¦—à§‡ à¦•à¦¥à¦¾ à¦¬à¦²à§à¦¨à¥¤" : "Contact a counsellor to confirm application dates."}
               </p>
             </dd>
           </div>
@@ -221,25 +221,25 @@ export function ProgramDetail({
         <div className="mt-10 rounded-3xl bg-gradient-to-br from-[#0B1E36] via-[#102B4E] to-[#071324] p-8 text-white shadow-xl sm:p-10">
           <p className="font-utility text-xs font-bold tracking-widest text-orange-300 uppercase">
             {locale === "bn"
-              ? "ভর্তি সহায়তা · প্রোফাইল মূল্যায়ন"
-              : "Admissions desk · Profile assessment"}
+              ? "à¦­à¦°à§à¦¤à¦¿ à¦¸à¦¹à¦¾à¦¯à¦¼à¦¤à¦¾ Â· à¦ªà§à¦°à§‹à¦«à¦¾à¦‡à¦² à¦®à§‚à¦²à§à¦¯à¦¾à¦¯à¦¼à¦¨"
+              : "Admissions desk Â· Profile assessment"}
           </p>
           <h2 className="font-heading mt-2 text-2xl font-black sm:text-3xl">
             {locale === "bn"
-              ? `${program.universityName}-এ আবেদন করতে চান?`
+              ? `${program.universityName}-à¦ à¦†à¦¬à§‡à¦¦à¦¨ à¦•à¦°à¦¤à§‡ à¦šà¦¾à¦¨?`
               : `Want to apply to ${program.universityName}?`}
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
             {locale === "bn"
-              ? "আপনার শিক্ষাগত যোগ্যতা ও বাজেট নিয়ে কাউন্সেলরের সঙ্গে কথা বলুন। আমরা কোর্সের শর্ত মিলিয়ে সম্ভাব্য স্কলারশিপ ও আবেদনের পরবর্তী ধাপ বুঝতে সাহায্য করব। চূড়ান্ত ভর্তি ও বৃত্তির সিদ্ধান্ত বিশ্ববিদ্যালয় নেয়।"
-              : "Discuss your academic background and budget with a counsellor. We’ll help you check course requirements, explore scholarships and plan your application. The university makes the final admission and scholarship decisions."}
+              ? "à¦†à¦ªà¦¨à¦¾à¦° à¦¶à¦¿à¦•à§à¦·à¦¾à¦—à¦¤ à¦¯à§‹à¦—à§à¦¯à¦¤à¦¾ à¦“ à¦¬à¦¾à¦œà§‡à¦Ÿ à¦¨à¦¿à¦¯à¦¼à§‡ à¦•à¦¾à¦‰à¦¨à§à¦¸à§‡à¦²à¦°à§‡à¦° à¦¸à¦™à§à¦—à§‡ à¦•à¦¥à¦¾ à¦¬à¦²à§à¦¨à¥¤ à¦†à¦®à¦°à¦¾ à¦•à§‹à¦°à§à¦¸à§‡à¦° à¦¶à¦°à§à¦¤ à¦®à¦¿à¦²à¦¿à¦¯à¦¼à§‡ à¦¸à¦®à§à¦­à¦¾à¦¬à§à¦¯ à¦¸à§à¦•à¦²à¦¾à¦°à¦¶à¦¿à¦ª à¦“ à¦†à¦¬à§‡à¦¦à¦¨à§‡à¦° à¦ªà¦°à¦¬à¦°à§à¦¤à§€ à¦§à¦¾à¦ª à¦¬à§à¦à¦¤à§‡ à¦¸à¦¾à¦¹à¦¾à¦¯à§à¦¯ à¦•à¦°à¦¬à¥¤ à¦šà§‚à¦¡à¦¼à¦¾à¦¨à§à¦¤ à¦­à¦°à§à¦¤à¦¿ à¦“ à¦¬à§ƒà¦¤à§à¦¤à¦¿à¦° à¦¸à¦¿à¦¦à§à¦§à¦¾à¦¨à§à¦¤ à¦¬à¦¿à¦¶à§à¦¬à¦¬à¦¿à¦¦à§à¦¯à¦¾à¦²à¦¯à¦¼ à¦¨à§‡à¦¯à¦¼à¥¤"
+              : "Discuss your academic background and budget with a counsellor. Weâ€™ll help you check course requirements, explore scholarships and plan your application. The university makes the final admission and scholarship decisions."}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Link
               href="/portal/application"
               className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-bold text-slate-900"
             >
-              {locale === "bn" ? "আবেদন শুরু করুন" : "Start your application"}
+              {locale === "bn" ? "à¦†à¦¬à§‡à¦¦à¦¨ à¦¶à§à¦°à§ à¦•à¦°à§à¦¨" : "Start your application"}
             </Link>
             <a
               href={whatsappHref}
@@ -250,7 +250,7 @@ export function ProgramDetail({
               <MessageCircle className="size-5" aria-hidden="true" />
               <span>
                 {locale === "bn"
-                  ? "হোয়াটসঅ্যাপে কথা বলুন"
+                  ? "à¦¹à§‹à¦¯à¦¼à¦¾à¦Ÿà¦¸à¦…à§à¦¯à¦¾à¦ªà§‡ à¦•à¦¥à¦¾ à¦¬à¦²à§à¦¨"
                   : "Message on WhatsApp"}
               </span>
             </a>
@@ -258,7 +258,7 @@ export function ProgramDetail({
               href={localizedHref(`/contact`, locale)}
               className="btn-secondary-glass focus-ring inline-flex min-h-12 items-center justify-center rounded-full px-7 text-sm font-bold text-white shadow-xs hover:border-orange-300 hover:bg-white hover:text-slate-900"
             >
-              {locale === "bn" ? "অফিস ভিজিটের তথ্য" : "Plan an office visit"}
+              {locale === "bn" ? "à¦…à¦«à¦¿à¦¸ à¦­à¦¿à¦œà¦¿à¦Ÿà§‡à¦° à¦¤à¦¥à§à¦¯" : "Plan an office visit"}
             </Link>
           </div>
         </div>
@@ -282,7 +282,7 @@ export function ProgramDetail({
                 )}
                 className="hidden text-sm font-bold text-orange-600 hover:text-orange-700 sm:inline-flex"
               >
-                All {countryName} Programs →
+                All {countryName} Programs â†’
               </Link>
             </div>
 
@@ -297,7 +297,7 @@ export function ProgramDetail({
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-utility rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-[0.68rem] font-bold text-orange-700 uppercase">
-                        {programLevelLabels[rel.level]}
+                        {programLevelText(rel.level, locale)}
                       </span>
                       <ArrowRight className="size-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-orange-600" />
                     </div>
@@ -322,3 +322,4 @@ export function ProgramDetail({
     </article>
   );
 }
+
