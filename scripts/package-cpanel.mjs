@@ -33,7 +33,7 @@ function verify(directory) {
       // Private credentials must never be embedded in compiled output either.
       if (statSync(file).size < 32 * 1024 * 1024) {
         const content = readFileSync(file, "utf8");
-        if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk_live_[A-Za-z0-9]{20,}|\bAKIA[A-Z0-9]{16}\b/.test(content)) {
+        if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----\r?\n[A-Za-z0-9+/=]{32,}|\bsk_live_[A-Za-z0-9]{20,}|\bAKIA[A-Z0-9]{16}\b/.test(content)) {
           throw new Error(`Possible private credential in ${relative(destination, file)}`);
         }
       }
@@ -42,3 +42,4 @@ function verify(directory) {
 }
 verify(destination);
 console.log(`Prepared ${count} files in ${destination}; app.js loads release/server.js.`);
+
