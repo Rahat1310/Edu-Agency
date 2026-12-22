@@ -20,7 +20,9 @@ if (!publicConfig.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
 
 // No production credentials are needed to compile. Database-backed detail pages
 // fall back to on-demand rendering when generateStaticParams cannot reach a DB.
-const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "build", "--turbopack"], {
+// Webpack output avoids colons in Turbopack chunk names, which GitHub's
+// artifact service rejects even when the build and runtime are Linux.
+const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], {
   stdio: "inherit",
   env: {
     ...process.env,
@@ -33,3 +35,4 @@ const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "
   },
 });
 process.exitCode = result.status ?? 1;
+
