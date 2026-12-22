@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { SUCCESS_STORIES_ENABLED } from "@/lib/features";
 
 import { HomePage } from "@/components/marketing/home-page";
@@ -39,6 +40,8 @@ export async function generateMetadata({
 }
 
 export default async function Home({ params }: PageProps) {
+  // The homepage reads live program data; builds must not require database secrets.
+  await connection();
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
   const stories = await loadPublishedSuccessStories();
@@ -70,3 +73,4 @@ export default async function Home({ params }: PageProps) {
     </>
   );
 }
+
