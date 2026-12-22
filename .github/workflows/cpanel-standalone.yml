@@ -1,0 +1,52 @@
+name: cPanel standalone build (Linux, Node 24)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'build/cpanel-*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Remove environment templates from build checkout
+        run: find . -maxdepth 1 -type f -name '.env*' -delete
+      - name: Install locked Linux dependencies
+        run: npm ci
+      - name: Build standalone with public configuration only
+        run: node scripts/build-cpanel.mjs
+      - name: Package Passenger application without environment files
+        run: node scripts/package-cpanel.mjs
+      - name: Test packaged server outside the checkout
+        run: node scripts/smoke-cpanel.mjs
+      - name: Upload deployment ZIP contents
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpanel-standalone-node24-linux
+          path: .deployment/cpanel/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record artifact and runtime requirements
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        run: |
+          echo "[Download deployment ZIP]($ARTIFACT_URL)" >> "$GITHUB_STEP_SUMMARY"
+          echo 'ZIP root: app.js and release/ (including server.js, public/, .next/static/).' >> "$GITHUB_STEP_SUMMARY"
+          echo 'cPanel: Node.js 24, production mode, startup file app.js. Configure runtime secrets in cPanel.' >> "$GITHUB_STEP_SUMMARY"

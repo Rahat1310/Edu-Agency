@@ -6,6 +6,8 @@ import type {
   PublicProgramFilters,
 } from "@/lib/programs-public";
 import type { ProgramLevel } from "@/db/schema";
+import { createInstitutionResolver, normalizeUniversity, universitySlug } from "@/lib/university-identity";
+import { matchesProgramSearch } from "@/lib/program-search";
 import {
   studentMalaysiaSchedule,
   studentOfferLines,
@@ -17,11 +19,14 @@ export const malaysiaProgrammes = malaysiaCatalogue.programmes;
 export const malaysiaSchedules = malaysiaCatalogue.schedules;
 export const retiredMalaysiaIds = retired.map((row) => row.id);
 const byId = new Map(malaysiaProgrammes.map((p) => [p.id, p]));
+const institutionsById = new Map(malaysiaInstitutions.map((i) => [i.id, i]));
+const schedulesById = new Map(malaysiaSchedules.map((s) => [s.id, s]));
+export const resolveMalaysiaInstitution = createInstitutionResolver(malaysiaInstitutions.map((i) => ({ ...i, country: "malaysia" })));
 export const getMalaysiaProgramme = (id: string) => byId.get(id);
 export const getMalaysiaInstitution = (id: string) =>
-  malaysiaInstitutions.find((i) => i.id === id);
+  institutionsById.get(id);
 export const getMalaysiaSchedules = (programme: MalaysiaProgramme) =>
-  malaysiaSchedules.filter((s) => programme.scheduleIds.includes(s.id));
+  programme.scheduleIds.flatMap((id) => { const schedule = schedulesById.get(id); return schedule ? [schedule] : []; });
 export const getMalaysiaSuccessor = (id: string) =>
   retired.find((r) => r.id === id)?.successor ?? null;
 
@@ -70,6 +75,10 @@ export function malaysiaProgrammeCard(
       )
       .join("\n\n"),
     field: p.title,
+    universityId: institution.id,
+    city: p.campus,
+    duration: p.duration,
+    language: null,
     tuitionAmount: "",
     tuitionCurrency: "MYR",
     tuitionDisplay: "View course fees and payment schedules",
@@ -94,30 +103,38 @@ export function filterMalaysiaProgrammes(
     (filters.intake && filters.country !== "malaysia")
   )
     return [];
-  const search = filters.field?.toLocaleLowerCase() ?? "";
+  if (filters.type || filters.csca || filters.ieltsWaiver || filters.feeMin !== undefined || filters.feeMax !== undefined) return [];
+  const selected = filters.university ? resolveMalaysiaInstitution(filters.university, "malaysia") : null;
+  if (filters.university && !selected) return [];
   return malaysiaProgrammes.filter((p) => {
     const institution = getMalaysiaInstitution(p.institutionId)!;
     return (
       institution.kind !== "school" &&
       (!filters.level || p.level === filters.level) &&
-      (!filters.university ||
-        [institution.id, institution.name, ...institution.aliases].some(
-          (name) =>
-            name.toLowerCase().includes(filters.university!.toLowerCase()),
-        )) &&
+      (!selected || (institution.id === selected.id && malaysiaSelectionMatches(p, filters.university!))) &&
       (!filters.intake || p.intakes.includes(filters.intake)) &&
-      (!search ||
-        [
+      (!filters.duration || p.duration === filters.duration) &&
+      matchesProgramSearch(filters.field, [
           p.title,
           p.code,
           p.provider,
           p.campus,
           institution.name,
           ...institution.aliases,
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(search))
+        ])
     );
   });
+}
+
+/** Group catalogues retain their provider/campus boundaries for legacy aliases. */
+export function malaysiaSelectionMatches(p: MalaysiaProgramme, selection: string) {
+  const institution = getMalaysiaInstitution(p.institutionId)!;
+  const selected = resolveMalaysiaInstitution(selection, "malaysia");
+  if (!selected || selected.id !== institution.id) return false;
+  if (institution.kind !== "group" || [institution.id, institution.name, universitySlug(institution.name)].some((key) => normalizeUniversity(key) === normalizeUniversity(selection))) return true;
+  const campusAliases: Record<string, string> = { "inti international university": "Nilai", "inti international college penang": "Penang", "inti international college subang": "Subang" };
+  const campus = campusAliases[normalizeUniversity(selection)];
+  if (institution.id === "inti" && campus) return p.campus === campus;
+  return [p.provider, p.campus, p.provider && p.campus ? `${p.provider} ${p.campus}` : null]
+    .some((value) => value && normalizeUniversity(value) === normalizeUniversity(selection));
 }

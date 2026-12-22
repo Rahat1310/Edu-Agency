@@ -10,7 +10,9 @@ import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import { programLevelLabels } from "@/lib/programs-labels";
 import { studentChinaOffer } from "@/lib/programs-offer-copy";
-import { getWhatsAppHref } from "@/lib/whatsapp";
+import { getWhatsAppHref, programmeEnquiryMessage } from "@/lib/whatsapp";
+import { ProgramReturnNavigation } from "./program-return-navigation";
+import { applicationStatusText, chinaApplicationStatus } from "@/lib/program-presentation";
 
 function Points({ items }: { items: string[] }) {
   return (
@@ -40,6 +42,8 @@ export function ChinaOfferDetail({
     )
     .map(studentChinaOffer);
   const unavailable = offer.eligibility === "unavailable";
+  const status = chinaApplicationStatus(catalogueOffer);
+  const closed = status === "passed";
   const majorList = (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2">
       {offer.majors.map((major, i) => (
@@ -55,6 +59,8 @@ export function ChinaOfferDetail({
   return (
     <article className="bg-slate-50 py-10 sm:py-16">
       <PageShell>
+        <ProgramReturnNavigation locale={locale} programId={offer.id} fallback={href(`/programs?country=china&university=${offer.universityId}`)} />
+        <p role="status" className="mb-4 text-sm font-semibold text-slate-700">{applicationStatusText(status, locale)}</p>
         <nav
           aria-label={bn ? "নেভিগেশন" : "Breadcrumb"}
           className="flex flex-wrap gap-3 text-sm text-slate-600"
@@ -232,7 +238,7 @@ export function ChinaOfferDetail({
               <p className="mt-3 text-sm leading-7 text-slate-500">
                 {bn
                   ? "বিষয় বাছাই ও CSCA-এর প্রস্তুতিতে আমাদের টিম সহায়তা করবে।"
-                  : "Our team can help you choose a major and prepare for the required CSCA subjects."}
+                  : "Our team can help you choose a major and check whether CSCA applies to your entry route."}
               </p>
               {offer.majors.length > 12 ? (
                 <details className="mt-4">
@@ -327,7 +333,7 @@ export function ChinaOfferDetail({
                   ? "আপনার ফলাফল, বাজেট ও পছন্দ জানান। প্রোফাইল দেখে কাউন্সেলর যোগাযোগ করবেন।"
                   : "Share your results, budget and preferences. A counsellor will review your profile and contact you about suitable next steps."}
               </p>
-              {!unavailable && (
+              {!unavailable && !closed && (
                 <Link
                   href="/portal/application"
                   className="focus-ring mt-5 flex min-h-12 items-center justify-center rounded-full bg-white px-4 text-center text-sm font-bold text-slate-900"
@@ -354,7 +360,7 @@ export function ChinaOfferDetail({
               {!unavailable ? (
                 <a
                   href={getWhatsAppHref(
-                    `Hello, I would like to discuss ${offer.title} at ${offer.university}, ${offer.intake}. Please check my eligibility, fees and scholarship options.`,
+                    programmeEnquiryMessage(locale, { university: offer.university, programme: offer.title, intake: (catalogueOffer.entryIntakes ?? [catalogueOffer.intake]).join(" / "), country: bn ? "চীন" : "China" }),
                   )}
                   className="focus-ring mt-4 flex min-h-11 items-center justify-center rounded-full border border-white/30 px-4 text-center text-sm font-semibold text-white hover:bg-white/10"
                   target="_blank"

@@ -1,5 +1,8 @@
 import rawOffers from "./offers.json";
 import type { ChinaOffer } from "./types";
+import { createInstitutionResolver } from "@/lib/university-identity";
+import { matchesProgramSearch } from "@/lib/program-search";
+import { chinaProgrammeType, chinaCscaStatus, chinaIeltsWaiver } from "@/lib/program-presentation";
 import { studentChinaOffer } from "@/lib/programs-offer-copy";
 import type {
   PublicProgramDetail,
@@ -15,6 +18,7 @@ export const chinaInstitutions = [
     ]),
   ).values(),
 ].sort((a, b) => a.name.localeCompare(b.name));
+const resolveInstitution = createInstitutionResolver(chinaInstitutions.map((institution) => ({ ...institution, country: "china" })));
 export const chinaIntakes = [
   "March 2027",
   "September 2027",
@@ -65,7 +69,8 @@ export function chinaAssessmentIntake(offer: ChinaOffer) {
 
 export function filterChinaOffers(filters: Partial<PublicProgramFilters>) {
   if (filters.country && filters.country !== "china") return [];
-  const search = filters.field?.trim().toLocaleLowerCase() ?? "";
+  const selected = filters.university ? resolveInstitution(filters.university, "china") : null;
+  if (filters.university && !selected) return [];
   return chinaOffers.filter(
     (offer) =>
       (!filters.level ||
@@ -74,16 +79,18 @@ export function filterChinaOffers(filters: Partial<PublicProgramFilters>) {
         )) &&
       (!filters.intake ||
         (offer.entryIntakes ?? [offer.intake]).includes(filters.intake)) &&
-      (!filters.university ||
-        offer.universityId === filters.university ||
-        offer.university === filters.university) &&
+      (!selected || offer.universityId === selected.id) &&
       (!filters.language || offer.language.includes(filters.language)) &&
       (!filters.scholarship || offer.scholarship.available) &&
-      (!search ||
-        [offer.university, offer.title, offer.location, ...offer.majors]
-          .join(" ")
-          .toLocaleLowerCase()
-          .includes(search)),
+      (!filters.type || chinaProgrammeType(offer) === filters.type) &&
+      (!filters.duration || offer.duration === filters.duration) &&
+      (!filters.csca || chinaCscaStatus(offer) === filters.csca) &&
+      (!filters.ieltsWaiver || chinaIeltsWaiver(offer)) &&
+      ((filters.feeMin === undefined && filters.feeMax === undefined) ||
+        (offer.tuition.exact === true && offer.tuition.amount !== null && offer.tuition.period === "year" && offer.tuition.basis === "original" &&
+          (filters.feeMin === undefined || offer.tuition.amount >= filters.feeMin) &&
+          (filters.feeMax === undefined || offer.tuition.amount <= filters.feeMax))) &&
+      matchesProgramSearch(filters.field, [offer.university, offer.title, offer.location, ...offer.majors]),
   );
 }
 
@@ -101,6 +108,16 @@ export function chinaOfferProgram(
       offer.tuition.amount == null ? "" : String(offer.tuition.amount),
     tuitionCurrency: "CNY",
     tuitionDisplay: offer.tuition.display,
+    universityId: offer.universityId,
+    city: offer.location,
+    duration: offer.duration,
+    language: catalogueOffer.language === "To be confirmed" ? null : catalogueOffer.language,
+    tuitionPeriod: offer.tuition.period,
+    tuitionBasis: offer.tuition.basis,
+    applicationDeadline: offer.deadlines.find((deadline) => /^Application deadline$/i.test(deadline.label))?.date ?? null,
+    csca: chinaCscaStatus(catalogueOffer),
+    ieltsRequirements: catalogueOffer.requirements.filter((line) => /IELTS|TOEFL|English.*proficiency|MOI/i.test(line)).join("\n") || null,
+    accommodation: offer.fees.filter((fee) => /accommodation|housing|dorm/i.test(fee.label)).map((fee) => `${fee.label}: ${fee.value}`).join("\n") || null,
     intakeMonths: catalogueOffer.entryIntakes ?? [catalogueOffer.intake],
     requirements: [
       ...offer.requirements,

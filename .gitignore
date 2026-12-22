@@ -26,6 +26,7 @@ __pycache__/
 
 # production
 /build
+/.deployment/
 
 # misc
 .DS_Store

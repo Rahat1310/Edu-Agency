@@ -10,17 +10,19 @@ import {
   programReviewLabels,
 } from "@/lib/programs-directory";
 import type { Locale } from "@/lib/i18n/config";
-import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
 import type { PublicProgramCard } from "@/lib/programs-public";
 import styles from "./programs-directory.module.css";
 import { malaysiaLevelLabel } from "@/lib/malaysia/copy";
 import { studentChinaOffer } from "@/lib/programs-offer-copy";
+import { programDetailHref } from "@/lib/program-navigation";
+import { publishedFee, applicationStatusText, chinaApplicationStatus, chinaProgrammeType, programmeTypeLabels } from "@/lib/program-presentation";
 
 type ProgramCardProps = {
   program: PublicProgramCard;
   locale: Locale;
   dict: Dictionary;
+  returnTo?: string;
 };
 const campusPhotos: Record<string, { src: string; alt: string }> = {
   "xiamen-university": {
@@ -33,11 +35,11 @@ const campusPhotos: Record<string, { src: string; alt: string }> = {
   },
 };
 
-export function ProgramCard({ program, locale }: ProgramCardProps) {
+export function ProgramCard({ program, locale, returnTo }: ProgramCardProps) {
   const catalogueOffer = getChinaOffer(program.id);
   const offer = catalogueOffer ? studentChinaOffer(catalogueOffer) : undefined;
   const bn = locale === "bn";
-  const href = localizedHref("/programs/" + program.id, locale);
+  const href = programDetailHref(locale, program.id, returnTo);
   const title = program.field.replace(
     /\b(chinese|english)-taught/g,
     (word) => word[0]!.toUpperCase() + word.slice(1),
@@ -51,21 +53,14 @@ export function ProgramCard({ program, locale }: ProgramCardProps) {
     ? programReviewLabels(catalogueOffer, locale)
     : [];
   const majors = offer?.majors ?? [];
-  const amount = Number(program.tuitionAmount);
   const price =
     program.tuitionDisplay ??
     offer?.tuition.display ??
-    (program.tuitionAmount && Number.isFinite(amount)
-      ? program.tuitionCurrency +
-        " " +
-        new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(
-          amount,
-        )
-      : bn
-        ? "ফি জানতে আমাদের টিমের সঙ্গে যোগাযোগ করুন"
-        : "Contact our team for fees");
+    publishedFee(program.tuitionAmount, program.tuitionCurrency, locale, program.tuitionPeriod ?? undefined);
   const facts: [string, string][] = [];
   if (offer) {
+    facts.push([bn ? "ভর্তির পথ" : "Entry pathway", programmeTypeLabels[chinaProgrammeType(catalogueOffer!)]?.[bn ? 1 : 0] ?? programLevelText(program.level, locale)]);
+    facts.push([bn ? "আবেদনের অবস্থা" : "Application status", applicationStatusText(chinaApplicationStatus(catalogueOffer!), locale)]);
     facts.push([
       bn ? "পড়ার মাধ্যম" : "Teaching language",
       catalogueOffer?.language === "To be confirmed"

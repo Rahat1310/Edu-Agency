@@ -52,10 +52,16 @@ export function changeProgramCountry(
     intake: "",
     language: "",
     scholarship: false,
+    type: "",
+    duration: "",
+    csca: "",
+    ieltsWaiver: false,
+    feeMin: undefined,
+    feeMax: undefined,
     level:
       (country === "china" && filters.level === "diploma") ||
       (country &&
-        country !== "china" &&
+        country !== "china" && country !== "malaysia" &&
         ["foundation", "foundation_bachelor"].includes(filters.level))
         ? ""
         : filters.level,
@@ -69,13 +75,18 @@ export type RemovableProgramFilter =
   | "intake"
   | "university"
   | "language"
-  | "scholarship";
+  | "scholarship" | "type" | "duration" | "csca" | "ieltsWaiver" | "feeMin" | "feeMax";
 export function removeProgramFilter(
   filters: PublicProgramFilters,
   key: RemovableProgramFilter,
 ): PublicProgramFilters {
   if (key === "country") return changeProgramCountry(filters, "");
-  return { ...filters, [key]: key === "scholarship" ? false : "", page: 1 };
+  if (key === "level") return changeProgramLevel(filters, "");
+  return { ...filters, [key]: key === "scholarship" || key === "ieltsWaiver" ? false : key === "feeMin" || key === "feeMax" ? undefined : "", page: 1 };
+}
+
+export function changeProgramLevel(filters: PublicProgramFilters, level: PublicProgramFilters["level"]): PublicProgramFilters {
+  return { ...filters, level, page: 1, type: "", duration: "", csca: "", ieltsWaiver: false, feeMin: undefined, feeMax: undefined };
 }
 
 // Keep one clear contact prompt rather than a list of unresolved review items.

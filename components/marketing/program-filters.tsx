@@ -10,6 +10,7 @@ import {
 import { ProgramCompareIdsField } from "@/components/marketing/program-compare";
 import {
   changeProgramCountry,
+  changeProgramLevel,
   programCountryText,
   programIntakeText,
   programLevelText,
@@ -19,6 +20,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { PublicProgramFilters } from "@/lib/programs-public";
 import { localizedHref } from "@/lib/i18n/paths";
 import styles from "./programs-directory.module.css";
+import { programmeTypeLabels } from "@/lib/program-presentation";
 
 export function ProgramFilters({
   locale,
@@ -28,6 +30,8 @@ export function ProgramFilters({
   chinaLevels,
   intakes,
   universities,
+  durations,
+  types,
 }: {
   locale: Locale;
   filters: PublicProgramFilters;
@@ -35,7 +39,9 @@ export function ProgramFilters({
   levels: readonly ProgramLevel[];
   chinaLevels: readonly ProgramLevel[];
   intakes: readonly string[];
-  universities: { id: string; name: string }[];
+  universities: { id: string; name: string; country: string }[];
+  durations: string[];
+  types: string[];
 }) {
   const bn = locale === "bn";
   const [draft, setDraft] = useState(filters);
@@ -51,7 +57,7 @@ export function ProgramFilters({
     : levels.filter(
         (level) =>
           !draft.country ||
-          !["foundation", "foundation_bachelor"].includes(level),
+          draft.country === "malaysia" || !["foundation", "foundation_bachelor"].includes(level),
       );
   const advancedCount =
     Number(Boolean(draft.university)) +
@@ -64,6 +70,7 @@ export function ProgramFilters({
       university.id === draft.university ||
       university.name.toLowerCase() === draft.university?.toLowerCase(),
   );
+  const visibleUniversities = universities.filter((u) => !draft.country || u.country === draft.country);
   return (
     <form
       method="get"
@@ -125,9 +132,7 @@ export function ProgramFilters({
               name="level"
               value={draft.level}
               onChange={(event) =>
-                update({
-                  level: event.target.value as PublicProgramFilters["level"],
-                })
+                setDraft(changeProgramLevel(draft, event.target.value as PublicProgramFilters["level"]))
               }
             >
               <option value="">
@@ -163,12 +168,11 @@ export function ProgramFilters({
           </label>
         ) : null}
       </div>
-      {china ? (
         <div className={styles.filterBottom}>
           <details
             className={styles.moreFilters}
             open={Boolean(
-              filters.university || filters.language || filters.scholarship,
+              filters.university || filters.language || filters.scholarship || filters.type || filters.duration || filters.csca || filters.ieltsWaiver || filters.feeMin !== undefined || filters.feeMax !== undefined,
             )}
           >
             <summary>
@@ -198,7 +202,7 @@ export function ProgramFilters({
                         {draft.university}
                       </option>
                     ) : null}
-                    {universities.map((university) => (
+                    {visibleUniversities.map((university) => (
                       <option key={university.id} value={university.id}>
                         {university.name}
                       </option>
@@ -207,7 +211,7 @@ export function ProgramFilters({
                   <ChevronDown size={16} aria-hidden="true" />
                 </div>
               </label>
-              <label>
+              {china && <label>
                 <span>{bn ? "পড়ার মাধ্যম" : "Teaching language"}</span>
                 <div className={styles.select}>
                   <select
@@ -225,8 +229,8 @@ export function ProgramFilters({
                   </select>
                   <ChevronDown size={16} aria-hidden="true" />
                 </div>
-              </label>
-              <label className={styles.scholarshipCheck}>
+              </label>}
+              {china && <label className={styles.scholarshipCheck}>
                 <input
                   type="checkbox"
                   name="scholarship"
@@ -241,7 +245,15 @@ export function ProgramFilters({
                     ? "স্কলারশিপের সুযোগ আছে এমন অফার"
                     : "Offers with scholarship options"}
                 </span>
-              </label>
+              </label>}
+              {china && <>
+                <label><span>{bn ? "ভর্তির পথ" : "Entry pathway"}</span><div className={styles.select}><select name="type" value={draft.type ?? ""} onChange={(event) => update({ type: event.target.value })}><option value="">{bn ? "সব পথ" : "All pathways"}</option>{types.map((type) => <option key={type} value={type}>{programmeTypeLabels[type]?.[bn ? 1 : 0] ?? type}</option>)}</select></div></label>
+                <label><span>{bn ? "মেয়াদ" : "Study duration"}</span><div className={styles.select}><select name="duration" value={draft.duration ?? ""} onChange={(event) => update({ duration: event.target.value })}><option value="">{bn ? "সব মেয়াদ" : "Any duration"}</option>{durations.map((duration) => <option key={duration}>{duration}</option>)}</select></div></label>
+                <label><span>{bn ? "CSCA · প্রবেশের শর্ত" : "CSCA · entry requirement"}</span><div className={styles.select}><select name="csca" value={draft.csca ?? ""} onChange={(event) => update({ csca: event.target.value as PublicProgramFilters["csca"] })}><option value="">{bn ? "সব অবস্থা" : "Any status"}</option><option value="required">{bn ? "প্রয়োজন" : "Required"}</option><option value="not_required">{bn ? "প্রবেশের সময় প্রয়োজন নেই" : "Not required for entry"}</option><option value="unknown">{bn ? "নিশ্চিত করতে হবে" : "Not confirmed"}</option></select></div></label>
+                <label className={styles.scholarshipCheck}><input type="checkbox" name="ieltsWaiver" value="1" checked={draft.ieltsWaiver ?? false} onChange={(event) => update({ ieltsWaiver: event.target.checked })} /><span>{bn ? "ইংরেজি মাধ্যমে পূর্ববর্তী ডিগ্রি IELTS-এর বিকল্প হিসেবে গ্রহণযোগ্য" : "Prior English-taught degree accepted instead of IELTS"}</span></label>
+                <label><span>{bn ? "সর্বনিম্ন মূল বার্ষিক টিউশন (CNY)" : "Minimum original annual tuition (CNY)"}</span><input type="number" name="feeMin" min="0" step="any" value={draft.feeMin ?? ""} onChange={(event) => update({ feeMin: event.target.value === "" ? undefined : Number(event.target.value) })} /></label>
+                <label><span>{bn ? "সর্বোচ্চ মূল বার্ষিক টিউশন (CNY)" : "Maximum original annual tuition (CNY)"}</span><input type="number" name="feeMax" min={draft.feeMin ?? 0} step="any" value={draft.feeMax ?? ""} onChange={(event) => update({ feeMax: event.target.value === "" ? undefined : Number(event.target.value) })} /></label>
+              </>}
             </div>
             <p className={styles.applyHint}>
               {bn
@@ -250,9 +262,6 @@ export function ProgramFilters({
             </p>
           </details>
         </div>
-      ) : draft.university ? (
-        <input type="hidden" name="university" value={draft.university} />
-      ) : null}
       <div className={styles.formActions}>
         <p>
           {china

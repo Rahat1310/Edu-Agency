@@ -1,51 +1,39 @@
-"use client";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
 import { MarketingEmptyState } from "@/components/marketing/empty-state";
-import { MarketingErrorState } from "@/components/marketing/error-state";
-import { parseAmount } from "@/lib/costs/estimate";
-import { formatMoney } from "@/lib/costs/format";
-import { tuitionCurrencies, type TuitionCurrency } from "@/db/schema";
-import { toBdt, type BdtRates } from "@/lib/fx/load-rates";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
 import { publicProgramsHref } from "@/lib/programs-href";
 import { compareProgramsHref } from "@/lib/programs-compare";
-import {
-  programCountryLabels,
-  programLevelLabels,
-} from "@/lib/programs-labels";
+import { safeProgramReturn, programDetailHref } from "@/lib/program-navigation";
+import { publishedFee } from "@/lib/program-presentation";
+import { programCountryText, programLevelText } from "@/lib/programs-directory";
 import { malaysiaLevelLabel } from "@/lib/malaysia/copy";
 import type { PublicProgramDetail } from "@/lib/programs-public";
-function isTuitionCurrency(value: string): value is TuitionCurrency {
-  return (tuitionCurrencies as readonly string[]).includes(value);
-}
 type ProgramCompareTableProps = {
   locale: Locale;
   dict: Dictionary;
   programs: PublicProgramDetail[];
   requestedCount: number;
-  rates: BdtRates | null;
+  returnTo?: string;
 };
 export function ProgramCompareTable({
   locale,
   dict,
   programs,
   requestedCount,
-  rates,
+  returnTo,
 }: ProgramCompareTableProps) {
   const copy = dict.programs.compare;
-  const router = useRouter();
   const visiblePrograms = programs;
   return (
     <section className="py-10 sm:py-16">
       <PageShell>
         <Link
           href={
-            programs.length > 0
+            returnTo ? safeProgramReturn(returnTo, locale) : programs.length > 0
               ? publicProgramsHref(locale, {
                   ids: programs.map((program) => program.id),
                 })
@@ -86,11 +74,7 @@ export function ProgramCompareTable({
             copy={copy}
             programs={visiblePrograms}
             requestedCount={requestedCount}
-            rates={rates}
-            retryLabel={dict.common.tryAgain}
-            onRatesRetry={() => {
-              router.refresh();
-            }}
+            returnTo={returnTo}
           />
         )}
       </PageShell>
@@ -103,18 +87,14 @@ function CompareTable({
   copy,
   programs,
   requestedCount,
-  rates,
-  retryLabel,
-  onRatesRetry,
+  returnTo,
 }: {
   locale: Locale;
   dict: Dictionary;
   copy: Dictionary["programs"]["compare"];
   programs: PublicProgramDetail[];
   requestedCount: number;
-  rates: BdtRates | null;
-  retryLabel: string;
-  onRatesRetry: () => void;
+  returnTo?: string;
 }) {
   const rows: {
     key: string;
@@ -129,7 +109,7 @@ function CompareTable({
     {
       key: "country",
       label: dict.programs.countryLabel,
-      values: programs.map((program) => programCountryLabels[program.country]),
+      values: programs.map((program) => programCountryText(program.country, locale)),
     },
     {
       key: "level",
@@ -137,7 +117,7 @@ function CompareTable({
       values: programs.map((program) =>
         program.catalogueLevel
           ? malaysiaLevelLabel(program.catalogueLevel, locale)
-          : programLevelLabels[program.level],
+          : programLevelText(program.level, locale),
       ),
     },
     {
@@ -158,14 +138,7 @@ function CompareTable({
             {program.comparisonFeeDisplay ?? program.tuitionDisplay}
           </span>
         ) : (
-          <TuitionCell
-            key={program.id}
-            locale={locale}
-            copy={copy}
-            amount={program.tuitionAmount}
-            currency={program.tuitionCurrency}
-            rates={rates}
-          />
+          <span key={program.id}>{publishedFee(program.tuitionAmount, program.tuitionCurrency, locale, program.tuitionPeriod ?? undefined)}</span>
         ),
       ),
     },
@@ -191,6 +164,17 @@ function CompareTable({
         (program) => program.scholarshipInfo?.trim() || copy.emptyCell,
       ),
     },
+    ...[
+      { key: "city", label: locale === "bn" ? "শহর / ক্যাম্পাস" : "City / campus", values: programs.map((p) => p.city || copy.emptyCell) },
+      { key: "duration", label: locale === "bn" ? "মেয়াদ" : "Duration", values: programs.map((p) => p.duration || copy.emptyCell) },
+      { key: "language", label: locale === "bn" ? "পড়ার মাধ্যম" : "Teaching language", values: programs.map((p) => p.language || copy.emptyCell) },
+      { key: "basis", label: locale === "bn" ? "ফি-এর ভিত্তি" : "Fee basis", values: programs.map((p) => p.tuitionBasis === "original" ? (locale === "bn" ? "মূল টিউশন" : "Original tuition") : p.tuitionBasis === "after-scholarship" ? (locale === "bn" ? "স্কলারশিপের পর" : "After scholarship; award terms apply") : p.tuitionBasis === "combined" ? (locale === "bn" ? "সম্মিলিত প্যাকেজ" : "Combined package") : copy.emptyCell) },
+      { key: "afterScholarship", label: locale === "bn" ? "স্কলারশিপের পরের টিউশন" : "Tuition after scholarship", values: programs.map((p) => p.tuitionBasis === "after-scholarship" ? p.tuitionDisplay || copy.emptyCell : copy.emptyCell) },
+      { key: "accommodation", label: locale === "bn" ? "আবাসন" : "Accommodation", values: programs.map((p) => p.accommodation || copy.emptyCell) },
+      { key: "deadline", label: locale === "bn" ? "আবেদনের শেষ তারিখ" : "Application deadline", values: programs.map((p) => p.applicationDeadline || copy.emptyCell) },
+      { key: "ielts", label: locale === "bn" ? "IELTS / ইংরেজির শর্ত" : "IELTS / English requirements", values: programs.map((p) => p.ieltsRequirements || copy.emptyCell) },
+      { key: "csca", label: locale === "bn" ? "CSCA · প্রবেশের শর্ত" : "CSCA · entry requirement", values: programs.map((p) => p.csca === "required" ? (locale === "bn" ? "প্রয়োজন" : "Required") : p.csca === "not_required" ? (locale === "bn" ? "প্রবেশের সময় প্রয়োজন নেই" : "Not required for entry; progression may differ") : copy.emptyCell) },
+    ],
   ];
   return (
     <>
@@ -201,15 +185,6 @@ function CompareTable({
         >
           {copy.missing}
         </p>
-      ) : null}
-      {!rates && programs.some((p) => !p.tuitionDisplay) ? (
-        <MarketingErrorState
-          className="mt-6"
-          title={copy.ratesErrorTitle}
-          body={copy.ratesError}
-          retryLabel={retryLabel}
-          onRetry={onRatesRetry}
-        />
       ) : null}
       {programs.some((program) => program.country === "china") && (
         <p className="mt-6 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm leading-6 text-slate-700">
@@ -246,7 +221,7 @@ function CompareTable({
                     className="min-w-52 px-4 py-3 text-left align-top"
                   >
                     <Link
-                      href={localizedHref(`/programs/${program.id}`, locale)}
+                      href={programDetailHref(locale, program.id, returnTo)}
                       className="focus-ring font-display text-base font-bold tracking-[-0.03em] text-[var(--brand-navy)] hover:text-[var(--brand-blue)]"
                     >
                       {program.universityName}
@@ -254,7 +229,7 @@ function CompareTable({
                     <Link
                       href={
                         remaining.length > 0
-                          ? compareProgramsHref(locale, remaining)
+                          ? compareProgramsHref(locale, remaining, returnTo)
                           : localizedHref("/programs", locale)
                       }
                       className="focus-ring mt-2 inline-flex min-h-11 items-center text-xs font-bold text-[var(--brand-blue)]"
@@ -288,47 +263,6 @@ function CompareTable({
           </tbody>
         </table>
       </div>
-      {programs.some((p) => !p.tuitionDisplay) && (
-        <p className="mt-4 text-xs leading-5 text-[var(--muted-foreground)]">
-          {copy.rateNote}
-        </p>
-      )}
-    </>
-  );
-}
-function TuitionCell({
-  locale,
-  copy,
-  amount,
-  currency,
-  rates,
-}: {
-  locale: Locale;
-  copy: Dictionary["programs"]["compare"];
-  amount: string;
-  currency: string;
-  rates: BdtRates | null;
-}) {
-  const parsed = parseAmount(amount);
-  const local = isTuitionCurrency(currency)
-    ? formatMoney(parsed, currency, locale)
-    : `${amount} ${currency}`;
-  if (!rates || !isTuitionCurrency(currency)) {
-    return (
-      <span className="font-semibold text-[var(--brand-navy)] tabular-nums">
-        {local}
-      </span>
-    );
-  }
-  const bdt = toBdt(parsed, currency, rates);
-  return (
-    <>
-      <span className="font-semibold text-[var(--brand-navy)] tabular-nums">
-        {local}
-      </span>
-      <span className="mt-1 block text-[var(--muted-foreground)]">
-        {copy.tuitionBdt.replace("{amount}", formatMoney(bdt, "BDT", locale))}
-      </span>
     </>
   );
 }

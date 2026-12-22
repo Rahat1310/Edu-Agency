@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GraduationCap, Info, MessageCircle, SearchX, X } from "lucide-react";
 import { chinaInstitutions, chinaIntakes, chinaOffers } from "@/lib/china-2027";
+import { chinaProgrammeType } from "@/lib/program-presentation";
 import { PageShell } from "@/components/layout/page-shell";
 import {
   ProgramCompareBar,
@@ -42,6 +43,7 @@ type ProgramsDirectoryProps = {
   filters: PublicProgramFilters;
   list: PublicProgramList;
   selectedIds: string[];
+  universityOptions: { id: string; name: string; country: string }[];
 };
 
 function universityKeywords(programs: PublicProgramCard[], locale: Locale) {
@@ -110,6 +112,7 @@ export function ProgramsDirectory({
   filters,
   list,
   selectedIds,
+  universityOptions,
 }: ProgramsDirectoryProps) {
   const bn = locale === "bn";
   const china = filters.country === "china";
@@ -154,6 +157,9 @@ export function ProgramsDirectory({
       key: "scholarship",
       label: bn ? "স্কলারশিপের সুযোগ" : "Scholarship options",
     });
+  for (const [key, value] of Object.entries({ type: filters.type, duration: filters.duration, csca: filters.csca, ieltsWaiver: filters.ieltsWaiver ? (bn ? "IELTS বিকল্প ইংরেজি ডিগ্রি" : "IELTS: prior English degree accepted") : "", feeMin: filters.feeMin === undefined ? "" : `CNY ≥ ${filters.feeMin}/year`, feeMax: filters.feeMax === undefined ? "" : `CNY ≤ ${filters.feeMax}/year` })) {
+    if (value) chips.push({ key: key as RemovableProgramFilter, label: value });
+  }
   const grouped = new Map<string, typeof list.rows>();
   for (const program of list.rows) {
     const key = `${program.country}:${program.universityName}`;
@@ -235,7 +241,9 @@ export function ProgramsDirectory({
             levels={publicProgramLevels}
             chinaLevels={chinaLevels}
             intakes={chinaIntakes}
-            universities={chinaInstitutions}
+            universities={universityOptions}
+            durations={[...new Set(chinaOffers.filter((o) => !filters.level || (o.categories ?? [o.level]).includes(filters.level as typeof o.level)).map((o) => o.duration))].sort()}
+            types={[...new Set(chinaOffers.filter((o) => !filters.level || (o.categories ?? [o.level]).includes(filters.level as typeof o.level)).map(chinaProgrammeType))]}
           />
           <div id="program-results" className={styles.results}>
             {chips.length ? (
@@ -279,6 +287,7 @@ export function ProgramsDirectory({
                       : "universities"}
                 </h2>
                 <p>
+                  {list.programmeTotal !== undefined ? `${number(list.programmeTotal)} ${bn ? "টি প্রোগ্রাম · " : "programmes · "}` : ""}
                   {list.total
                     ? bn
                       ? number(list.total) +
@@ -363,6 +372,7 @@ export function ProgramsDirectory({
                               program={program}
                               locale={locale}
                               dict={dict}
+                              returnTo={publicProgramsHref(locale, { ...filters, ids: selectedIds })}
                             />
                           </li>
                         ))}

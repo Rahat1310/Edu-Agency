@@ -9,6 +9,9 @@ import { PROGRAMS_CACHE_TAG } from "@/lib/programs-public";
  */
 export function revalidatePublicPrograms(programId?: string) {
   revalidateTag(PROGRAMS_CACHE_TAG);
+  revalidatePath("/");
+  revalidatePath("/bn");
+  revalidatePath("/en");
   revalidatePath("/programs");
   revalidatePath("/en/programs");
   revalidatePath("/bn/programs");

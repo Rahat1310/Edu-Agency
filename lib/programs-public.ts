@@ -1,6 +1,9 @@
 import { and, asc, eq, ilike, inArray, ne, or, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { createHash } from "node:crypto";
+import { institutionMatches, universitySlug } from "@/lib/university-identity";
+import { matchesProgramSearch } from "@/lib/program-search";
+import { paginateUniversities } from "@/lib/program-pagination";
 import {
   filterMalaysiaProgrammes,
   getMalaysiaProgramme,
@@ -11,6 +14,7 @@ import {
 } from "@/lib/malaysia";
 import {
   chinaOffers,
+  chinaInstitutions,
   chinaOfferProgram,
   filterChinaOffers,
   getChinaOffer,
@@ -57,6 +61,12 @@ export type PublicProgramFilters = {
   university?: string;
   language?: string;
   scholarship?: boolean;
+  type?: string;
+  duration?: string;
+  csca?: "required" | "not_required" | "unknown" | "";
+  ieltsWaiver?: boolean;
+  feeMin?: number;
+  feeMax?: number;
 };
 
 export type PublicProgramCard = {
@@ -71,6 +81,16 @@ export type PublicProgramCard = {
   tuitionDisplay?: string;
   catalogueLevel?: string;
   comparisonFeeDisplay?: string;
+  universityId?: string;
+  city?: string | null;
+  duration?: string | null;
+  language?: string | null;
+  tuitionPeriod?: string | null;
+  tuitionBasis?: string | null;
+  applicationDeadline?: string | null;
+  csca?: "required" | "not_required" | "unknown";
+  ieltsRequirements?: string | null;
+  accommodation?: string | null;
 };
 
 export type PublicProgramDetail = PublicProgramCard & {
@@ -83,6 +103,7 @@ export type PublicProgramList = {
   total: number;
   page: number;
   pageCount: number;
+  programmeTotal?: number;
 };
 
 export function parsePublicCountry(
@@ -92,7 +113,7 @@ export function parsePublicCountry(
     return "";
   }
 
-  return countryAliases[value] ?? "";
+  return countryAliases[value.trim().toLowerCase()] ?? "";
 }
 
 export function parsePublicLevel(value: string | undefined): ProgramLevel | "" {
@@ -113,10 +134,17 @@ export function parsePublicProgramFilters(input: {
   university?: string;
   language?: string;
   scholarship?: string;
+  type?: string;
+  duration?: string;
+  csca?: string;
+  ieltsWaiver?: string;
+  feeMin?: string;
+  feeMax?: string;
 }): PublicProgramFilters {
   const page = Number.parseInt(input.page ?? "1", 10);
   const country = parsePublicCountry(input.country);
   const university = (input.university ?? "").trim().slice(0, 200);
+  const amount = (value?: string) => value?.trim() && Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : undefined;
 
   return {
     country,
@@ -124,7 +152,16 @@ export function parsePublicProgramFilters(input: {
     field: (input.field ?? "").trim().slice(0, 200),
     page: Number.isFinite(page) && page > 0 ? page : 1,
     ...parseChinaOfferFilters({ ...input, country }),
+    intake: (input.intake ?? "").trim().slice(0, 100),
+    language: ["English", "Chinese"].includes(input.language ?? "") ? input.language : "",
+    scholarship: input.scholarship === "1",
     university,
+    type: (input.type ?? "").trim().slice(0, 100),
+    duration: (input.duration ?? "").trim().slice(0, 200),
+    csca: ["required", "not_required", "unknown"].includes(input.csca ?? "") ? input.csca as PublicProgramFilters["csca"] : "",
+    ieltsWaiver: input.ieltsWaiver === "1",
+    feeMin: amount(input.feeMin),
+    feeMax: amount(input.feeMax),
   };
 }
 
@@ -176,6 +213,34 @@ const cardColumns = {
   intakeMonths: programs.intakeMonths,
 };
 
+// Public rows only. One shared database read per cache period rather than a
+// count and full catalogue read for every filter, page and comparison request.
+export const getPublishedDatabasePrograms = unstable_cache(async () => {
+  return db.select({ ...cardColumns, requirements: programs.requirements, scholarshipInfo: programs.scholarshipInfo })
+    .from(programs).where(and(eq(programs.isPublished, true), ne(programs.country, "china")))
+    .then((rows) => rows.filter((row) => !retiredMalaysiaIds.includes(row.id)));
+}, ["published-database-programs-phase2-v1"], { tags: [PROGRAMS_CACHE_TAG], revalidate: PROGRAMS_REVALIDATE_SECONDS });
+
+export async function getPublicUniversityOptions(country?: ProgramCountry | "") {
+  const options = [
+    ...chinaInstitutions.map((i) => ({ ...i, country: "china" as const })),
+    ...malaysiaCatalogue.institutions.filter((i) => i.kind !== "school").map((i) => ({ id: i.id, name: i.name, country: "malaysia" as const })),
+  ];
+  const database = country === "china" ? [] : await getPublishedDatabasePrograms();
+  return [...new Map([...options, ...database.map((row) => ({ id: universitySlug(row.universityName), name: row.universityName, country: row.country }))].map((i) => [`${i.country}:${i.id}`, i])).values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function filterDatabasePrograms(rows: PublicProgramDetail[], filters: Partial<PublicProgramFilters>) {
+  // The database has no teaching language, fee period, exam status or
+  // structured award fields. Unknown data cannot satisfy these filters.
+  if (filters.language || filters.scholarship || filters.type || filters.duration || filters.csca || filters.ieltsWaiver || filters.feeMin !== undefined || filters.feeMax !== undefined) return [];
+  return rows.filter((row) => (!filters.country || row.country === filters.country) &&
+    (!filters.level || row.level === filters.level) &&
+    (!filters.intake || row.intakeMonths?.includes(filters.intake)) &&
+    institutionMatches({ id: universitySlug(row.universityName), name: row.universityName, country: row.country }, filters.university) &&
+    matchesProgramSearch(filters.field, [row.field, row.universityName]));
+}
+
 async function queryPublishedProgramPage(
   filters: PublicProgramFilters,
 ): Promise<PublicProgramList> {
@@ -183,72 +248,16 @@ async function queryPublishedProgramPage(
     ...filterChinaOffers(filters).map(chinaOfferProgram),
     ...filterMalaysiaProgrammes(filters).map(malaysiaProgrammeCard),
   ];
-  const curatedOnly =
-    filters.country === "china" || hasChinaOnlyFilters(filters);
-  const where = and(publishedWhere(filters), ne(programs.country, "china"));
-  const countRows = curatedOnly
-    ? [{ total: 0 }]
-    : await db
-        .select({ total: sql<number>`cast(count(*) as int)` })
-        .from(programs)
-        .where(where);
-  const databaseTotal = countRows[0]?.total ?? 0;
-  const rows = curatedOnly
-    ? []
-    : await db
-        .select(cardColumns)
-        .from(programs)
-        .where(where)
-        .orderBy(
-          sql`${programs.universityName} COLLATE "C"`,
-          sql`${programs.field} COLLATE "C"`,
-          asc(programs.id),
-        )
-        .limit(databaseTotal);
-  const merged = [...rows, ...curated].sort((a, b) =>
-    a.universityName < b.universityName
-      ? -1
-      : a.universityName > b.universityName
-        ? 1
-        : a.field < b.field
-          ? -1
-          : a.field > b.field
-            ? 1
-            : a.id < b.id
-              ? -1
-              : a.id > b.id
-                ? 1
-                : 0,
-  );
-
-  const universities = [
-    ...new Set(merged.map((row) => `${row.country}:${row.universityName}`)),
-  ];
-  const total = universities.length;
-  const pageCount = Math.max(1, Math.ceil(total / PUBLIC_PROGRAM_PAGE_SIZE));
-  const page = Math.min(filters.page, pageCount);
-  const visible = new Set(
-    universities.slice(
-      (page - 1) * PUBLIC_PROGRAM_PAGE_SIZE,
-      page * PUBLIC_PROGRAM_PAGE_SIZE,
-    ),
-  );
-
-  return {
-    rows: merged.filter((row) =>
-      visible.has(`${row.country}:${row.universityName}`),
-    ),
-    total,
-    page,
-    pageCount,
-  };
+  const curatedOnly = filters.country === "china" || hasChinaOnlyFilters(filters);
+  const rows = curatedOnly ? [] : filterDatabasePrograms(await getPublishedDatabasePrograms(), filters);
+  return paginateUniversities([...rows, ...curated], filters.page, PUBLIC_PROGRAM_PAGE_SIZE);
 }
 
 export function getPublishedProgramPage(filters: PublicProgramFilters) {
   return unstable_cache(
     () => queryPublishedProgramPage(filters),
     [
-      "published-university-page-exact-university-v3",
+      "published-university-page-phase2-v1",
       CHINA_CATALOG_VERSION,
       filters.country,
       filters.level,
@@ -258,6 +267,7 @@ export function getPublishedProgramPage(filters: PublicProgramFilters) {
       filters.intake ?? "",
       filters.language ?? "",
       String(filters.scholarship ?? false),
+      JSON.stringify([filters.type, filters.duration, filters.csca, filters.ieltsWaiver, filters.feeMin, filters.feeMax]),
     ],
     {
       tags: [PROGRAMS_CACHE_TAG],
@@ -306,59 +316,39 @@ async function queryPublishedProgramsByUniversity(
   universityName: string,
   excludeId?: string,
   limit: number = 8,
+  country?: ProgramCountry,
 ): Promise<PublicProgramCard[]> {
-  const curated = chinaOffers.filter(
-    (offer) => offer.university === universityName && offer.id !== excludeId,
-  );
+  const curated = filterChinaOffers({ university: universityName, country });
   if (
     curated.length ||
     chinaOffers.some((offer) => offer.university === universityName)
   )
-    return curated.slice(0, limit).map(chinaOfferProgram);
-  const malaysia = malaysiaProgrammes.filter(
-    (p) =>
-      malaysiaCatalogue.institutions.find((i) => i.id === p.institutionId)
-        ?.name === universityName,
-  );
+    return curated.filter((offer) => offer.id !== excludeId).slice(0, limit).map(chinaOfferProgram);
+  const malaysia = filterMalaysiaProgrammes({ university: universityName, country });
   if (malaysia.length)
     return malaysia
       .filter((p) => p.id !== excludeId)
       .slice(0, limit)
       .map(malaysiaProgrammeCard);
-  const conditions = [
-    eq(programs.universityName, universityName),
-    eq(programs.isPublished, true),
-    sql`${programs.id} not in (${sql.join(
-      retiredMalaysiaIds.map((id) => sql`${id}::uuid`),
-      sql`, `,
-    )})`,
-  ];
-
-  if (excludeId) {
-    conditions.push(sql`${programs.id} != ${excludeId}`);
-  }
-
-  return db
-    .select(cardColumns)
-    .from(programs)
-    .where(and(...conditions))
-    .orderBy(asc(programs.field))
-    .limit(limit);
+  return filterDatabasePrograms(await getPublishedDatabasePrograms(), { university: universityName, country })
+    .filter((row) => row.id !== excludeId).sort((a, b) => a.field.localeCompare(b.field)).slice(0, limit);
 }
 
 export function getPublishedProgramsByUniversity(
   universityName: string,
   excludeId?: string,
   limit: number = 8,
+  country?: ProgramCountry,
 ) {
   return unstable_cache(
-    () => queryPublishedProgramsByUniversity(universityName, excludeId, limit),
+    () => queryPublishedProgramsByUniversity(universityName, excludeId, limit, country),
     [
       "published-programs-by-university",
       CHINA_CATALOG_VERSION,
       universityName,
       excludeId ?? "",
       String(limit),
+      country ?? "",
     ],
     {
       tags: [PROGRAMS_CACHE_TAG],
@@ -378,7 +368,7 @@ async function queryPublishedProgramsByIds(
     (id) =>
       !getChinaOffer(id) &&
       !getMalaysiaProgramme(id) &&
-      !retiredMalaysiaIds.includes(id),
+      !retiredMalaysiaIds.includes(id) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id),
   );
   const rows = legacyIds.length
     ? await db
@@ -415,7 +405,7 @@ async function queryPublishedProgramsByIds(
 }
 
 export function getPublishedProgramsByIds(ids: readonly string[]) {
-  const requested = [...ids];
+  const requested = [...new Set(ids)].slice(0, 3);
 
   return unstable_cache(
     () => queryPublishedProgramsByIds(requested),

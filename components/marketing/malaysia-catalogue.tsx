@@ -13,7 +13,13 @@ import {
   malaysiaInstitutions,
   malaysiaProgrammes,
   getMalaysiaSchedules,
+  malaysiaSelectionMatches,
+  resolveMalaysiaInstitution,
 } from "@/lib/malaysia";
+import { matchesProgramSearch } from "@/lib/program-search";
+import { programDetailHref } from "@/lib/program-navigation";
+import { getWhatsAppHref, programmeEnquiryMessage } from "@/lib/whatsapp";
+import { ProgramReturnNavigation } from "./program-return-navigation";
 import type {
   MalaysiaInstitution,
   MalaysiaProgramme,
@@ -28,6 +34,7 @@ export type MalaysiaQuery = {
   intake?: string;
   page?: string;
   ids?: string;
+  duration?: string;
 };
 export const malaysiaInstitutionPath = (id: string) =>
   `/destinations/malaysia/universities/${id}`;
@@ -57,20 +64,13 @@ const select = (
 );
 function matches(p: MalaysiaProgramme, query: MalaysiaQuery) {
   const inst = malaysiaInstitutions.find((i) => i.id === p.institutionId)!;
-  const needle = (query.field ?? "").trim().toLowerCase();
   return (
     (!query.level || p.level === query.level) &&
     (!query.mode || p.mode === query.mode) &&
     (!query.intake || p.intakes.includes(query.intake)) &&
-    (!query.university ||
-      [inst.id, inst.name, ...inst.aliases].some((x) =>
-        x.toLowerCase().includes(query.university!.toLowerCase()),
-      )) &&
-    (!needle ||
-      [p.title, p.code, p.campus, p.provider, inst.name, ...inst.aliases]
-        .join(" ")
-        .toLowerCase()
-        .includes(needle))
+    (!query.duration || p.duration === query.duration) &&
+    (!query.university || malaysiaSelectionMatches(p, query.university)) &&
+    matchesProgramSearch(query.field, [p.title, p.code, p.campus, p.provider, inst.name, ...inst.aliases])
   );
 }
 export function MalaysiaCatalogue({
@@ -81,6 +81,10 @@ export function MalaysiaCatalogue({
   query?: MalaysiaQuery;
 }) {
   const c = malaysiaCopy(locale);
+  const institutionHref = (id: string) => {
+    const params = new URLSearchParams(Object.entries(query).filter(([key, value]) => Boolean(value) && key !== "page") as [string, string][]);
+    return localizedHref(malaysiaInstitutionPath(id), locale) + (params.size ? `?${params}` : "");
+  };
   const filtered = malaysiaInstitutions.filter((i) =>
     i.kind === "reference"
       ? !query.level &&
@@ -89,11 +93,7 @@ export function MalaysiaCatalogue({
             .join(" ")
             .toLowerCase()
             .includes(query.field.toLowerCase())) &&
-        (!query.university ||
-          [i.id, i.name, ...i.aliases]
-            .join(" ")
-            .toLowerCase()
-            .includes(query.university.toLowerCase()))
+        (!query.university || resolveMalaysiaInstitution(query.university, "malaysia")?.id === i.id)
       : malaysiaProgrammes.some(
           (p) => p.institutionId === i.id && matches(p, query),
         ),
@@ -108,7 +108,7 @@ export function MalaysiaCatalogue({
           ← {locale === "bn" ? "সব দেশের প্রোগ্রাম" : "All countries"}
         </Link>
         <p className="mt-8 text-sm font-bold tracking-widest text-orange-700 uppercase">
-          Malaysia · {malaysiaInstitutions.length}{" "}
+          Malaysia · {filtered.filter((i) => i.kind !== "school").length}{" "}
           {locale === "bn" ? "প্রতিষ্ঠান" : "institutions"}
         </p>
         <h1 className="font-heading mt-3 max-w-4xl text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
@@ -157,12 +157,14 @@ export function MalaysiaCatalogue({
             locale,
             true,
           )}
+          <label className="text-sm font-semibold">{locale === "bn" ? "বিশ্ববিদ্যালয়" : "University"}<select className={input} name="university" defaultValue={query.university ?? ""}><option value="">{c.all}</option>{query.university && !malaysiaInstitutions.some((i) => i.id === query.university) && <option value={query.university}>{query.university}</option>}{malaysiaInstitutions.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
+          {select("intake", c.intake, query.intake, [...new Set(malaysiaProgrammes.flatMap((p) => p.intakes))].sort(), locale)}
+          {select("mode", c.mode, query.mode, [...new Set(malaysiaProgrammes.flatMap((p) => p.mode ? [p.mode] : []))].sort(), locale)}
+          {select("duration", c.duration, query.duration, [...new Set(malaysiaProgrammes.flatMap((p) => p.duration ? [p.duration] : []))].sort(), locale)}
+          {query.ids && <input type="hidden" name="ids" value={query.ids} />}
           <button className={`${button} self-end`} type="submit">
             {c.apply}
           </button>
-          {query.university && (
-            <input type="hidden" name="university" value={query.university} />
-          )}
           <Link
             className="focus-ring min-h-11 py-2 text-sm font-semibold text-orange-700 underline"
             href={localizedHref("/programs?country=malaysia", locale)}
@@ -200,7 +202,7 @@ export function MalaysiaCatalogue({
                         <Link
                           className="focus-ring block min-h-11 text-slate-900 hover:text-orange-700"
                           href={localizedHref(
-                            malaysiaInstitutionPath(i.id),
+                            institutionHref(i.id),
                             locale,
                           )}
                         >
@@ -210,7 +212,7 @@ export function MalaysiaCatalogue({
                       <p className="mt-3 text-sm text-slate-600">
                         {i.kind === "reference"
                           ? c.reference
-                          : `${rows.length} ${c.programmes}`}
+                          : `${rows.filter((p) => matches(p, query)).length} ${c.programmes}`}
                       </p>
                       <p className="mt-3 text-sm leading-6 text-slate-600">
                         {[
@@ -224,7 +226,7 @@ export function MalaysiaCatalogue({
                       <Link
                         className="focus-ring mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-bold text-orange-700"
                         href={localizedHref(
-                          malaysiaInstitutionPath(i.id),
+                          institutionHref(i.id),
                           locale,
                         )}
                       >
@@ -273,7 +275,7 @@ export function MalaysiaInstitutionPage({
     return `${localizedHref(malaysiaInstitutionPath(institution.id), locale)}?${params}`;
   };
   return (
-    <article className="bg-slate-50 py-12 sm:py-20">
+    <article id="program-results" className="bg-slate-50 py-12 sm:py-20">
       <PageShell>
         <Link
           className="focus-ring inline-flex min-h-11 items-center font-bold text-orange-700"
@@ -403,7 +405,7 @@ export function MalaysiaInstitutionPage({
                           <h3 className="mt-2 text-lg leading-7 font-bold">
                             <Link
                               className="focus-ring text-slate-900 hover:text-orange-700"
-                              href={localizedHref(`/programs/${p.id}`, locale)}
+                              href={programDetailHref(locale, p.id, href(page))}
                             >
                               {p.title}
                             </Link>
@@ -415,7 +417,7 @@ export function MalaysiaInstitutionPage({
                           </p>
                           <Link
                             className="focus-ring mt-3 inline-flex min-h-11 items-center text-sm font-bold text-orange-700"
-                            href={localizedHref(`/programs/${p.id}`, locale)}
+                            href={programDetailHref(locale, p.id, href(page))}
                           >
                             {c.fees} →
                           </Link>
@@ -557,6 +559,7 @@ export function MalaysiaProgrammeDetail({
   return (
     <article className="bg-slate-50 py-12 sm:py-20">
       <PageShell className="max-w-5xl">
+        <ProgramReturnNavigation locale={locale} programId={p.id} fallback={localizedHref(malaysiaInstitutionPath(i.id), locale)} />
         <Link
           className="focus-ring inline-flex min-h-11 items-center font-bold text-orange-700"
           href={localizedHref(malaysiaInstitutionPath(i.id), locale)}
@@ -602,6 +605,7 @@ export function MalaysiaProgrammeDetail({
             {c.assessment}
           </Link>
           <MalaysiaCompare id={p.id} locale={locale} />
+          <a className="focus-ring ml-4 inline-flex min-h-11 items-center font-bold text-emerald-800 underline" target="_blank" rel="noreferrer" href={getWhatsAppHref(programmeEnquiryMessage(locale, { university: i.name, programme: p.title, intake: p.intakes.join(" / "), country: locale === "bn" ? "মালয়েশিয়া" : "Malaysia" }))}>{locale === "bn" ? "WhatsApp-এ কাউন্সেলরের সঙ্গে কথা বলুন" : "Contact counsellor on WhatsApp"}</a>
         </div>
         <div className="mt-7 rounded-xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600">
           <p>{c.dated}</p>

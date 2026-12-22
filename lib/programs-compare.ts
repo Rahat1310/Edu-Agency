@@ -63,8 +63,10 @@ export function toggleCompareId(
 export function compareProgramsHref(
   locale: Locale,
   ids: readonly string[],
+  returnTo?: string,
 ): string {
   const serialized = serializeCompareIds(ids);
   const path = localizedHref("/programs/compare", locale);
-  return serialized ? `${path}?${COMPARE_IDS_PARAM}=${serialized}` : path;
+  const url = serialized ? `${path}?${COMPARE_IDS_PARAM}=${serialized}` : path;
+  return returnTo ? `${url}${serialized ? "&" : "?"}${new URLSearchParams({ returnTo })}` : url;
 }

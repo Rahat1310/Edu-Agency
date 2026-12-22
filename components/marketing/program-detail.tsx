@@ -10,15 +10,15 @@ import { costCalculatorHref } from "@/lib/costs/href";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
-import {
-  programCountryLabels,
-  programLevelLabels,
-} from "@/lib/programs-labels";
 import type {
   PublicProgramCard,
   PublicProgramDetail,
 } from "@/lib/programs-public";
-import { getWhatsAppHref } from "@/lib/whatsapp";
+import { getWhatsAppHref, programmeEnquiryMessage } from "@/lib/whatsapp";
+import { ProgramReturnNavigation } from "./program-return-navigation";
+import { publicProgramsHref } from "@/lib/programs-href";
+import { programCountryText, programLevelText } from "@/lib/programs-directory";
+import { publishedFee } from "@/lib/program-presentation";
 
 type ProgramDetailProps = {
   program: PublicProgramDetail;
@@ -46,15 +46,16 @@ export function ProgramDetail({
   if (chinaOffer)
     return <ChinaOfferDetail offer={chinaOffer} locale={locale} />;
   const intake = program.intakeMonths?.filter(Boolean) ?? [];
-  const countryName = programCountryLabels[program.country];
-  const levelName = programLevelLabels[program.level];
+  const countryName = programCountryText(program.country, locale);
+  const levelName = programLevelText(program.level, locale);
 
-  const whatsappMessage = `Hello, I would like guidance about studying ${program.field} at ${program.universityName} in ${countryName}. Please evaluate my academic eligibility.`;
+  const whatsappMessage = programmeEnquiryMessage(locale, { university: program.universityName, programme: program.field, country: countryName, intake: intake.join(" / ") });
   const whatsappHref = getWhatsAppHref(whatsappMessage);
 
   return (
     <article className="py-10 sm:py-16">
       <PageShell className="max-w-4xl">
+        <ProgramReturnNavigation locale={locale} programId={program.id} fallback={publicProgramsHref(locale, { country: program.country, university: program.universityId ?? program.universityName })} />
         {/* Breadcrumb / Navigation */}
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
           <Link
@@ -146,14 +147,11 @@ export function ProgramDetail({
                   : "(Annual estimate)"
                 : locale === "bn"
                   ? "(বার্ষিক)"
-                  : "(Annual)"}
+                  : "(Fee period not published)"}
             </dt>
             <dd className="mt-2">
               <p className="font-heading text-2xl font-black text-slate-900 tabular-nums">
-                {program.tuitionAmount}{" "}
-                <span className="text-base font-bold text-slate-600">
-                  {program.tuitionCurrency}
-                </span>
+                {publishedFee(program.tuitionAmount, program.tuitionCurrency, locale, program.tuitionPeriod ?? undefined)}
               </p>
               <Link
                 href={costCalculatorHref(locale, {
@@ -186,7 +184,7 @@ export function ProgramDetail({
                   ? locale === "bn"
                     ? "কোর্স ও স্কলারশিপে আবেদনের শেষ তারিখ আমাদের টিমের কাছ থেকে জেনে নিন।"
                     : "Contact our team for course and scholarship application deadlines."
-                  : "Applications open 4-6 months prior to session commencement"}
+                  : locale === "bn" ? "আবেদনের তারিখ জানতে কাউন্সেলরের সঙ্গে কথা বলুন।" : "Contact a counsellor to confirm application dates."}
               </p>
             </dd>
           </div>

@@ -19,6 +19,8 @@ import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
 import type { SuccessStoryView } from "@/lib/success-stories/featured";
 import { getWhatsAppHref } from "@/lib/whatsapp";
+import { featuredUniversitySummaries } from "@/lib/featured-university-programs";
+import { getPublishedDatabasePrograms } from "@/lib/programs-public";
 
 type HomePageProps = {
   locale: Locale;
@@ -27,13 +29,14 @@ type HomePageProps = {
   storiesOffset?: number;
 };
 
-export function HomePage({
+export async function HomePage({
   locale,
   dict,
   stories = [],
   storiesOffset = 0,
 }: HomePageProps) {
   const whatsappHref = getWhatsAppHref(dict.chrome.whatsappMessage);
+  const universities = featuredUniversitySummaries(await getPublishedDatabasePrograms());
 
   return (
     <>
@@ -167,7 +170,7 @@ export function HomePage({
       </section>
 
       {/* Featured Partner Universities Section */}
-      <FeaturedUniversities locale={locale} dict={dict} />
+      <FeaturedUniversities locale={locale} dict={dict} universities={universities} />
 
       {/* Show verified published stories only; never fall back to placeholders. */}
       {SUCCESS_STORIES_ENABLED && stories.length > 0 ? (

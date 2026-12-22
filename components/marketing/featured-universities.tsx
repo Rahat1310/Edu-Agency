@@ -22,10 +22,7 @@ import type { DestinationSlug } from "@/lib/destinations";
 import type { Locale } from "@/lib/i18n/config";
 import { localizedHref } from "@/lib/i18n/paths";
 import type { Dictionary } from "@/lib/i18n/types";
-import {
-  FEATURED_UNIVERSITIES,
-  type FeaturedUniversity,
-} from "@/lib/universities-data";
+import type { FeaturedUniversitySummary } from "@/lib/featured-university-programs";
 import {
   universityDestinationVisuals,
   universityVisuals,
@@ -57,9 +54,11 @@ function studyAreaLabel(major: string) {
 export function FeaturedUniversities({
   locale,
   dict,
+  universities,
 }: {
   locale: Locale;
   dict: Dictionary;
+  universities: FeaturedUniversitySummary[];
 }) {
   const [activeFilter, setActiveFilter] = useState<FilterTab>("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_ROWS_COUNT);
@@ -85,8 +84,8 @@ export function FeaturedUniversities({
 
   const filteredUniversities =
     activeFilter === "all"
-      ? FEATURED_UNIVERSITIES
-      : FEATURED_UNIVERSITIES.filter((uni) => uni.country === activeFilter);
+      ? universities
+      : universities.filter((uni) => uni.country === activeFilter);
 
   const visibleUniversities = filteredUniversities.slice(0, visibleCount);
   const hasMore = filteredUniversities.length > visibleCount;
@@ -155,8 +154,8 @@ export function FeaturedUniversities({
             const isActive = activeFilter === tab.id;
             const count =
               tab.id === "all"
-                ? FEATURED_UNIVERSITIES.length
-                : FEATURED_UNIVERSITIES.filter((u) => u.country === tab.id)
+                ? universities.length
+                : universities.filter((u) => u.country === tab.id)
                     .length;
 
             return (
@@ -258,7 +257,7 @@ export function FeaturedUniversities({
               <p className="mt-1 text-sm text-slate-600">
                 {locale === "bn"
                   ? "আমাদের প্রোগ্রামের ডিরেক্টরিতে টিউশন ফি, ভর্তির যোগ্যতা ও ডেডলাইনসহ বিস্তারিত তথ্য দেখুন।"
-                  : "Filter our complete directory of 120+ accredited bachelor's & master's programs with published tuition & requirements."}
+                  : "Explore published programmes, compare fee periods and review each offer’s entry requirements."}
               </p>
             </div>
 
@@ -267,7 +266,7 @@ export function FeaturedUniversities({
                 href={localizedHref("/programs", locale)}
                 className="btn-sunset focus-ring inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-sm"
               >
-                <span>{dict.home.universitiesViewAllCta}</span>
+                <span>{locale === "bn" ? "সব প্রোগ্রাম দেখুন" : "Explore all programmes"}</span>
                 <ArrowRight className="size-4" />
               </Link>
               <Link
@@ -292,7 +291,7 @@ function UniversityCard({
   index,
   ref,
 }: {
-  uni: FeaturedUniversity;
+  uni: FeaturedUniversitySummary;
   locale: Locale;
   dict: Dictionary;
   index: number;
@@ -304,7 +303,7 @@ function UniversityCard({
   const ranking = isBn ? uni.rankingBadge.bn : uni.rankingBadge.en;
   const city = isBn ? uni.city.bn : uni.city.en;
   const descriptor =
-    uni.country === "malaysia" || ranking.includes(city)
+    ranking.includes(city)
       ? ranking
       : `${city} · ${ranking}`;
   const scholarship = isBn ? uni.scholarshipInfo.bn : uni.scholarshipInfo.en;
@@ -368,6 +367,8 @@ function UniversityCard({
             <span key={major}>{studyAreaLabel(major)}</span>
           ))}
         </div>
+        {uni.degreeLevels.en && <p className={styles.descriptor}>{isBn ? uni.degreeLevels.bn : uni.degreeLevels.en}</p>}
+        <p className={styles.descriptor}>{isBn ? uni.intakeLabel.bn : uni.intakeLabel.en}</p>
         <details className={styles.scholarship}>
           <summary>
             <span className={styles.scholarshipIcon}>
@@ -400,7 +401,7 @@ function UniversityCard({
         </details>
         <div className={styles.featuredFooter}>
           <div className={styles.tuition}>
-            <span>{dict.home.universitiesEstTuitionLabel}</span>
+            <span>{isBn ? "টিউশন" : "Tuition"}</span>
             <strong>{tuition}</strong>
           </div>
           <Link

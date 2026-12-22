@@ -52,7 +52,7 @@ function MalaysiaCompareControl({
       {ids.length > 0 && (
         <Link
           className="focus-ring inline-flex min-h-11 items-center font-bold text-orange-700 underline"
-          href={compareProgramsHref(locale, ids)}
+          href={compareProgramsHref(locale, ids, `${pathname}?${search}`)}
         >
           {copy.compareNow} ({ids.length}/3)
         </Link>

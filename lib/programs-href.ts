@@ -24,6 +24,12 @@ export function publicProgramsHref(
   if (filters.university) params.set("university", filters.university);
   if (filters.language) params.set("language", filters.language);
   if (filters.scholarship) params.set("scholarship", "1");
+  if (filters.type) params.set("type", filters.type);
+  if (filters.duration) params.set("duration", filters.duration);
+  if (filters.csca) params.set("csca", filters.csca);
+  if (filters.ieltsWaiver) params.set("ieltsWaiver", "1");
+  if (filters.feeMin !== undefined) params.set("feeMin", String(filters.feeMin));
+  if (filters.feeMax !== undefined) params.set("feeMax", String(filters.feeMax));
 
   if (filters.page && filters.page > 1) {
     params.set("page", String(filters.page));

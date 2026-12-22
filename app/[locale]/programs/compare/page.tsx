@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { ProgramCompareTable } from "@/components/marketing/program-compare-table";
-import { getBdtRates } from "@/lib/fx/rates";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { resolveLocale } from "@/lib/i18n/resolve-locale";
 import { parseCompareIds } from "@/lib/programs-compare";
@@ -42,9 +41,6 @@ export default async function ProgramComparePage({
   const raw = await searchParams;
   const ids = parseCompareIds(first(raw.ids));
   const programs = ids.length === 0 ? [] : await getPublishedProgramsByIds(ids);
-  const rates = programs.some((p) => !p.tuitionDisplay)
-    ? await getBdtRates()
-    : null;
 
   return (
     <ProgramCompareTable
@@ -52,7 +48,7 @@ export default async function ProgramComparePage({
       dict={dict}
       programs={programs}
       requestedCount={ids.length}
-      rates={rates}
+      returnTo={first(raw.returnTo)}
     />
   );
 }

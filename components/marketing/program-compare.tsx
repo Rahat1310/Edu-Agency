@@ -33,6 +33,7 @@ type CompareContextValue = {
   toggle: (id: string) => void;
   clear: () => void;
   copy: ProgramCompareCopy;
+  returnTo: string;
 };
 
 const CompareContext = createContext<CompareContextValue | null>(null);
@@ -91,8 +92,8 @@ export function ProgramCompareProvider({
   }, [replaceSelection]);
 
   const value = useMemo(
-    () => ({ ids, blocked, toggle, clear, copy }),
-    [ids, blocked, toggle, clear, copy],
+    () => ({ ids, blocked, toggle, clear, copy, returnTo: publicProgramsHref(locale, { ...filters, ids }) }),
+    [ids, blocked, toggle, clear, copy, locale, filters],
   );
 
   return (
@@ -154,7 +155,7 @@ export function ProgramCompareBar({ locale }: { locale: Locale }) {
   }
 
   const count = compare.ids.length;
-  const href = compareProgramsHref(locale, compare.ids);
+  const href = compareProgramsHref(locale, compare.ids, compare.returnTo);
   const selectedLabel = compare.copy.selected
     .replace("{n}", String(count))
     .replace("{max}", String(COMPARE_PROGRAM_LIMIT));
