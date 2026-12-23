@@ -5,7 +5,6 @@ import { getSecurityHeaders } from "./lib/security-headers";
 import { SUCCESS_STORIES_ENABLED } from "./lib/features";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
   // Canonicalize external English URLs before middleware rewrites them to /en.
   // Doing both operations in middleware can re-enter the redirect on a rewrite.
   async redirects() {
@@ -70,6 +69,9 @@ const nextConfig: NextConfig = {
 export default function config(phase: string): NextConfig {
   return {
     ...nextConfig,
+    ...(process.env.CPANEL_STANDALONE_BUILD === "1"
+      ? { output: "standalone" as const }
+      : {}),
     // Production builds must not overwrite a running development server's files.
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
   };
