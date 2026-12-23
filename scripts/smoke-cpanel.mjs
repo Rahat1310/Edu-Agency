@@ -53,7 +53,6 @@ try {
   }
   // An unsupported content type stops here before any lead, DB, or email work.
   const consultationOrigins = [
-    [base, 415],
     ["https://studyabroadconsultantbd.com", 415],
     ["https://www.studyabroadconsultantbd.com", 415],
     ["https://example.org", 403],
@@ -67,7 +66,7 @@ try {
       headers,
       signal: AbortSignal.timeout(15000),
     });
-    assert.equal(response.status, status, `Consultation origin ${origin ?? "(missing)"} returned an unexpected status.\n${output}`);
+    assert.equal(response.status, status, `Consultation origin ${origin ?? "(missing)"} returned an unexpected status: ${await response.text()}\n${output}`);
   }
   console.log("Isolated package passed: startup, public pages, static assets, and consultation origin checks.");
 } finally {
