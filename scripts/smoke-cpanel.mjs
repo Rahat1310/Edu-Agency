@@ -51,7 +51,25 @@ try {
     const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(15000) });
     assert.equal(response.status, 200, `${path} failed.\n${output}`);
   }
-  console.log("Isolated package passed: app.js startup, public file, English/Bengali page, compiled static asset.");
+  // An unsupported content type stops here before any lead, DB, or email work.
+  const consultationOrigins = [
+    [base, 415],
+    ["https://studyabroadconsultantbd.com", 415],
+    ["https://www.studyabroadconsultantbd.com", 415],
+    ["https://example.org", 403],
+    [null, 403],
+  ];
+  for (const [origin, status] of consultationOrigins) {
+    const headers = new Headers({ "content-type": "text/plain" });
+    if (origin) headers.set("origin", origin);
+    const response = await fetch(`${base}/api/consultation`, {
+      method: "POST",
+      headers,
+      signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(response.status, status, `Consultation origin ${origin ?? "(missing)"} returned an unexpected status.\n${output}`);
+  }
+  console.log("Isolated package passed: startup, public pages, static assets, and consultation origin checks.");
 } finally {
   if (server.exitCode === null) server.kill("SIGTERM");
   await stopped;
