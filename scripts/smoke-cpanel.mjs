@@ -47,9 +47,16 @@ try {
   const staticRoot = join(temporary, "release/.next/static");
   const asset = findAsset(staticRoot);
   assert.ok(asset, "No compiled JS/CSS asset found.");
-  for (const path of ["/contact", "/bn/contact", `/_next/static/${relative(staticRoot, asset).split("\\").join("/")}`]) {
+  for (const path of ["/contact", "/bn/contact", "/consultation", `/_next/static/${relative(staticRoot, asset).split("\\").join("/")}`]) {
     const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(15000) });
     assert.equal(response.status, 200, `${path} failed.\n${output}`);
+  }
+  if (process.env.GITHUB_SHA) {
+    const response = await fetch(`${base}/cpanel-release.csv`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(response.status, 200, "The release marker must be public.");
+    assert.equal((await response.text()).trim(), process.env.GITHUB_SHA);
   }
   // An unsupported content type stops here before any lead, DB, or email work.
   const consultationOrigins = [

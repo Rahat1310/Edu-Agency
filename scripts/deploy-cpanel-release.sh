@@ -59,8 +59,8 @@ trap cleanup EXIT
 
 tar -xzf "$archive" -C "$staging" --no-same-owner --no-same-permissions
 if [[ ! -f "$staging/app.js" || ! -f "$staging/release/server.js" || ! -d "$staging/release/.next/static" ||
-      ! -f "$staging/release/public/cpanel-release.txt" ||
-      $(<"$staging/release/public/cpanel-release.txt") != "$commit_sha" ]]; then
+      ! -f "$staging/release/public/cpanel-release.csv" ||
+      $(<"$staging/release/public/cpanel-release.csv") != "$commit_sha" ]]; then
   echo "The archive does not contain the expected standalone release." >&2
   exit 1
 fi
@@ -81,7 +81,7 @@ touch -- "$restart"
 
 origin=(--silent --show-error --fail --http1.1 --max-time 8 --resolve "$site_host:443:$origin_ip")
 for attempt in {1..12}; do
-  if deployed=$(curl "${origin[@]}" "$site_url/cpanel-release.txt?run=$release_id" 2>/dev/null) &&
+  if deployed=$(curl "${origin[@]}" "$site_url/cpanel-release.csv?run=$release_id" 2>/dev/null) &&
     [[ "$deployed" == "$commit_sha" ]] &&
     [[ $(curl "${origin[@]}" -o /dev/null -w '%{http_code}' "$site_url/consultation" 2>/dev/null) == "200" ]]; then
     switch_started=0
