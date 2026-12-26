@@ -1,0 +1,9 @@
+{
+  "NEXT_PUBLIC_APP_URL": "https://studyabroadconsultantbd.com",
+  "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_Y3VycmVudC1zdGluZ3JheS03Mzc0LmNsZXJrLmFjY291bnRzLmRldiQ",
+  "NEXT_PUBLIC_CLERK_FRONTEND_API": "https://current-stingray-7374.clerk.accounts.dev",
+  "NEXT_PUBLIC_CLERK_SIGN_IN_URL": "/sign-in",
+  "NEXT_PUBLIC_CLERK_SIGN_UP_URL": "/sign-up",
+  "NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL": "/portal",
+  "NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL": "/portal"
+}

@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
 export default function config(phase: string): NextConfig {
   return {
     ...nextConfig,
+    ...(process.env.CPANEL_STANDALONE_BUILD === "1"
+      ? { output: "standalone" as const }
+      : {}),
     // Production builds must not overwrite a running development server's files.
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
   };
