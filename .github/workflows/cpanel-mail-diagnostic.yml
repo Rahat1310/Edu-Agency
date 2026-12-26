@@ -1,0 +1,26 @@
+name: Diagnose cPanel assessment email
+on:
+  push:
+    branches: [diagnostics/cpanel-assessment-mail]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 3
+    env:
+      CPANEL_HOST: '103.112.62.144'
+      CPANEL_PORT: '22'
+      CPANEL_USER: studyab1
+      CPANEL_APP_DIR: /home/studyab1/sac-live
+      SITE_URL: https://www.studyabroadconsultantbd.com
+      CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+      CPANEL_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+      CPANEL_SSH_PASSPHRASE: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read masked email configuration and outbox status
+        run: |
+          bash scripts/diagnose-cpanel-assessment-mail.sh
