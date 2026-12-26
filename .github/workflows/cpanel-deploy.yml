@@ -84,7 +84,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && vars.CPANEL_AUTO_DEPLOY == 'true'
+    if: github.ref == 'refs/heads/main' && vars.CPANEL_AUTO_DEPLOY != 'false'
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     concurrency:
