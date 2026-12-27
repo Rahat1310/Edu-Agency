@@ -1,0 +1,122 @@
+name: Deploy to HostingBangladesh
+
+on:
+  push:
+    branches: [main, automation/cpanel-auto-deploy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CPANEL_HOST: '103.112.62.144'
+  CPANEL_PORT: '22'
+  CPANEL_USER: studyab1
+  CPANEL_APP_DIR: /home/studyab1/sac-live
+  SITE_URL: https://www.studyabroadconsultantbd.com
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies and build
+        run: |
+          find . -maxdepth 1 -type f -name '.env*' -delete
+          npm ci
+          node scripts/build-cpanel.mjs
+      - name: Package and test the standalone application
+        run: |
+          node scripts/package-cpanel.mjs
+          printf '%s\n' "$GITHUB_SHA" > .deployment/cpanel/release/public/cpanel-release.csv
+          node scripts/smoke-cpanel.mjs
+      - uses: actions/upload-artifact@v4
+        id: artifact
+        with:
+          name: cpanel-standalone-node24-linux
+          path: .deployment/cpanel/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record the fallback download
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        run: printf '[Download cPanel deployment ZIP](%s)\n' "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
+
+  ssh-check:
+    if: github.ref == 'refs/heads/automation/cpanel-auto-deploy'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check hosting access and the site
+        env:
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+          CPANEL_SSH_PASSPHRASE: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          source scripts/cpanel-ssh.sh
+          printf 'pwd\n' | sftp "${options[@]}" -P "$CPANEL_PORT" -b - "$target"
+          ssh "${options[@]}" -p "$CPANEL_PORT" "$target" bash -s -- "$CPANEL_USER" "$CPANEL_APP_DIR" "$SITE_URL" "$CPANEL_HOST" <<'HOST_CHECK'
+          set -euo pipefail
+          [[ $(whoami) == "$1" ]]
+          [[ -w "$2" && -f "$2/app.js" && -f "$2/release/server.js" ]]
+          command -v tar curl mktemp readlink >/dev/null
+          host=${3#https://}
+          status=$(curl --silent --show-error --fail --http1.1 --max-time 15 \
+            --resolve "$host:443:$4" -o /dev/null -w '%{http_code}' "$3/consultation")
+          [[ "$status" == "200" ]]
+          echo "SSH, app directory, and live consultation HTTPS checks passed."
+          HOST_CHECK
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.CPANEL_AUTO_DEPLOY != 'false'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    concurrency:
+      group: cpanel-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpanel-standalone-node24-linux
+          path: /tmp/cpanel-release-bundle
+      - name: Publish and verify the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+          CPANEL_SSH_PASSPHRASE: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          latest_main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$latest_main" != "$GITHUB_SHA" ]]; then
+            echo "Skipping this build because main has a newer commit."
+            exit 0
+          fi
+          source scripts/cpanel-ssh.sh
+          release_id="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          bundle="$ssh_dir/$release_id.tar.gz"
+          tar -czf "$bundle" -C /tmp/cpanel-release-bundle app.js release
+          ssh "${options[@]}" -p "$CPANEL_PORT" "$target" "mkdir -p -- '$CPANEL_APP_DIR/.deployment'"
+          scp "${options[@]}" -P "$CPANEL_PORT" "$bundle" "$target:$CPANEL_APP_DIR/.deployment/$release_id.tar.gz"
+          ssh "${options[@]}" -p "$CPANEL_PORT" "$target" bash -s -- \
+            "$CPANEL_APP_DIR" "$release_id" "$GITHUB_SHA" "$SITE_URL" "$CPANEL_HOST" \
+            < scripts/deploy-cpanel-release.sh

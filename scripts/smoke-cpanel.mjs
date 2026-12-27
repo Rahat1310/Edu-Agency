@@ -47,11 +47,35 @@ try {
   const staticRoot = join(temporary, "release/.next/static");
   const asset = findAsset(staticRoot);
   assert.ok(asset, "No compiled JS/CSS asset found.");
-  for (const path of ["/contact", "/bn/contact", `/_next/static/${relative(staticRoot, asset).split("\\").join("/")}`]) {
+  for (const path of ["/contact", "/bn/contact", "/consultation", `/_next/static/${relative(staticRoot, asset).split("\\").join("/")}`]) {
     const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(15000) });
     assert.equal(response.status, 200, `${path} failed.\n${output}`);
   }
-  console.log("Isolated package passed: app.js startup, public file, English/Bengali page, compiled static asset.");
+  if (process.env.GITHUB_SHA) {
+    const response = await fetch(`${base}/cpanel-release.csv`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(response.status, 200, "The release marker must be public.");
+    assert.equal((await response.text()).trim(), process.env.GITHUB_SHA);
+  }
+  // An unsupported content type stops here before any lead, DB, or email work.
+  const consultationOrigins = [
+    ["https://studyabroadconsultantbd.com", 415],
+    ["https://www.studyabroadconsultantbd.com", 415],
+    ["https://example.org", 403],
+    [null, 403],
+  ];
+  for (const [origin, status] of consultationOrigins) {
+    const headers = new Headers({ "content-type": "text/plain" });
+    if (origin) headers.set("origin", origin);
+    const response = await fetch(`${base}/api/consultation`, {
+      method: "POST",
+      headers,
+      signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(response.status, status, `Consultation origin ${origin ?? "(missing)"} returned an unexpected status: ${await response.text()}\n${output}`);
+  }
+  console.log("Isolated package passed: startup, public pages, static assets, and consultation origin checks.");
 } finally {
   if (server.exitCode === null) server.kill("SIGTERM");
   await stopped;

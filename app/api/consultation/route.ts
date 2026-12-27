@@ -10,13 +10,24 @@ import { processAssessmentOutbox } from "@/lib/consultation/notifications";
 import { isEmailConfigured } from "@/lib/email/config";
 import { getRequestIp } from "@/lib/request-ip";
 import { rateLimit } from "@/lib/rate-limit";
+import { getSiteUrl } from "@/lib/site-url";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 export const runtime = "nodejs";
 export const maxDuration = 60;
+const liveSiteOrigins = new Set([
+  "https://studyabroadconsultantbd.com",
+  "https://www.studyabroadconsultantbd.com",
+]);
 const json = (data: unknown, status = 200) =>
   NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
 export async function POST(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin)
+  const origin = request.headers.get("origin");
+  // Passenger may give Next.js an internal HTTP URL for a public HTTPS request.
+  const isLiveSiteOrigin =
+    origin !== null &&
+    liveSiteOrigins.has(getSiteUrl()) &&
+    liveSiteOrigins.has(origin);
+  if (origin !== new URL(request.url).origin && !isLiveSiteOrigin)
     return json({ error: "Invalid request origin." }, 403);
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     return json({ error: "JSON required." }, 415);

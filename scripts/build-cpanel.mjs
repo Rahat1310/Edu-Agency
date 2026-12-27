@@ -28,6 +28,7 @@ const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "
     ...process.env,
     ...publicConfig,
     NODE_ENV: "production",
+    CPANEL_STANDALONE_BUILD: "1",
     NEXT_TELEMETRY_DISABLED: "1",
     DATABASE_URL: "postgresql://build:build@127.0.0.1:9/build",
     CLERK_SECRET_KEY: "sk_test_build_only_placeholder",
