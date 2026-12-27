@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
 import {
   getPublishedProgramPage,
   parsePublicProgramFilters,
+  getPublicUniversityOptions,
 } from "@/lib/programs-public";
 import { parseCompareIds } from "@/lib/programs-compare";
 import { MalaysiaCatalogue } from "@/components/marketing/malaysia-catalogue";
@@ -50,6 +51,10 @@ export default async function Programs({ params, searchParams }: PageProps) {
           field: first(raw.field),
           level: first(raw.level),
           university: first(raw.university),
+          intake: first(raw.intake),
+          mode: first(raw.mode),
+          page: first(raw.page),
+          ids: first(raw.ids),
         }}
       />
     );
@@ -63,9 +68,16 @@ export default async function Programs({ params, searchParams }: PageProps) {
     intake: first(raw.intake),
     language: first(raw.language),
     scholarship: first(raw.scholarship),
+    type: first(raw.type),
+    duration: first(raw.duration),
+    csca: first(raw.csca),
+    ieltsWaiver: first(raw.ieltsWaiver),
+    feeMin: first(raw.feeMin),
+    feeMax: first(raw.feeMax),
   });
   const list = await getPublishedProgramPage(filters);
   const selectedIds = parseCompareIds(first(raw.ids));
+  const universityOptions = await getPublicUniversityOptions(filters.country);
 
   return (
     <ProgramsDirectory
@@ -74,6 +86,7 @@ export default async function Programs({ params, searchParams }: PageProps) {
       filters={filters}
       list={list}
       selectedIds={selectedIds}
+      universityOptions={universityOptions}
     />
   );
 }

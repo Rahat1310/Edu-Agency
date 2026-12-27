@@ -5,6 +5,7 @@ import { getSecurityHeaders } from "./lib/security-headers";
 import { SUCCESS_STORIES_ENABLED } from "./lib/features";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   // Canonicalize external English URLs before middleware rewrites them to /en.
   // Doing both operations in middleware can re-enter the redirect on a rewrite.
   async redirects() {

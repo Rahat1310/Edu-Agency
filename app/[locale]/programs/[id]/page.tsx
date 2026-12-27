@@ -74,6 +74,8 @@ export default async function ProgramDetailPage({ params }: PageProps) {
   const relatedPrograms = await getPublishedProgramsByUniversity(
     program.universityName,
     program.id,
+    8,
+    program.country,
   );
 
   const copy = programSeoCopy(program, locale);
